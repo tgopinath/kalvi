@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalvi · Direction C · Kolam and lacquer toys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arima:wght@500;700&family=Hind+Madurai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Direction C: a Tamil craft world. Night-indigo kolam floor, Channapatna lacquer toys for subjects and answers, palm-leaf lesson cards. */
+:root {
+  --night: #1b1f44; --night2: #262b5c; --line: #e9e2cf; --soft: #c9cbe6; --ivory: #fbf3e4; --ivory2: #f1e6cf;
+  --ink: #1e1a16; --ink2: #4a4036; --red: #c22d2d; --yellow: #f0b429; --green: #2f8f4e; --blue: #2f6fd0; --teak: #6b3f22; --leaf: #2d6a36;
+  --display: 'Arima', 'Hind Madurai', serif; --body: 'Hind Madurai', system-ui, sans-serif;
+}
+* { box-sizing: border-box; } html, body { margin: 0; }
+body { font-family: var(--body); color: var(--ivory); background: var(--night); -webkit-font-smoothing: antialiased; min-height: 100vh;
+  background-image: radial-gradient(circle at 12px 12px, #ffffff1f 2px, transparent 2.5px); background-size: 24px 24px; }
+img { display: block; } button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 12px 16px 28px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; }
+
+.top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.brand { font-family: var(--display); font-size: 26px; font-weight: 700; margin-right: auto; display: flex; align-items: center; gap: 8px; color: var(--ivory); text-decoration: none; }
+.brand svg { width: 34px; height: 34px; }
+.lang { display: flex; border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; }
+.lang a { color: var(--ivory); text-decoration: none; font-weight: 600; padding: 0 12px; min-height: 40px; display: grid; place-items: center; border-radius: 999px; }
+.lang a[aria-current] { background: var(--yellow); color: var(--ink); }
+.me { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; font-weight: 700; box-shadow: inset 0 0 0 4px var(--yellow), inset 0 0 0 8px var(--green); }
+
+.kolam { display: block; width: 100%; height: 34px; margin: 6px 0 12px; }
+.hello { display: flex; align-items: center; gap: 12px; }
+.hello img { width: 76px; }
+.hello h1 { margin: 0; font-size: 34px; line-height: 1.05; }
+.hello p { margin: 4px 0 0; color: var(--soft); font-size: 17px; }
+
+/* warm-up: a spinning top */
+.spin { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: center; background: var(--night2); border: 1.5px solid #e9e2cf55; border-radius: 28px; padding: 14px; margin: 14px 0 18px; text-decoration: none; color: var(--ivory); }
+.spin .top-toy { width: 120px; height: 120px; }
+.spin .eyebrow { margin: 0; color: var(--yellow); font-weight: 700; letter-spacing: .8px; text-transform: uppercase; font-size: 13px; }
+.spin h2 { margin: 2px 0; font-size: 24px; line-height: 1.1; }
+.spin p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 22px; border-radius: 999px; background: var(--yellow); color: var(--ink); font-weight: 700; font-size: 18px; text-decoration: none; border: 0; box-shadow: inset 0 -4px 0 #00000026; }
+.btn svg { width: 20px; height: 20px; }
+
+.sect { font-family: var(--display); font-size: 20px; margin: 8px 0 10px; color: var(--ivory); }
+.toys { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.toy { display: grid; justify-items: center; gap: 8px; text-decoration: none; color: var(--ivory); padding: 10px 6px 14px; border-radius: 24px; }
+.toy .disc { width: 140px; height: 140px; position: relative; }
+.toy .disc svg { position: absolute; inset: 0; }
+.toy .disc img { position: absolute; width: 58px; height: 58px; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.toy b { font-family: var(--display); font-size: 21px; }
+.toy small { color: var(--soft); font-size: 14px; margin-top: -6px; }
+
+/* subject: a pulli kolam path through topic beads */
+.shead { display: flex; align-items: center; gap: 12px; margin: 6px 0 4px; }
+.back { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; color: var(--ivory); flex: none; }
+.back svg { width: 22px; height: 22px; }
+.shead h1 { margin: 0; font-size: 34px; line-height: 1; }
+.shead p { margin: 2px 0 0; color: var(--soft); }
+.board { position: relative; margin-top: 10px; }
+.board > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bead { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; text-decoration: none; color: var(--ivory); width: 156px; text-align: center; }
+.bead .b { width: 80px; height: 80px; position: relative; }
+.bead .b svg { position: absolute; inset: 0; }
+.bead .b img { position: absolute; width: 42px; height: 42px; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.bead span.t { margin-top: 6px; font-weight: 600; font-size: 15px; line-height: 1.25; background: var(--night); padding: 0 6px; border-radius: 6px; }
+.bead small { color: var(--soft); font-size: 13px; background: var(--night); padding: 0 6px; }
+.bead.locked .b img { opacity: .5; filter: grayscale(1); }
+.next { display: none; }
+
+/* question */
+.qhead { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.beads { display: flex; gap: 6px; flex: 1; justify-content: center; }
+.beads i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); } .beads i.on { background: var(--yellow); border-color: var(--yellow); } .beads i.now { background: var(--red); border-color: var(--ivory); }
+.tray { background: var(--teak); border-radius: 26px; padding: 16px; box-shadow: inset 0 0 0 3px #00000033, inset 0 0 0 9px #ffffff14; }
+.tray .ask { display: flex; align-items: flex-start; gap: 10px; }
+.tray h1 { margin: 0; font-size: 32px; line-height: 1.1; flex: 1; color: var(--ivory); }
+.listen { width: 54px; height: 54px; border-radius: 50%; border: 0; background: var(--yellow); color: var(--ink); display: grid; place-items: center; flex: none; }
+.listen svg { width: 26px; height: 26px; }
+.plate { margin: 14px auto 4px; width: 250px; height: 250px; border-radius: 50%; background: var(--leaf); box-shadow: inset 0 0 0 10px #3f8a48, inset 0 0 0 12px #1f4f27; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px; padding: 40px; }
+.plate img { width: 70px; height: 70px; filter: drop-shadow(0 4px 3px #0005); }
+.tops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+.ans { position: relative; aspect-ratio: 1; border: 0; background: none; padding: 0; color: var(--ink); }
+.ans svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ans span { position: relative; font-family: var(--display); font-size: 40px; font-weight: 700; display: grid; place-items: center; width: 52%; aspect-ratio: 1; margin: 0 auto; border-radius: 50%; background: var(--ivory); }
+.ans[aria-pressed=true] span { background: var(--green); color: #fff; }
+.ans[aria-pressed=true]::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 3px dashed var(--yellow); }
+.palm { background: var(--ivory); color: var(--ink); border-radius: 18px; padding: 16px 18px 18px; position: relative; border-top: 10px solid var(--red); box-shadow: 0 -4px 0 var(--ink) inset; }
+.palm::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 14px); }
+.palm .hd { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.palm .hd img { width: 58px; }
+.palm h2 { margin: 0; font-size: 24px; line-height: 1.1; }
+.palm .ok { margin: 0; color: var(--leaf); font-weight: 700; }
+.tf { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; background: var(--teak); padding: 8px; border-radius: 14px; margin: 12px 0; max-width: 340px; }
+.tf span { aspect-ratio: 1; border-radius: 50%; background: #8a5a36; box-shadow: inset 0 3px 4px #0006; display: grid; place-items: center; }
+.tf img { width: 78%; }
+.steps { margin: 0 0 14px; padding-left: 0; list-style: none; counter-reset: s; display: grid; gap: 8px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 8px; font-size: 16px; line-height: 1.4; color: var(--ink); }
+.steps li::before { content: counter(s); font-family: var(--display); font-weight: 700; width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; }
+.palm .btn { background: var(--ink); color: var(--ivory); }
+
+@media (min-width: 1024px) {
+  .wrap { padding: 20px 40px 40px; }
+  .homegrid { display: grid; grid-template-columns: 420px 1fr; gap: 36px; align-items: start; }
+  .hello h1 { font-size: 52px; } .hello img { width: 110px; }
+  .spin { grid-template-columns: 1fr; justify-items: start; padding: 24px; } .spin .top-toy { width: 170px; height: 170px; } .spin h2 { font-size: 32px; }
+  .toys { grid-template-columns: 1fr 1fr; gap: 24px; } .toy .disc { width: 220px; height: 220px; } .toy .disc img { width: 92px; height: 92px; } .toy b { font-size: 28px; }
+  .subjgrid { display: grid; grid-template-columns: 1fr 360px; gap: 32px; }
+  .next { display: block; background: var(--ivory); color: var(--ink); border-radius: 22px; padding: 20px; align-self: start; border-top: 10px solid var(--green); }
+  .next h3 { margin: 4px 0; font-size: 28px; } .next p { margin: 0 0 14px; color: var(--ink2); }
+  .next .eyebrow { margin: 0; color: var(--leaf); font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: .8px; }
+  .qgrid { display: grid; grid-template-columns: 1fr 460px; gap: 32px; align-items: start; }
+  .tray h1 { font-size: 48px; } .plate { width: 340px; height: 340px; } .plate img { width: 96px; height: 96px; }
+  .tops { max-width: 560px; margin: 20px auto; } .ans span { font-size: 56px; }
+  .palm h2 { font-size: 30px; } .steps li { font-size: 18px; }
+}
+</style>
+<script src="../data.js"></script><script src="../common.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
+  <symbol id="mark" viewBox="0 0 40 40"><g fill="none" stroke="#fbf3e4" stroke-width="2.2"><path d="M20 4c9 0 16 7 16 16S29 36 20 36 4 29 4 20 11 4 20 4z" opacity=".35"/><path d="M20 8c4 6 4 18 0 24M8 20c6-4 18-4 24 0"/></g><g fill="#f0b429"><circle cx="13" cy="13" r="2.4"/><circle cx="27" cy="13" r="2.4"/><circle cx="13" cy="27" r="2.4"/><circle cx="27" cy="27" r="2.4"/></g></symbol>
+</svg>
+<main class="wrap" id="app"></main>
+<script>
+const { L, S, tr, W, icon, esc, link, D, Q } = K;
+const app = document.getElementById('app');
+// a Channapatna lacquer toy, seen from above: turned rings with a highlight
+const lac = (cols, size = 100) => `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">${cols.map((c, i) => `<circle cx="50" cy="50" r="${48 - i * (40 / cols.length)}" fill="${c}"/>`).join('')}${cols.map((c, i) => `<circle cx="50" cy="50" r="${48 - i * (40 / cols.length)}" fill="none" stroke="#00000033" stroke-width="1"/>`).join('')}<ellipse cx="36" cy="30" rx="16" ry="8" fill="#ffffff40" transform="rotate(-30 36 30)"/></svg>`;
+// a row of pulli kolam: dots with loops round them
+const kolamRow = () => `<svg class="kolam" viewBox="0 0 360 34" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${Array.from({ length: 16 }, (_, i) => `<circle cx="${12 + i * 23}" cy="17" r="2.4" fill="#f0b429"/><path d="M${12 + i * 23 - 10} 17 q10 -16 20 0 q-10 16 -20 0" fill="none" stroke="#e9e2cf" stroke-width="1.6"/>`).join('')}</svg>`;
+const T = { maths: ['#c22d2d', '#f0b429', '#2f8f4e', '#f0b429', '#fbf3e4'], english: ['#2f6fd0', '#fbf3e4', '#c22d2d', '#fbf3e4', '#fbf3e4'], science: ['#2f8f4e', '#f0b429', '#2f6fd0', '#f0b429', '#fbf3e4'], world: ['#f0b429', '#c22d2d', '#2f8f4e', '#c22d2d', '#fbf3e4'] };
+const PROG = { maths: W('3 of 9 done', '9-இல் 3 முடிந்தது'), english: W('1 of 7 done', '7-இல் 1 முடிந்தது'), science: W('2 of 11 done', '11-இல் 2 முடிந்தது'), world: W('Just starting', 'தொடக்கம்') };
+const top = () => `<header class="top"><a class="brand" href="${link('home')}"><svg><use href="#mark"/></svg>${W('Kalvi', 'கல்வி')}</a><nav class="lang" aria-label="${W('Language', 'மொழி')}"><a href="${link(S, 'en')}" ${L === 'en' ? 'aria-current="true"' : ''}>EN</a><a href="${link(S, 'ta')}" lang="ta" ${L === 'ta' ? 'aria-current="true"' : ''}>தமிழ்</a></nav><span class="me" role="img" aria-label="${K.name}">${K.name[0]}</span></header>`;
+
+function home() {
+  app.innerHTML = top() + kolamRow() + `<div class="homegrid"><div><div class="hello"><img src="${icon('elephant')}" alt="${W('Mani the elephant', 'மணி யானை')}"><div><h1>${esc(K.greet)}</h1><p>${esc(tr(D.ui['play.mani.hello']))}</p></div></div>
+    <a class="spin" href="${link('question')}"><span class="top-toy">${lac(['#c22d2d', '#f0b429', '#2f8f4e', '#2f6fd0', '#f0b429', '#c22d2d'])}</span><span><p class="eyebrow">${esc(tr(D.ui['pr.warmup']))}</p><h2>${esc(tr(D.ui['play.startToday']))}</h2><p>${esc(tr(D.ui['play.startTodayBody']))}</p><span class="btn"><svg><use href="#go"/></svg>${W('Spin it', 'சுழற்று')}</span></span></a></div>
+    <section aria-label="${esc(tr(D.ui['play.subjects']))}"><h2 class="sect">${esc(tr(D.ui['play.subjects']))}</h2><div class="toys">${Object.entries(D.subjects).map(([k, s]) => `<a class="toy" href="${link('subject')}"><span class="disc">${lac(T[k])}<img src="${icon(s.icon)}" alt=""></span><b>${esc(tr(s.title))}</b><small>${PROG[k]}</small></a>`).join('')}</div></section></div>`;
+}
+
+function subject() {
+  const tps = D.topics.maths, age = 6, wide = innerWidth >= 1024;
+  const W0 = wide ? Math.min(innerWidth - 80 - 360 - 32, 900) : innerWidth - 32, cols = wide ? 3 : 2, gx = W0 / cols, gy = wide ? 190 : 170;
+  const pts = tps.map((tp, i) => { const r = Math.floor(i / cols), c = r % 2 ? cols - 1 - i % cols : i % cols; return [gx * (c + .5), 90 + r * gy]; });
+  const H = pts[pts.length - 1][1] + 110;
+  // the kolam line: loops that weave around every bead, like a sikku kolam
+  const d = pts.map((p, i) => i ? `C ${pts[i - 1][0] + (p[1] === pts[i - 1][1] ? 0 : gx * .9)} ${pts[i - 1][1] + gy * .25}, ${p[0] - (p[1] === pts[i - 1][1] ? 0 : gx * .9)} ${p[1] - gy * .25}, ${p[0]} ${p[1]}` : `M ${p[0]} ${p[1]}`).join(' ');
+  const dots = []; for (let x = gx / 2; x < W0; x += gx / 2) for (let y = 45; y < H; y += gy / 2) dots.push(`<circle cx="${x}" cy="${y}" r="2.4" fill="#f0b42999"/>`);
+  const beads = tps.map((tp, i) => { const st = i < 2 ? 'done' : i === 2 ? 'now' : tp.min > age ? 'locked' : 'open';
+    const cols2 = st === 'done' ? ['#2f8f4e', '#f0b429', '#fbf3e4'] : st === 'now' ? ['#c22d2d', '#f0b429', '#fbf3e4'] : st === 'locked' ? ['#3a3f73', '#262b5c', '#c9cbe6'] : ['#2f6fd0', '#fbf3e4', '#fbf3e4'];
+    return `<a class="bead ${st}" href="${st === 'locked' ? '#' : link('question')}" style="left:${pts[i][0]}px;top:${pts[i][1]}px"><span class="b">${lac(cols2)}<img src="${icon(tp.icon)}" alt=""></span><span class="t">${i + 1}. ${esc(tr(tp.title).replace(/ \(.*\)/, ''))}</span><small>${st === 'done' ? W('Done', 'முடிந்தது') : st === 'now' ? W('Next', 'அடுத்து') : st === 'locked' ? W(`For age ${tp.min}+`, `${tp.min} வயது முதல்`) : W('Open', 'திறந்துள்ளது')}</small></a>`; }).join('');
+  app.innerHTML = top() + `<div class="shead"><a class="back" href="${link('home')}" aria-label="${W('Back', 'பின்செல்')}"><svg><use href="#back"/></svg></a><div><h1>${esc(tr(D.subjects.maths.title))}</h1><p>${esc(tr(D.subjects.maths.blurb))}</p></div></div>${kolamRow()}
+    <div class="subjgrid"><section class="board" style="height:${H}px" aria-label="${W('Maths topics', 'கணக்குத் தலைப்புகள்')}"><svg viewBox="0 0 ${W0} ${H}" aria-hidden="true">${dots.join('')}<path d="${d}" fill="none" stroke="#e9e2cf" stroke-width="3" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#1b1f44" stroke-width="1" stroke-dasharray="2 8"/></svg>${beads}</section>
+    <aside class="next"><p class="eyebrow">${W('Next for Anu', 'அனுவுக்கு அடுத்து')}</p><h3>${esc(tr(tps[2].title))}</h3><p>${esc(tr(tps[2].blurb))}</p><a class="btn" href="${link('question')}"><svg><use href="#go"/></svg>${W('Start', 'தொடங்கு')}</a></aside></div>`;
+}
+
+function question() {
+  const ch = K.choices(Q.answer), C = [['#2f6fd0', '#fbf3e4'], ['#c22d2d', '#f0b429'], ['#2f8f4e', '#f0b429']];
+  app.innerHTML = `<div class="qhead"><a class="back" href="${link('subject')}" aria-label="${W('Stop', 'நிறுத்து')}"><svg><use href="#x"/></svg></a><div class="beads" role="img" aria-label="${W('Question 3 of 8', 'கேள்வி 8-இல் 3')}">${[0, 1, 2, 3, 4, 5, 6, 7].map(k => `<i class="${k < 2 ? 'on' : k === 2 ? 'now' : ''}"></i>`).join('')}</div><nav class="lang" aria-label="${W('Language', 'மொழி')}"><a href="${link(S, 'en')}" ${L === 'en' ? 'aria-current="true"' : ''}>EN</a><a href="${link(S, 'ta')}" lang="ta" ${L === 'ta' ? 'aria-current="true"' : ''}>தமிழ்</a></nav></div>
+  <div class="qgrid"><div><section class="tray"><div class="ask"><h1>${esc(Q.prompt)}</h1><button class="listen" aria-label="${esc(tr(D.ui['common.listen']))}"><svg><use href="#spk"/></svg></button></div><div class="plate" role="img" aria-label="${Q.answer}">${K.mango(Q.answer)}</div></section>
+  <div class="tops" role="group" aria-label="${W('Answers', 'பதில்கள்')}">${ch.map((v, i) => `<button class="ans" aria-pressed="${v === Q.answer}">${lac(C[i].concat(C[i]))}<span>${v}</span></button>`).join('')}</div></div>
+  <section class="palm" aria-label="${W('Lesson card', 'பாடம் அட்டை')}"><div class="hd"><img src="${icon('elephant')}" alt="${W('Mani', 'மணி')}"><div><p class="ok">${W('Right, it is', 'சரி, அது')} ${Q.answer}</p><h2>${W('Here is why', 'ஏன் என்றால்')}</h2></div></div>${K.tenFrame(Q.answer)}<ol class="steps">${Q.why.slice(0, 3).map(s => `<li>${esc(s)}</li>`).join('')}</ol><a class="btn" href="${link('question')}">${W('Next', 'அடுத்து')}<svg><use href="#go"/></svg></a></section></div>`;
+}
+({ home, subject, question })[S]();
+</script>
+</body>
+</html>

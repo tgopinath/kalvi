@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalvi · Direction B · Tap and hear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Tamil:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Direction B: two to four huge picture tiles per screen, voice first, almost no text. Built for 3–6, opens up for 9–10. */
+:root {
+  --ground: #dde7df; --ground2: #cfdcd2; --ink: #14201a; --ink2: #3b4a41; --card: #f7f4ec;
+  --t1: #b04a33; --t2: #2d6a88; --t3: #e2b23f; --t4: #5f4673; --ok: #1d6b45; --focus: #14201a;
+  --font: 'Atkinson Hyperlegible', 'Noto Sans Tamil', system-ui, sans-serif; --r: 32px;
+}
+* { box-sizing: border-box; } html, body { margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--ground); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+html:lang(ta) body { font-family: 'Noto Sans Tamil', 'Atkinson Hyperlegible', system-ui, sans-serif; }
+img { display: block; } button { font: inherit; color: inherit; cursor: pointer; border: 0; }
+:focus-visible { outline: 4px solid var(--focus); outline-offset: 4px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 16px 20px 28px; }
+
+.bar { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.round { width: 56px; height: 56px; border-radius: 50%; background: var(--card); display: grid; place-items: center; flex: none; text-decoration: none; color: var(--ink); }
+.round svg { width: 26px; height: 26px; }
+.bar .sp { flex: 1; }
+.lang { display: flex; background: var(--card); border-radius: 999px; padding: 4px; }
+.lang a { text-decoration: none; color: var(--ink); font-weight: 700; padding: 0 14px; border-radius: 999px; min-height: 48px; display: grid; place-items: center; font-size: 17px; }
+.lang a[aria-current] { background: var(--ink); color: #fff; }
+
+/* Mani speaks: the main instruction is always a button you tap to hear */
+.say { display: flex; align-items: center; gap: 14px; width: 100%; background: var(--card); border-radius: var(--r); padding: 12px 14px 12px 10px; text-align: left; margin-bottom: 18px; }
+.say img { width: 78px; height: 78px; flex: none; }
+.say .txt { flex: 1; font-size: 21px; line-height: 1.25; font-weight: 700; }
+.say .play { width: 64px; height: 64px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; flex: none; }
+.say .play svg { width: 30px; height: 30px; }
+
+.tiles { display: grid; gap: 16px; }
+.tiles.two { grid-template-columns: 1fr 1fr; }
+.tile { position: relative; border-radius: var(--r); min-height: 190px; display: grid; align-content: end; justify-items: center; padding: 18px 12px 16px; text-decoration: none; color: #fff; overflow: hidden; }
+.tile img.art { width: 108px; height: 108px; margin-bottom: 12px; filter: drop-shadow(0 8px 10px #0003); }
+.tile .lbl { font-size: 22px; font-weight: 700; text-align: center; line-height: 1.15; }
+.tile.c1 { background: var(--t1); } .tile.c2 { background: var(--t2); } .tile.c3 { background: var(--t3); color: var(--ink); } .tile.c4 { background: var(--t4); }
+.tile .ear { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; background: #ffffffe6; color: var(--ink); display: grid; place-items: center; }
+.tile .ear svg { width: 22px; height: 22px; }
+.tile .dots { position: absolute; top: 18px; left: 18px; display: flex; gap: 6px; }
+.tile .dots i { width: 14px; height: 14px; border-radius: 50%; background: #ffffff; opacity: .4; } .tile .dots i.on { opacity: 1; }
+.tile.c3 .dots i { background: var(--ink); }
+.tile.hero { min-height: 260px; grid-template-columns: 1fr; }
+.tile.hero img.art { width: 150px; height: 150px; }
+.tile .badge { position: absolute; top: 14px; left: 14px; background: #ffffffe6; color: var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 6px; }
+.tile .badge svg { width: 18px; height: 18px; }
+.more { display: none; }
+
+/* question */
+.ask { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.ask h1 { margin: 0; font-size: 30px; line-height: 1.15; flex: 1; }
+.ask .play { width: 72px; height: 72px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; flex: none; }
+.ask .play svg { width: 34px; height: 34px; }
+.scene { background: var(--card); border-radius: var(--r); padding: 22px 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 16px; }
+.scene img { width: 70px; height: 70px; border-radius: 18px; object-fit: cover; }
+.answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.ans { border-radius: 28px; min-height: 120px; background: var(--card); display: grid; place-items: center; align-content: center; gap: 6px; font-size: 52px; font-weight: 700; color: var(--ink); }
+.ans .pips { display: flex; gap: 4px; } .ans .pips i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.ans[aria-pressed=true] { background: var(--ok); color: #fff; box-shadow: 0 0 0 5px var(--ground), 0 0 0 9px var(--ok); }
+.why { margin-top: 18px; background: var(--card); border-radius: var(--r); padding: 18px; display: grid; gap: 14px; }
+.why .top { display: flex; align-items: center; gap: 12px; }
+.why .top img { width: 62px; height: 62px; }
+.why .top p { margin: 0; font-size: 22px; font-weight: 700; flex: 1; line-height: 1.25; }
+.why .top .play { width: 60px; height: 60px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; flex: none; }
+.why .top .play svg { width: 28px; height: 28px; }
+.tf { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; background: var(--ground2); padding: 10px; border-radius: 22px; }
+.tf span { aspect-ratio: 1; background: #fff; border-radius: 14px; display: grid; place-items: center; overflow: hidden; }
+.tf img { width: 100%; height: 100%; object-fit: cover; }
+.next { justify-self: end; display: inline-flex; align-items: center; gap: 10px; min-height: 68px; padding: 0 30px; border-radius: 999px; background: var(--ok); color: #fff; font-size: 22px; font-weight: 700; text-decoration: none; }
+.next svg { width: 26px; height: 26px; }
+.older-steps { display: none; }
+
+@media (min-width: 1024px) {
+  .wrap { padding: 28px 40px 40px; }
+  .say .txt { font-size: 26px; } .say img { width: 96px; height: 96px; } .say .play { width: 76px; height: 76px; }
+  .tiles.home { grid-template-columns: repeat(4, 1fr); }
+  .tile { min-height: 300px; } .tile img.art { width: 150px; height: 150px; } .tile .lbl { font-size: 28px; }
+  /* desktop shows the age 9–10 view: same tiles, plus the full list for children who read */
+  .subj { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: start; }
+  .subj .tiles { grid-template-columns: 1fr 1fr; } .tile.hero { grid-column: 1 / -1; min-height: 320px; }
+  .more { display: block; background: var(--card); border-radius: var(--r); padding: 10px 24px; }
+  .more h2 { font-size: 20px; margin: 14px 0 6px; }
+  .more ol { list-style: none; padding: 0; margin: 0; }
+  .more li { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid #14201a33; font-size: 18px; }
+  .more li img { width: 40px; height: 40px; } .more li small { color: var(--ink2); font-size: 15px; }
+  .more .bar2 { width: 120px; height: 10px; border-radius: 5px; background: var(--ground2); overflow: hidden; } .more .bar2 b { display: block; height: 100%; background: var(--ok); }
+  .q { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .ask h1 { font-size: 46px; } .scene img { width: 120px; height: 120px; } .ans { min-height: 170px; font-size: 72px; }
+  .why { margin-top: 0; } .older-steps { display: block; margin: 0; padding-left: 22px; font-size: 19px; line-height: 1.45; color: var(--ink2); }
+}
+</style>
+<script src="../data.js"></script><script src="../common.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<main class="wrap" id="app"></main>
+<script>
+const { L, S, tr, W, icon, pic, esc, link, D, Q } = K;
+const app = document.getElementById('app');
+const bar = (homeBtn = true) => `<div class="bar">${homeBtn ? `<a class="round" href="${link('home')}" aria-label="${W('Home', 'முகப்பு')}"><svg><use href="#home"/></svg></a>` : ''}<span class="sp"></span>
+  <nav class="lang" aria-label="${W('Language', 'மொழி')}"><a href="${link(S, 'en')}" ${L === 'en' ? 'aria-current="true"' : ''}>EN</a><a href="${link(S, 'ta')}" lang="ta" ${L === 'ta' ? 'aria-current="true"' : ''}>தமிழ்</a></nav>
+  <a class="round" href="#" aria-label="${W('Grown-ups (hold to open)', 'பெற்றோர் (அழுத்திப் பிடி)')}"><svg><use href="#lock"/></svg></a></div>`;
+const say = (text, sub) => `<button class="say" aria-label="${W('Hear Mani', 'மணி சொல்வதைக் கேள்')}: ${esc(text)}"><img src="${icon('elephant')}" alt=""><span class="txt">${esc(text)}</span><span class="play"><svg><use href="#spk"/></svg></span></button>`;
+const ear = `<span class="ear" aria-hidden="true"><svg><use href="#spk"/></svg></span>`;
+
+function home() {
+  const C = ['c1', 'c2', 'c3', 'c4'], dots = [3, 1, 2, 0];
+  app.innerHTML = bar(false) + say(tr(D.ui['play.mani.hello'])) + `<section class="tiles two home" aria-label="${esc(tr(D.ui['play.subjects']))}">${Object.entries(D.subjects).map(([k, s], i) => `<a class="tile ${C[i]}" href="${link('subject')}"><span class="dots" aria-hidden="true">${[0, 1, 2].map(n => `<i class="${n < dots[i] ? 'on' : ''}"></i>`).join('')}</span>${ear}<img class="art" src="${icon(s.icon)}" alt=""><span class="lbl">${esc(tr(s.title))}</span></a>`).join('')}</section>`;
+}
+function subject() {
+  const tps = D.topics.maths;
+  const list = `<aside class="more"><h2>${W('All of Maths', 'கணக்கு முழுவதும்')}</h2><ol>${tps.map((tp, i) => `<li><img src="${icon(tp.icon)}" alt=""><span>${esc(tr(tp.title))}<br><small>${esc(tr(tp.blurb))}</small></span><span class="bar2" role="img" aria-label="${[90, 60, 30, 0, 0, 0, 0, 0, 0][i]}%"><b style="width:${[90, 60, 30, 0, 0, 0, 0, 0, 0][i]}%"></b></span></li>`).join('')}</ol></aside>`;
+  app.innerHTML = bar() + say(W('Tap the big picture to keep going.', 'தொடர பெரிய படத்தைத் தட்டு.')) + `<div class="subj"><section class="tiles two" aria-label="${esc(tr(D.subjects.maths.title))}">
+    <a class="tile c1 hero" href="${link('question')}"><span class="badge"><svg><use href="#arrow"/></svg>${W('Keep going', 'தொடர்')}</span>${ear}<img class="art" src="${icon(tps[2].icon)}" alt=""><span class="lbl">${esc(tr(tps[2].title).replace(/ \(.*\)/, ''))}</span></a>
+    <a class="tile c3" href="${link('question')}"><span class="badge"><svg><use href="#check"/></svg>${W('Done', 'முடிந்தது')}</span><img class="art" src="${icon(tps[0].icon)}" alt=""><span class="lbl">${esc(tr(tps[0].title).split(/ and | மற்றும் |லும் /)[0])}</span></a>
+    <a class="tile c2" href="${link('question')}">${ear}<img class="art" src="${icon(tps[1].icon)}" alt=""><span class="lbl">${esc(tr(tps[1].title).replace(/ \(.*\)/, ''))}</span></a></section>${list}</div>`;
+}
+function question() {
+  const ch = K.choices(Q.answer);
+  app.innerHTML = bar() + `<div class="q"><div><div class="ask"><h1>${esc(Q.prompt)}</h1><button class="play" aria-label="${esc(tr(D.ui['common.listen']))}"><svg><use href="#spk"/></svg></button></div>
+    <div class="scene" role="img" aria-label="${Q.answer}">${K.mango(Q.answer)}</div>
+    <div class="answers" role="group" aria-label="${W('Answers', 'பதில்கள்')}">${ch.map(v => `<button class="ans" aria-pressed="${v === Q.answer}">${v}<span class="pips" aria-hidden="true">${'<i></i>'.repeat(v)}</span></button>`).join('')}</div></div>
+    <section class="why" aria-label="${W('Lesson card', 'பாடம் அட்டை')}"><div class="top"><img src="${icon('elephant')}" alt="${W('Mani', 'மணி')}"><p>${esc(Q.why[2])}</p><button class="play" aria-label="${W('Hear why', 'ஏன் என்று கேள்')}"><svg><use href="#spk"/></svg></button></div>
+    ${K.tenFrame(Q.answer)}<ol class="older-steps">${Q.why.slice(0, 2).map(s => `<li>${esc(s)}</li>`).join('')}</ol><a class="next" href="${link('question')}">${W('Next', 'அடுத்து')}<svg><use href="#arrow"/></svg></a></section></div>`;
+}
+({ home, subject, question })[S]();
+</script>
+</body>
+</html>
