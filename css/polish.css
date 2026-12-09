@@ -1,0 +1,135 @@
+/* Kalvi Polish: a finishing layer over Kalvi Pastel (loaded right after pastel.css).
+   Adds depth (soft highlights over the sticker outlines and hard shadows), an illustrated page ground,
+   springy presses, answer feedback, screen entrances and a confetti finish. Colours, text, layout and
+   logic are unchanged. Scoped to html:not(.k-ios) like pastel.css so the iPhone app keeps Apple HIG.
+   Everything that moves is inside prefers-reduced-motion: no-preference. Only transform/opacity animate. */
+
+html:not(.k-ios) {
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --sheen: linear-gradient(180deg, #ffffff8c 0%, #ffffff1f 38%, #ffffff00 62%);
+  --sheen-soft: linear-gradient(180deg, #ffffff73 0%, #ffffff00 55%);
+  --lift: 0 10px 24px -12px #2e2a4f55;
+}
+
+/* ---------- illustrated page ground: soft colour blobs + a faint confetti-dot pattern ---------- */
+html:not(.k-ios) body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42vmax 42vmax at 100% 0%, #ffc9e35c, #ffc9e300 70%),
+    radial-gradient(38vmax 38vmax at 0% 100%, #cbe3ff66, #cbe3ff00 70%),
+    radial-gradient(28vmax 28vmax at 8% 18%, #bdebd34d, #bdebd300 70%),
+    radial-gradient(circle at 12px 12px, #2e2a4f12 1.6px, transparent 2.2px) 0 0 / 34px 34px,
+    radial-gradient(circle at 29px 27px, #6c5ce014 1.3px, transparent 1.9px) 0 0 / 34px 34px;
+}
+/* let the ground show through the shell (the page colour itself stays on body) */
+html:not(.k-ios) .shell { background: transparent; }
+
+/* topbar: frosted, with a soft drop instead of a hard line */
+html:not(.k-ios) .topbar { box-shadow: 0 6px 18px -14px #2e2a4f66; }
+@supports (backdrop-filter: blur(8px)) {
+  html:not(.k-ios) .topbar { background: color-mix(in srgb, var(--lav) 82%, transparent) !important; backdrop-filter: saturate(1.3) blur(10px); -webkit-backdrop-filter: saturate(1.3) blur(10px); }
+  html:not(.k-ios) body[data-view="home"] .topbar { background: color-mix(in srgb, var(--butter) 82%, transparent) !important; }
+  html:not(.k-ios) body:has(main > [data-subject="maths"]) .topbar { background: color-mix(in srgb, var(--maths-soft) 82%, transparent) !important; }
+  html:not(.k-ios) body:has(main > [data-subject="english"]) .topbar { background: color-mix(in srgb, var(--english-soft) 82%, transparent) !important; }
+  html:not(.k-ios) body:has(main > [data-subject="science"]) .topbar { background: color-mix(in srgb, var(--science-soft) 82%, transparent) !important; }
+  html:not(.k-ios) body:has(main > [data-subject="world"]) .topbar { background: color-mix(in srgb, var(--world-soft) 82%, transparent) !important; }
+}
+html:not(.k-ios) .brand-mark { text-shadow: 2px 2px 0 #6c5ce033; }
+
+/* ---------- cards: glossy top highlight + soft lift under the hard sticker shadow ---------- */
+html:not(.k-ios) :is(.stattile, .playcard, .subjcard2, .gamecard, .stop, .summary, .lessoncard, .speechcard) {
+  background-image: var(--sheen-soft) !important;
+  box-shadow: inset 0 2px 0 #ffffffb3, var(--shadow-hard), var(--lift);
+}
+html:not(.k-ios) .stop.next { background-image: var(--sheen-soft) !important; }
+html:not(.k-ios) .qcard { box-shadow: inset 0 2px 0 #fff, var(--shadow-hard), 0 18px 40px -24px #2e2a4f66; }
+html:not(.k-ios) .playcard { position: relative; overflow: hidden; }
+/* a soft sunburst behind the rocket on the warm-up card */
+html:not(.k-ios) .playcard::after {
+  content: ""; position: absolute; right: -60px; bottom: -80px; width: 320px; height: 320px; border-radius: 50%; pointer-events: none; z-index: 0;
+  background: repeating-conic-gradient(from 0deg, #ffffff55 0 10deg, #ffffff00 10deg 22deg);
+  -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%); mask: radial-gradient(circle, #000 30%, transparent 70%);
+}
+html:not(.k-ios) .playcard > * { position: relative; z-index: 1; }
+html:not(.k-ios) .stattile { position: relative; overflow: hidden; }
+html:not(.k-ios) .stattile::after { content: ""; position: absolute; right: -18px; top: -18px; width: 64px; height: 64px; border-radius: 50%; background: #ffffff59; pointer-events: none; }
+html:not(.k-ios) .blobart img, html:not(.k-ios) .gamecard .gico { filter: drop-shadow(0 8px 10px #2e2a4f33) saturate(1.06); }
+
+/* ---------- buttons: glossy, springy ---------- */
+html:not(.k-ios) .k-btn-primary:not([disabled]), html:not(.k-ios) [data-subject] .k-btn-primary:not([disabled]) {
+  background-image: linear-gradient(180deg, #ffffff40 0%, #ffffff0d 48%, #00000014 100%) !important;
+  text-shadow: 0 1px 0 #00000026;
+  box-shadow: inset 0 2px 0 #ffffff59, inset 0 -3px 0 #00000026, var(--shadow-hard-sm);
+}
+html:not(.k-ios) .k-btn-outline:not([disabled]) { background-image: linear-gradient(180deg, #fff 0%, #f7f4ff 100%) !important; }
+html:not(.k-ios) :is(.choice, .numpad button, .pz-pad button, .kb button) {
+  background-image: linear-gradient(180deg, #ffffff 0%, #ffffff00 70%) !important;
+  box-shadow: inset 0 -3px 0 #2e2a4f14, var(--shadow-hard-sm);
+}
+html:not(.k-ios) .choice.is-right, html:not(.k-ios) .choice[aria-checked="true"] { background-image: var(--sheen) !important; }
+html:not(.k-ios) .numdisp { border-bottom-width: 3px; border-image: linear-gradient(90deg, #6c5ce0, #ff8fc0) 1; }
+html:not(.k-ios) .round-meter i { border-radius: 999px; }
+html:not(.k-ios) .round-meter i.now { background-image: linear-gradient(90deg, #8b7cff, #6c5ce0); }
+/* 44px minimum for small round controls */
+html:not(.k-ios) :is(.k-iconbtn, .langtoggle button, .who) { min-height: 44px; }
+html:not(.k-ios) .k-iconbtn { min-width: 44px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.k-ios) :is(.k-btn, .choice, .numpad button, .pz-pad button, .kb button, .k-iconbtn, .gamecard, .subjcard2, .stop, .stattile, .who) {
+    transition: transform .28s var(--spring), box-shadow .2s ease, background-color .2s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html:not(.k-ios) :is(.gamecard, .subjcard2, .stop):hover { transform: translateY(-4px) rotate(-.4deg); }
+    html:not(.k-ios) :is(.k-btn, .choice, .numpad button):not([disabled]):hover { transform: translateY(-2px); }
+    html:not(.k-ios) .gamecard:hover .gico, html:not(.k-ios) :is(.subjcard2, .stop):hover .blobart img { transform: scale(1.06) rotate(-3deg); }
+    html:not(.k-ios) :is(.gamecard .gico, .blobart img) { transition: transform .35s var(--spring); }
+  }
+  html:not(.k-ios) :is(.k-btn, .choice, .numpad button, .pz-pad button, .kb button, .k-iconbtn, .who):not([disabled]):active {
+    transform: translate(2px, 2px) scale(.96); transition-duration: .06s;
+  }
+  html:not(.k-ios) :is(.gamecard, .subjcard2, .stop, .stattile):active { transform: translate(2px, 2px) scale(.98); transition-duration: .06s; }
+
+  /* screen entrance: each view rises in */
+  html:not(.k-ios) main > :is(section, .page, .round, .summary) { animation: kp-enter .42s var(--spring) backwards; }
+  html:not(.k-ios) .home .stattile, html:not(.k-ios) .home .playcard, html:not(.k-ios) .journey > .stop:not(.next), html:not(.k-ios) .games > .gamecard { animation: kp-rise .5s var(--spring) backwards; }
+  html:not(.k-ios) .home .stattile:nth-child(2) { animation-delay: .05s; } html:not(.k-ios) .home .stattile:nth-child(3) { animation-delay: .1s; }
+  html:not(.k-ios) .home .playcard { animation-delay: .12s; }
+  html:not(.k-ios) :is(.journey > .stop, .games > .gamecard):nth-child(2) { animation-delay: .04s; }
+  html:not(.k-ios) :is(.journey > .stop, .games > .gamecard):nth-child(3) { animation-delay: .08s; }
+  html:not(.k-ios) :is(.journey > .stop, .games > .gamecard):nth-child(4) { animation-delay: .12s; }
+  html:not(.k-ios) :is(.journey > .stop, .games > .gamecard):nth-child(n+5) { animation-delay: .16s; }
+  html:not(.k-ios) .playcard .k-btn-primary { animation: kp-nudge 2.8s ease-in-out 1.2s infinite; }
+  html:not(.k-ios) .stattile::after { animation: kp-float 6s ease-in-out infinite; }
+
+  /* answer feedback */
+  html:not(.k-ios) .qcard.was-right { animation: kp-correct .6s var(--spring); }
+  html:not(.k-ios) .qcard.was-right::after {
+    content: ""; position: absolute; inset: -3px; border-radius: inherit; pointer-events: none;
+    box-shadow: 0 0 0 4px #1e6b4e, 0 0 0 10px #bdebd3; opacity: 0; animation: kp-ring .9s ease-out;
+  }
+  html:not(.k-ios) .choice.is-right { animation: kp-pop .5s var(--spring); }
+  html:not(.k-ios) .lessoncard { animation: kp-slide .45s var(--spring) backwards; }
+  html:not(.k-ios) .lessoncard .lc-mark { animation: kp-stamp .5s var(--spring) .15s backwards; }
+  html:not(.k-ios) .round-meter i.ok, html:not(.k-ios) .round-meter i.miss { animation: kp-pip .45s var(--spring); }
+  html:not(.k-ios) .summary .sum-meter i { animation: kp-pip .45s var(--spring) backwards; }
+  html:not(.k-ios) .summary .sum-score { animation: kp-stamp .6s var(--spring) .5s backwards; }
+}
+html:not(.k-ios) .qcard { position: relative; }
+
+@keyframes kp-enter { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+@keyframes kp-rise { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+@keyframes kp-nudge { 0%, 82%, 100% { transform: none; } 88% { transform: translateY(-3px) scale(1.04); } 94% { transform: translateY(0) scale(.99); } }
+@keyframes kp-float { 50% { transform: translate(-6px, 6px) scale(1.08); } }
+@keyframes kp-correct { 35% { transform: scale(1.02) rotate(-.4deg); } 70% { transform: scale(.995); } }
+@keyframes kp-ring { 0% { opacity: .9; transform: scale(.98); } 100% { opacity: 0; transform: scale(1.03); } }
+@keyframes kp-pop { 0% { transform: scale(1); } 40% { transform: scale(1.08) rotate(-2deg); } 100% { transform: scale(1); } }
+@keyframes kp-slide { from { opacity: 0; transform: translateY(22px) scale(.97); } }
+@keyframes kp-stamp { from { opacity: 0; transform: scale(.4) rotate(-12deg); } }
+@keyframes kp-pip { 0% { transform: scaleY(1); } 45% { transform: scaleY(1.9) scaleX(1.06); } }
+
+/* confetti (made by js/polish.js on the round summary) */
+.kp-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 95; overflow: hidden; }
+.kp-confetti i { position: absolute; top: -16px; width: 9px; height: 14px; border-radius: 2px; opacity: .95; will-change: transform; animation: kp-fall var(--t, 2.4s) cubic-bezier(.25, .6, .4, 1) var(--d, 0s) forwards; }
+.kp-confetti i:nth-child(3n) { border-radius: 50%; width: 10px; height: 10px; }
+@keyframes kp-fall { to { transform: translate(var(--x, 0), 105vh) rotate(var(--r, 540deg)); opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .kp-confetti { display: none; } }
