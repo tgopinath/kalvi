@@ -126,13 +126,14 @@
       <div class="hero">${deco()}<div class="hello">${avatar(p, 72)}${PLAY.mani('wave', innerWidth > 900 ? 130 : 60)}<div><p class="eyebrow">${new Date().toLocaleDateString(I18N.lang === 'ta' ? 'ta-IN' : 'en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p><h1>${greet(p)} <span class="stk pink" style="--r:-8deg">${t('play.play')}</span></h1></div></div></div>
       <div class="stattiles"><div class="stattile pink"><b>${totalStars}</b><span>${t('play.stars', { n: '' }).trim()}</span></div><div class="stattile yellow">${PLAY.kolam(streak)}<span>${t('home.streak')}: ${streak}</span></div><div class="stattile mint">${PLAY.ring(done, goal)}<span>${t('play.goal', { a: done, b: goal })}</span></div></div>
       <article class="playcard"><div><span class="stk purple" style="--r:-4deg">${t('home.warmTitle')}</span><h2>${warmDone ? t('home.warmAgain') : t('play.startToday')}</h2><p>${warmDone ? t('home.warmDone') : t('play.startTodayBody')}</p><button class="k-btn k-btn-primary k-btn-lg" id="warmBtn">${t('common.start')}</button>${dueN ? ` <button class="k-btn k-btn-outline k-btn-lg" id="revBtn">${t('home.reviewTitle')} · ${dueN}</button>` : ''}</div>${icon('rocket')}</article>
+      ${window.QUESTS ? QUESTS.card(p) : ''}
       ${lt ? `<a class="continuecard" data-subject="${lt[0]}" href="#/t/${lt[0]}/${lt[1].id}">${icon(ICON['t:' + lt[0]][lt[1].id] || ICON[lt[0]])}<span><span class="eyebrow">${t('play.continue')}</span><b>${t(lt[1].title)}</b></span></a>` : ''}
       <div class="carousel-ctrl" style="margin-top:22px"><h2 class="section" style="margin:0;flex:1">${t('play.subjects')}</h2><button class="k-iconbtn" data-car="-1" aria-label="${t('common.back')}"><svg class="k-icon"><use href="#i-back"/></svg></button><button class="k-iconbtn" data-car="1" aria-label="${t('common.next')}"><svg class="k-icon"><use href="#i-next"/></svg></button></div>
       <div class="carousel"><div class="carousel-track" id="subjTrack">${Store.SUBJECTS.filter(s => SUBJ[s].topics.length).map((s, i) => `<a class="subjcard2" data-subject="${s}" href="#/s/${s}"><span class="num">0${i + 1}</span><div class="blobart">${icon(ICON[s])}</div><h3>${t('subj.' + s + '.title')}</h3><p>${t('subj.' + s + '.blurb')}</p></a>`).join('')}</div><div class="dots" aria-hidden="true">${Store.SUBJECTS.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div></div>
       <div class="marquee" aria-hidden="true"><div class="marquee-track">${[0, 1].map(() => [...Store.SUBJECTS.map((s, i) => `<span class="stk ${STK[i]}">${icon(ICON[s])}${t('subj.' + s + '.title')}</span>`), `<span class="stk yellow">${icon('star')}${t('play.stars', { n: totalStars })}</span>`, `<a class="stk pink" href="#/stickers">${icon('trophy')}${t('play.stickers')} · ${stickers}</a>`].join('')).join('')}</div></div>
       <h2 class="section">${t('play.shelf')}</h2>
       <div class="games">${gameCards(p, ['maths', 'english', 'science', 'world'], 2)}</div>
-      <p class="small"><a href="#/stickers">${t('play.stickers')}</a> · <a href="#/credits">${t('credits.title')}</a></p>
+      <p class="small"><a href="#/stickers">${t('play.stickers')}</a> · <a href="#/quests">${t('quests.title')}</a> · <a href="#/classes">${t('cpath.link')}</a> · <a href="#/credits">${t('credits.title')}</a></p>
     </section>`;
     $('#warmBtn').onclick = warmup; $('#revBtn') && ($('#revBtn').onclick = review); AGE.birthdayCheck(p);
     const tr = $('#subjTrack'), dots = $$('.dots i');
@@ -204,7 +205,7 @@
   }
   function progress() {
     const p = Store.current(); const days = [...Array(14)].map((_, i) => Store.addDays(Store.today(), i - 13));
-    main.innerHTML = `<section class="page progress"><p class="eyebrow">${esc(p.name)} · ${t('prof.ageIs', { n: p.age })}</p><h1>${t('prog.title')}</h1>
+    main.innerHTML = `<section class="page progress"><p class="eyebrow">${esc(p.name)} · ${t('prof.ageIs', { n: p.age })} · <a href="#/classes">${t('cpath.yourClass', { c: AGE.cls(AGE.clamp(p.age)) })}</a></p><h1>${t('prog.title')}</h1>
       <div class="stats"><div class="k-stat"><span class="k-stat-label">${t('home.streak')}</span><span class="k-stat-value">${Store.streak(p)}</span></div><div class="k-stat"><span class="k-stat-label">${t('home.dueLabel')}</span><span class="k-stat-value">${dueAll(p).length}</span></div></div>
       <h2 class="section">${t('prog.last14')}</h2><div class="cal" role="list">${days.map(d => `<span role="listitem" class="${p.days[d] ? 'on' : ''}" title="${d}: ${p.days[d] || 0}" aria-label="${d}: ${p.days[d] || 0}"><i style="--v:${Math.min(1, (p.days[d] || 0) / 20)}"></i><small>${+d.slice(8)}</small></span>`).join('')}</div>
       <h2 class="section">${t('prog.bySubject')}</h2>

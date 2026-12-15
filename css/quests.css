@@ -1,0 +1,13 @@
+/* Weekly quests, family board and class path */
+.questcard { margin-top: 12px; }
+.questcard > span { flex: 1; }
+.questcard .mbar { width: 96px; }
+.qlist .step.done .step-n { background: var(--acc, var(--ink)); color: #fff; }
+.qlist .step-body, .cplist .step-body { display: grid; gap: 6px; }
+.qfam { list-style: none; padding: 0; display: grid; gap: 8px; }
+.qfam .who-item { cursor: default; }
+.cplist .step.here { outline: 2px solid var(--ink); border-radius: 18px; padding: 8px; }
+.cplist .step.done { opacity: .78; }
+.cplist h2 { margin: 2px 0 4px; font-size: 1.2rem; }
+.cplist .chips { margin: 6px 0; list-style: none; padding: 0; }
+.cplist .chips a { min-height: 40px; font-size: .9rem; }
