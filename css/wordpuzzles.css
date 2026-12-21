@@ -1,6 +1,6 @@
 /* Word puzzles (js/wordpuzzles.js): crisp 3D-edged tiles on dark art boards, calm and editorial. */
 .wp-board { padding: 12px; }
-.wp-ta { font-family: "Noto Sans Tamil", var(--font-sans); color: var(--ink-2); }
+.wp-ta { font-family: "BT Emoji", "Noto Sans Tamil", var(--font-sans); color: var(--ink-2); }
 .wp-msg { min-height: 24px; margin: 8px 0 0; text-align: center; font: 700 16px/1.45 var(--font-sans); color: var(--ink-2); }
 .wp-msg .wp-ta { font-weight: 400; margin-left: 4px; }
 .wp-chg { color: var(--acc, #b86e00); font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
@@ -91,7 +91,7 @@ span.wp-lcell { cursor: default; }
 .wp-part.p0 { background: #f0b35a; color: #2a1700; }
 .wp-part.p1 { background: #5fd3c9; color: #032a2a; }
 .wp-part.p2 { background: #c7cdf9; color: #1e1b4b; }
-body.lang-ta .wp-part small { font-family: "Noto Sans Tamil", var(--font-sans); text-transform: none; letter-spacing: 0; }
+body.lang-ta .wp-part small { font-family: "BT Emoji", "Noto Sans Tamil", var(--font-sans); text-transform: none; letter-spacing: 0; }
 
 /* missing letters */
 .wp-missing { display: grid; gap: 10px; justify-items: center; }

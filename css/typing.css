@@ -28,7 +28,7 @@
 .ty-text { position: relative; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--acc); border-radius: var(--radius-lg); padding: 14px 16px 12px; cursor: text; }
 .ty-text .eyebrow { margin: 0 0 6px; }
 .ty-line { font: 700 26px/1.6 var(--font-sans); letter-spacing: .02em; overflow-wrap: anywhere; color: var(--ink); min-height: 1.6em; }
-.ty-text.ta .ty-line { font-family: 'Noto Sans Tamil', var(--font-sans); letter-spacing: 0; font-size: 28px; }
+.ty-text.ta .ty-line { font-family: "BT Emoji", 'Noto Sans Tamil', var(--font-sans); letter-spacing: 0; font-size: 28px; }
 .ty-line .done { color: var(--ink-muted); }
 .ty-line .cur { background: var(--acc-soft, var(--surface-sunken)); border-bottom: 3px solid var(--acc); border-radius: 3px; padding: 0 1px; }
 .ty-line .sp { display: inline-block; min-width: .35em; }
@@ -58,7 +58,7 @@
 .ty-key .k-main[lang="ta"] { font: 700 19px/1 'Noto Sans Tamil', var(--font-sans); }
 .ty-key .k-word { font-size: 13px; }
 .ty-key .k-alt { position: absolute; top: 3px; left: 5px; font-size: 11px; color: #aab2c2; font-weight: 700; }
-.ty-key .k-alt[lang="ta"] { font-family: 'Noto Sans Tamil', var(--font-sans); }
+.ty-key .k-alt[lang="ta"] { font-family: "BT Emoji", 'Noto Sans Tamil', var(--font-sans); }
 .ty-key .k-qw { position: absolute; bottom: 2px; right: 4px; font-size: 10px; color: #9aa3b4; }
 .ty-key.bump::after { content: ''; position: absolute; bottom: 6px; left: 50%; width: 12px; height: 2px; margin-left: -6px; border-radius: 1px; background: #9aa3b4; }
 .ty-key.next { background: var(--f); color: #10131a; border-color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--f) 55%, transparent), 0 0 18px color-mix(in srgb, var(--f) 60%, transparent); z-index: 1; }
@@ -90,7 +90,7 @@
 .ty-hands .knk { fill: none; stroke: rgba(60, 30, 15, .28); stroke-width: 1.5; stroke-linecap: round; }
 .ty-hands .hl { fill: #aab2c2; font: 700 15px var(--font-sans); }
 .ty-hands .hl.on { fill: #fff; }
-.ty-hands .hl[lang="ta"] { font-family: 'Noto Sans Tamil', var(--font-sans); }
+.ty-hands .hl[lang="ta"] { font-family: "BT Emoji", 'Noto Sans Tamil', var(--font-sans); }
 .ty-hands .hn { fill: #8f98aa; font: 700 12px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; }
 
 /* posture card */

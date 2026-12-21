@@ -415,7 +415,7 @@
     k.restore();
   }
   function dotted(k, P, col, r = 2.1, gap = 8) { k.fillStyle = col; const n = Math.max(1, Math.round(plen(P) / gap)); resample(P, n + 1).forEach(p => { k.beginPath(); k.arc(p[0], p[1], r, 0, 7); k.fill(); }); }
-  function cBadge(k, p, n, fill, ink = '#fff') { k.save(); k.fillStyle = fill; k.beginPath(); k.arc(p[0], p[1], 10, 0, 7); k.fill(); k.fillStyle = ink; k.font = '900 12px Lato, sans-serif'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText(String(n), p[0], p[1] + .5); k.restore(); }
+  function cBadge(k, p, n, fill, ink = '#fff') { k.save(); k.fillStyle = fill; k.beginPath(); k.arc(p[0], p[1], 10, 0, 7); k.fill(); k.fillStyle = ink; k.font = '900 12px "BT Emoji", Lato, sans-serif'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText(String(n), p[0], p[1] + .5); k.restore(); }
   function cArrow(k, P, col) { const m = atFrac(P, .55), s = 12, a = m.a; k.save(); k.fillStyle = col; k.beginPath(); k.moveTo(m.p[0] + Math.cos(a) * s, m.p[1] + Math.sin(a) * s); k.lineTo(m.p[0] + Math.cos(a + 2.5) * s * .8, m.p[1] + Math.sin(a + 2.5) * s * .8); k.lineTo(m.p[0] + Math.cos(a - 2.5) * s * .8, m.p[1] + Math.sin(a - 2.5) * s * .8); k.closePath(); k.fill(); k.restore(); }
   // animated stroke-order demo on the guide canvas; calls done() at the end. Reduced motion: no animation.
   function animate(pad, g, acc, base, done) {
@@ -532,7 +532,7 @@
   function dilate(m, r) { const o = new Uint8Array(m.length); for (let y = 0; y < GRID; y++) for (let x = 0; x < GRID; x++) if (m[y * GRID + x]) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < GRID && Y < GRID) o[Y * GRID + X] = 1; } return o; }
   const count = m => m.reduce((a, v) => a + v, 0);
   function taLayout(ch) {
-    const k = document.createElement('canvas').getContext('2d'); k.font = '400 100px "Noto Sans Tamil", sans-serif';
+    const k = document.createElement('canvas').getContext('2d'); k.font = '400 100px "BT Emoji", "Noto Sans Tamil", sans-serif';
     const m = k.measureText(ch), asc = m.actualBoundingBoxAscent || 70, des = m.actualBoundingBoxDescent || 0, lft = m.actualBoundingBoxLeft || 0, rgt = m.actualBoundingBoxRight || 70;
     const s = Math.min(170 / (asc + des), 230 / (lft + rgt)), fs = 100 * s;
     return { fs, x: L / 2 - (rgt - lft) / 2 * s, y: (OY + OY + 10 * U) / 2 - (des - asc) / 2 * s, box: { x0: L / 2 - (lft + rgt) / 2 * s, x1: L / 2 + (lft + rgt) / 2 * s, y0: (OY + OY + 10 * U) / 2 - (asc + des) / 2 * s, y1: (OY + OY + 10 * U) / 2 + (asc + des) / 2 * s } };

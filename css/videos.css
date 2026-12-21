@@ -29,7 +29,7 @@
 .vp-prog { flex: 1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .vp-prog span { display: block; height: 100%; width: 0; background: var(--acc); }
 .vp-cap { min-height: 52px; margin: 0; padding: 8px 12px; border-left: 3px solid var(--acc); font-size: 17px; line-height: 25px; font-weight: 700; color: var(--ink); }
-.vp-cap[lang="ta"] { font-family: 'Noto Sans Tamil', var(--font-sans); font-size: 16px; line-height: 26px; }
+.vp-cap[lang="ta"] { font-family: "BT Emoji", 'Noto Sans Tamil', var(--font-sans); font-size: 16px; line-height: 26px; }
 .vp-ctrls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .vp-ctrls .k-btn, .vp-ctrls .seg button { min-height: 48px; }
 .vp-play { min-width: 132px; }

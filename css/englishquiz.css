@@ -1,7 +1,7 @@
 /* English quiz: only what the shared round UI does not already cover. */
 .eq-board { display: grid; gap: 10px; justify-items: center; align-content: center; width: 100%; min-height: 64px; text-align: center; }
 .eq-word { margin: 0; font-size: 44px; font-weight: 900; line-height: 1.1; color: var(--board-ink); letter-spacing: .01em; overflow-wrap: anywhere; }
-.eq-word.ta { font-family: 'Noto Sans Tamil', var(--font-sans); font-size: 36px; }
+.eq-word.ta { font-family: "BT Emoji", 'Noto Sans Tamil', var(--font-sans); font-size: 36px; }
 .board.light .eq-word { color: var(--ink); }
 .eq-pic { width: 100%; max-width: 320px; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-md, 12px); background: #222; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
 .eq-pic.sm { max-width: 180px; }
@@ -29,7 +29,7 @@
 .qcard:has(.eq-board) .choices .choice:nth-child(4n+3) { --tint: #b9b4f0; }
 .qcard:has(.eq-board) .choices .choice:nth-child(4n+4) { --tint: #f3a9b5; }
 .qcard:has(.eq-board) .choices .choice.is-right { background: var(--success-soft); }
-.qcard:has(.eq-board) .choices .choice[lang="ta"] { font-family: 'Noto Sans Tamil', var(--font-sans); font-size: 19px; }
+.qcard:has(.eq-board) .choices .choice[lang="ta"] { font-family: "BT Emoji", 'Noto Sans Tamil', var(--font-sans); font-size: 19px; }
 .qcard:has(.eq-board) .choices.pics .choice { padding: 8px; }
 .qcard:has(.eq-board) .choices:not(.pics) .choice { text-align: center; }
 body.age-3 .qcard:has(.eq-board) .choices .choice, body.age-4 .qcard:has(.eq-board) .choices .choice { min-height: 120px; }
