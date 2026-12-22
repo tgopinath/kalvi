@@ -446,8 +446,8 @@
     const ta = kind === 'uyir', lng = ta ? 'ta' : 'en';
     const cap = { upper: 'Upper', lower: 'Lower', digit: 'Digit', uyir: 'Ta' }[kind], key = 'draw.q.' + (young ? 'trace' : 'write') + cap;
     const descs = g.strokes.map((_, i) => strokeDesc(g, i)), full = glyphSVG(g, { label: ch });
-    const say = ta ? [{ text: t(key, { c: ch }), lang: I18N.lang === 'ta' ? 'ta' : 'en' }].concat(I18N.lang === 'ta' ? [] : [{ text: ch, lang: 'ta' }])
-      : I18N.lang === 'en' ? [{ text: t(key, { c: ch }), lang: 'en' }] : [{ text: t('draw.say.' + { upper: 'capital', lower: 'small', digit: 'number' }[kind]), lang: 'ta' }, { text: ch, lang: 'en' }, { text: t('draw.say.' + (young ? 'trace' : 'write')), lang: 'ta' }];
+    const say = ta ? [{ text: t(key, { c: ch }), lang: I18N.lang }].concat(I18N.lang === 'ta' ? [] : [{ text: ch, lang: 'ta' }])
+      : I18N.lang === 'en' ? [{ text: t(key, { c: ch }), lang: 'en' }] : [{ text: t('draw.say.' + { upper: 'capital', lower: 'small', digit: 'number' }[kind]), lang: I18N.lang }, { text: ch, lang: 'en' }, { text: t('draw.say.' + (young ? 'trace' : 'write')), lang: I18N.lang }];
     const st = { pad: null, wrong: 0, res: null, face: null };
     const cov = ta ? taCoverage(ch, young) : null; // Tamil fallback: how much of the real letter the ink covers
     const okCount = () => st.pad ? st.pad.strokes.filter(s => s.ok).length : 0;
@@ -577,7 +577,7 @@
     };
     const big = taSVG(ch);
     const why = { steps: [{ text: t('draw.y.ta', { c: `<b lang="ta">${ch}</b>`, w: word }), vis: big }, { text: t('draw.y.taCheck') }], rule: t('draw.y.taRule') };
-    return { kind: 'custom', prompt: t(key, { c: `<b class="dr-ch" lang="ta">${ch}</b>` }), promptText: t(key, { c: ch }), say: [{ text: t(key, { c: ch }), lang: I18N.lang === 'ta' ? 'ta' : 'en' }].concat(I18N.lang === 'ta' ? [] : [{ text: ch, lang: 'ta' }]), autoSay: young,
+    return { kind: 'custom', prompt: t(key, { c: `<b class="dr-ch" lang="ta">${ch}</b>` }), promptText: t(key, { c: ch }), say: [{ text: t(key, { c: ch }), lang: I18N.lang }].concat(I18N.lang === 'ta' ? [] : [{ text: ch, lang: 'ta' }]), autoSay: young,
       hints: ladder(t('draw.h.ta1'), { text: t('draw.h.ta2'), vis: big }, { text: t('draw.h.ta3', { c: ch }) + ' ' + t('draw.y.ta', { c: ch, w: word }), vis: big }), hintRevealsAnswer: true,
       answerText: `<span class="dr-ans" lang="ta">${ch}</span>`, why,
       mount(el, api) {
@@ -901,7 +901,7 @@
       box.innerHTML = g.length ? g.map((d, i) => `<button type="button" class="dr-thumb" data-i="${i}" aria-label="${t('draw.book.view', { n: i + 1 })}"><img src="${d.src}" alt="" width="160" height="120"></button>`).join('') : `<p class="muted">${t('draw.book.none')}</p>`;
       box.querySelectorAll('.dr-thumb').forEach(b => b.onclick = () => {
         const i = +b.dataset.i, d = g[i];
-        App.dialog(`<figure class="dr-view"><img src="${d.src}" alt="${t('draw.book.view', { n: i + 1 })}"><figcaption class="small muted">${new Date(d.at).toLocaleDateString(I18N.lang === 'ta' ? 'ta-IN' : 'en-IN')}</figcaption></figure>
+        App.dialog(`<figure class="dr-view"><img src="${d.src}" alt="${t('draw.book.view', { n: i + 1 })}"><figcaption class="small muted">${new Date(d.at).toLocaleDateString(I18N.locale())}</figcaption></figure>
           <div class="row-actions"><button type="button" class="k-btn k-btn-outline pill dr-del">${t('common.delete')}</button><button type="button" class="k-btn k-btn-primary" data-close>${t('common.close')}</button></div>`,
         dlg => { dlg.querySelector('.dr-del').onclick = () => { extras(p).gallery.splice(i, 1); Store.save(); App.closeDialog(); gallery(); say(t('draw.book.removed')); }; });
       });

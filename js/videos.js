@@ -159,7 +159,7 @@
       <button type="button" class="k-btn k-btn-primary k-btn-lg vp-play" data-a="play" aria-label="${t('videos.play')}"><svg class="k-icon" aria-hidden="true"><use href="#i-next"/></svg><span>${t('videos.play')}</span></button>
       <button type="button" class="k-btn k-btn-outline pill" data-a="back"><svg class="k-icon" aria-hidden="true"><use href="#i-undo"/></svg>${t('videos.back10')}</button>
       <button type="button" class="k-btn k-btn-outline pill" data-a="cc" aria-pressed="true">${t('videos.cc')}</button>
-      <div class="seg" role="group" aria-label="${t('videos.ccLang')}"><button type="button" data-cl="en" lang="en">EN</button><button type="button" data-cl="ta" lang="ta">தமிழ்</button></div>
+      <div class="seg" role="group" aria-label="${t('videos.ccLang')}"><button type="button" data-cl="en" lang="en">EN</button><button type="button" data-cl="ta" lang="ta">தமிழ்</button><button type="button" data-cl="hi" lang="hi">हिंदी</button></div>
       <div class="seg" role="group" aria-label="${t('videos.speed')}"><button type="button" data-sp="0.75">0.75×</button><button type="button" data-sp="1">1×</button></div>
       <button type="button" class="k-btn k-btn-outline pill" data-a="full">${t('videos.full')}</button></div>`;
   }
@@ -206,7 +206,7 @@
     shell(main, x, scene(r0[0], r0[1](0)) + `<button type="button" class="vp-big" data-a="play" aria-label="${t('videos.play')}"><svg class="k-icon" aria-hidden="true"><use href="#i-next"/></svg></button>`);
     const stage = main.querySelector('#stage'), cap = main.querySelector('#cap'), bar = main.querySelector('.vp-prog'), time = main.querySelector('.vp-time'), panel = main.querySelector('#panel');
     let lastRow = -1, lastK = -1; if (!S.pos) cap.textContent = t('videos.pressPlay');
-    const capRow = () => { const r = R[lastRow]; if (!Array.isArray(r)) return; cap.textContent = r[3][S.cl === 'ta' ? 1 : 0]; cap.lang = S.cl; };
+    const capRow = () => { const r = R[lastRow]; if (!Array.isArray(r)) return; cap.textContent = I18N.pick(r[3], S.cl); cap.lang = S.cl; };
     const draw = () => {
       const { i, k } = at(S.pos), r = R[i];
       if (Array.isArray(r)) { const kk = RM() ? Math.round(k * 3) / 3 : k; if (i !== lastRow || kk !== lastK) { stage.innerHTML = scene(r[0], r[1](kk)); lastK = kk; } if (i !== lastRow) { lastRow = i; capRow(); if (S.playing) Voice.play([{ text: L(r[3]), lang: I18N.lang }], null, { rate: 0.9 * S.speed }); } }
@@ -290,7 +290,7 @@
     }
     shell(main, x, `<video preload="none" playsinline poster="${x.poster}" src="${x.src}" aria-label="${esc(L(x.title))}"></video><button type="button" class="vp-big" data-a="play" aria-label="${t('videos.play')}"><svg class="k-icon" aria-hidden="true"><use href="#i-next"/></svg></button>`);
     const v = main.querySelector('video'), cap = main.querySelector('#cap'), bar = main.querySelector('.vp-prog'), time = main.querySelector('.vp-time'), panel = main.querySelector('#panel');
-    const cue = () => { const c = [...x.cues].reverse().find(c => v.currentTime >= c[0]); cap.textContent = c ? c[1][S.cl === 'ta' ? 1 : 0] : ''; cap.lang = S.cl; };
+    const cue = () => { const c = [...x.cues].reverse().find(c => v.currentTime >= c[0]); cap.textContent = c ? I18N.pick(c[1], S.cl) : ''; cap.lang = S.cl; };
     v.ontimeupdate = () => { const d = v.duration || x.dur, pc = Math.round(v.currentTime / d * 100); bar.firstElementChild.style.width = pc + '%'; bar.setAttribute('aria-valuenow', pc); time.textContent = `${fmt(v.currentTime)} / ${fmt(d)}`; cue(); };
     v.onplay = () => { S.playing = true; syncCtrls(main); }; v.onpause = () => { S.playing = false; syncCtrls(main); };
     v.onended = () => { if (S.stage !== 'play') return; S.stage = 'q'; cap.textContent = t('videos.ended');

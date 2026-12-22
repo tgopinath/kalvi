@@ -129,7 +129,7 @@
   } });
 
   const nm = k => t('spz.it.' + k);
-  const pair = p => p[I18N.lang === 'ta' ? 1 : 0];
+  const pair = p => I18N.pick(p);
   const IMG = { sun: 'sunpic', leaves: 'leaf', lotus: 'pond', sprout: 'greengram', flower: 'flower2' };
   function photoOf(k) { const p = SCIENCE.photo(IMG[k] || k); return p ? { ...p, alt: nm(k) } : null; }
   const anyPhoto = (...ks) => { for (const k of ks) { const p = photoOf(k); if (p) return p; } return photoOf('leaf'); };

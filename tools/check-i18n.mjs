@@ -1,7 +1,8 @@
-// Checks i18n: every leaf is an [en, ta] pair with Tamil text, and every literal t('key') used in js/ exists.
-import fs from 'node:fs'; import vm from 'node:vm';
+// Checks i18n: every leaf is an [en, ta] pair with Tamil text, every literal t('key') used in js/ exists, and every
+// string that has Tamil also has Hindi in js/i18n-hi.js (same placeholders). Exits 1 if any Hindi is missing.
+import fs from 'node:fs'; import vm from 'node:vm'; import { tamilPairs } from './i18n-pairs.mjs';
 const ctx = { window: {}, console }; ctx.window = ctx; vm.createContext(ctx);
-const files = fs.readdirSync('js').filter(f => f.endsWith('.js'));
+const files = fs.readdirSync('js').filter(f => f.endsWith('.js') && f !== 'i18n-hi.js');
 vm.runInContext(fs.readFileSync('js/i18n.js', 'utf8'), ctx);
 // modules that register their own strings with I18N.add(...) — evaluate just those calls
 for (const f of files) { const src = fs.readFileSync('js/' + f, 'utf8'); for (const m of src.matchAll(/I18N\.add\((\{[\s\S]*?\})\s*\);?\s*\n/g)) { if (f === 'i18n.js') continue; try { vm.runInContext('I18N.add(' + m[1] + ')', ctx); } catch {} } }
@@ -11,3 +12,12 @@ const isPair = v => Array.isArray(v) && v.length === 2 && v.every(x => typeof x 
 const get = k => k.split('.').reduce((o, x) => o?.[x], L), missing = new Set();
 for (const f of files) { const src = fs.readFileSync('js/' + f, 'utf8'); for (const m of src.matchAll(/\bt\('([a-zA-Z0-9_.]+)'/g)) if (get(m[1]) == null) missing.add(f + ': ' + m[1]); }
 console.log('empty Tamil:', bad.length, bad.slice(0, 20)); console.log('Tamil looks untranslated:', noTa.length, noTa.slice(0, 30)); console.log('missing keys:', missing.size, [...missing].slice(0, 40));
+
+// ---- Hindi: no missing keys against Tamil ----
+vm.runInContext(fs.readFileSync('js/i18n-hi.js', 'utf8'), ctx);
+const HI = ctx.I18N.HI, hiMissing = [], hiPh = [], ph = s => (s.match(/\{\w+\}/g) || []).sort().join();
+const treePairs = []; (function walk(o) { for (const v of Object.values(o)) { if (isPair(v)) { if (/[஀-௿]/.test(v[1]) && !/[஀-௿]/.test(v[0])) treePairs.push(v[0]); } else if (v && typeof v === 'object') walk(v); } })(L);
+const want = new Set([...treePairs, ...tamilPairs('js').map(p => p.en)]);
+for (const en of want) { const hi = HI[en]; if (!hi) hiMissing.push(en); else if (ph(en) !== ph(hi)) hiPh.push(en); }
+console.log(`Hindi: ${want.size - hiMissing.length} of ${want.size} Tamil-translated strings have Hindi`); console.log('Hindi missing:', hiMissing.length, hiMissing.slice(0, 20)); console.log('Hindi placeholders differ:', hiPh.length, hiPh.slice(0, 20));
+if (hiMissing.length || hiPh.length) process.exitCode = 1;

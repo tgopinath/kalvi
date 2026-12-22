@@ -35,7 +35,7 @@
   const photo = f => { const p = window.PICS?.[f]; return p ? { src: p.src, credit: p.credit, href: p.page, alt: things(f) } : undefined; };
   const frame = n => V.tenFrame({ n, frames: Math.max(1, Math.ceil(n / 10)) });
   const fivesStep = n => { const k = Math.floor(n / 5), rr = n % 5; return { text: k === 0 ? t('mq.y.ones', { n }) : rr ? t('mq.y.fives', { k, f: k * 5, r: rr, n }) : t('mq.y.fivesExact', { k, n }), vis: frame(n) }; };
-  const wordStep = n => ({ text: t('mq.y.word', { n, en: I18N.numWord(n, 'en'), ta: I18N.numWord(n, 'ta') }) });
+  const wordStep = n => ({ text: t('mq.y.word', { n, en: I18N.numWord(n, 'en'), ta: I18N.numWord(n, I18N.lang === 'hi' ? 'hi' : 'ta') }) });
 
   // ---------- registration: every quiz skill gets the answer-revealing ladder and, in Beat your best, a ring ----------
   const SEC = { 'mq.word': 45, 'mq.money': 30, 'mq.estimate': 30, 'mq.frac': 25 };

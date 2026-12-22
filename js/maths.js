@@ -21,7 +21,7 @@
     const steps = [];
     if (n <= 10) { const a = Math.min(5, n), b = n - a; steps.push({ text: t('m.y.rows', { a, b }) }, { text: t('m.y.rowsSum', { a, b, n }) }); }
     else { steps.push({ text: t('m.y.frames', { r: n - 10 }) }, { text: t('m.y.framesSum', { r: n - 10, n }) }); }
-    steps.push({ text: t('m.y.word', { n, en: I18N.numWord(n, 'en'), ta: I18N.numWord(n, 'ta') }) });
+    steps.push({ text: t('m.y.word', { n, en: I18N.numWord(n, 'en'), ta: I18N.numWord(n, I18N.lang === 'hi' ? 'hi' : 'ta') }) });
     const fruit = n <= 10 && r() < 0.6 ? r.pick(COUNTERS) : null;
     if (fruit) { const src = `img/counters/${fruit}.webp`, nm = t('m.fruit.' + fruit); steps.unshift({ text: t('m.y.fruitRow', { n, f: nm }), vis: V.tenFrame({ n, frames: 1 }) });
       return { kind: 'num', prompt: t('m.q.countFruit', { f: nm }), visual: `<div class="fruitrow" aria-label="${n}">${Array.from({ length: n }, () => `<img src="${src}" alt="">`).join('')}</div>`, boardClass: 'light', answer: n, hints: [t('m.h.countTouch'), t('m.h.count')], why: { steps, photo: { src, credit: PICS[fruit].credit, href: PICS[fruit].page, alt: fruit } } }; }

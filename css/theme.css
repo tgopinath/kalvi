@@ -76,7 +76,7 @@ body.lang-ta h1, body.lang-ta .big { font-size: 34px; } @media (min-width: 900px
 
 /* stickers + decorative shapes */
 .stk { display: inline-block; padding: 6px 14px; border: 2px solid var(--ink); border-radius: 999px; font: 900 13px/1 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); transform: rotate(var(--r, -6deg)); box-shadow: 2px 2px 0 var(--ink); white-space: nowrap; }
-body.lang-ta .stk { letter-spacing: 0; text-transform: none; font-size: 14px; }
+body.lang-ta .stk, body.lang-hi .stk { letter-spacing: 0; text-transform: none; font-size: 14px; }
 .stk.pink { background: var(--pink); } .stk.yellow { background: var(--yellow); } .stk.mint { background: var(--mint); } .stk.purple { background: var(--purple); color: #fff; }
 .deco { position: absolute; pointer-events: none; z-index: 0; }
 .hero { position: relative; padding: 18px 0 8px; overflow: hidden; }

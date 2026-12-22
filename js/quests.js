@@ -93,6 +93,7 @@
         ${tps.length ? `<ul class="chips">${tps.map(x => `<li><a class="k-btn k-btn-outline pill k-btn-sm" data-subject="${x.s}" href="#/t/${x.s}/${x.tp.id}">${t('subj.' + x.s + '.title')} · ${t(x.tp.title)}</a></li>`).join('')}</ul>` : `<p class="muted small">${t('cpath.nothing')}</p>`}
         ${gs.length ? `<p class="small muted">${t('cpath.games')}: ${gs.map(g => t(g.title)).join(', ')}</p>` : ''}</div></li>`; }).join('')}</ol>
       <p class="small muted">${t('cpath.note')}</p>
+      <p><a class="k-btn k-btn-outline pill" href="#/curriculum">${t('cmap.link')}</a></p>
     </section>`;
   }
   ROUTES.quests = { render: page };

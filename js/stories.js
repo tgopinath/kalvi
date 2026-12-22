@@ -27,7 +27,7 @@
     play: ['Read this page', 'இந்தப் பக்கத்தைப் படி'], pause: ['Pause', 'இடைநிறுத்து'],
     prev: ['Previous page', 'முந்தைய பக்கம்'], next: ['Next page', 'அடுத்த பக்கம்'], finish: ['Finish', 'முடி'],
     pageOf: ['Page {a} of {b}', '{b}-இல் பக்கம் {a}'], pagesNav: ['Pages', 'பக்கங்கள்'],
-    showTa: ['Show Tamil', 'தமிழில் காட்டு'], hideTa: ['Hide Tamil', 'தமிழை மறை'],
+    showTa: ['Show Tamil', 'தமிழில் காட்டு'], hideTa: ['Hide Tamil', 'தமிழை மறை'], showHi: ['Show Hindi', 'இந்தியில் காட்டு'], hideHi: ['Hide Hindi', 'இந்தியை மறை'],
     tapHelp: ['Tap any word to hear it and see what it means. Swipe or use the arrow keys to turn the page.', 'எந்தச் சொல்லையும் தொட்டால் அதைக் கேட்கலாம், பொருளையும் பார்க்கலாம். பக்கத்தைத் திருப்ப இழு அல்லது அம்புக்குறி விசைகளைப் பயன்படுத்து.'],
     storyText: ['Story text. Each word is a button.', 'கதை வரிகள். ஒவ்வொரு சொல்லும் ஒரு பொத்தான்.'],
     pop: { label: ['Word: {w}', 'சொல்: {w}'], close: ['Close', 'மூடு'], meaningTa: ['In Tamil', 'தமிழில்'], meaningEn: ['Meaning', 'பொருள்'], none: ['Say it slowly, then read the sentence again to work it out.', 'மெதுவாகச் சொல்லிப் பார், பிறகு வாக்கியத்தை மீண்டும் படித்துப் புரிந்துகொள்.'], added: ['Saved to your review words.', 'உன் மீள்பார்வைச் சொற்களில் சேர்க்கப்பட்டது.'] },
@@ -41,7 +41,7 @@
     q: { fromStory: ['From {t}', '{t} கதையிலிருந்து'], wordPic: ['Which picture shows {w}?', '{w} எந்தப் படம்?'], wordTa: ['What does {w} mean?', '{w} என்றால் என்ன?'], wordDef: ['What does {w} mean?', '{w} என்றால் என்ன?'] },
     h: { page: ['Think back to page {n} of the story.', 'கதையின் {n}-ஆம் பக்கத்தை நினைத்துப் பார்.'], quote: ['Page {n} says: {s}', '{n}-ஆம் பக்கம் சொல்வது: {s}'], answer: ['The answer is {a}.', 'பதில் {a}.'], word: ['Say the word aloud and think where you met it.', 'சொல்லைச் சத்தமாகச் சொல்லி, அதை எங்கே பார்த்தாய் என்று யோசி.'], sent: ['Here it is in a sentence: {s}', 'ஒரு வாக்கியத்தில்: {s}'], word2: ['Try each choice in a sentence with the word. Which one makes sense?', 'ஒவ்வொரு தேர்வையும் அந்தச் சொல்லுடன் ஒரு வாக்கியத்தில் வைத்துப் பார். எது பொருந்துகிறது?'] },
     y: {
-      page: ['Page {n} of {t} says: {s}', '{t} கதையின் {n}-ஆம் பக்கம் சொல்வது: {s}'], tamil: ['In Tamil: {s}', 'தமிழில்: {s}'], so: ['So the answer is {a}.', 'எனவே பதில் {a}.'],
+      page: ['Page {n} of {t} says: {s}', '{t} கதையின் {n}-ஆம் பக்கம் சொல்வது: {s}'], tamil: ['In Tamil: {s}', 'தமிழில்: {s}'], hindi: ['In Hindi: {s}', 'இந்தியில்: {s}'], so: ['So the answer is {a}.', 'எனவே பதில் {a}.'],
       word: ['{w} means {ta}.', '{w} என்றால் {ta}.'], def: ['In English: {d}.', 'ஆங்கிலத்தில்: {d}.'],
     },
     scene: {
@@ -69,7 +69,7 @@
   // setting photos for pages that only had a rendered scene
   const SCENE_PHOTO = { plates: 'laddu', pot: 'pongal', train: 'train', sprout: 'greengram', gauge: 'monsoon', palm: 'coconut', money: 'coin10', kite: 'kite', cup: 'rain', mat: 'market', bars: 'laddu' };
   const credit = w => { const p = pic(w); return p ? { src: p.src, credit: p.credit || 'Wikimedia Commons', href: p.page, alt: w } : null; };
-  const L = o => (o ? (I18N.lang === 'ta' ? o.ta : o.en) : '');
+  const L = o => (o ? I18N.pick(o) : '');
   const enSpan = s => `<span lang="en">${esc(s)}</span>`;
   const taSpan = s => `<span lang="ta">${esc(s)}</span>`;
   const quote = s => `<q class="st-quote" lang="en">${esc(s)}</q>`;
@@ -236,18 +236,18 @@
   // ---------- skills ----------
   const en = text => ({ text, lang: 'en' });
   Engine.skill({ id: 'e.story', subject: SUBJ, topic: 'read', name: 'stories.skill.q', bands: { young: [1, 3], older: [1, 3] }, warm: false, gen(lvl, r, ctx) {
-    const { si, qi } = QL[Math.floor(r() * QL.length)], s = STORIES[si], q = s.qs[qi], page = s.pages[q.pg], ta = ctx?.lang === 'ta';
+    const { si, qi } = QL[Math.floor(r() * QL.length)], s = STORIES[si], q = s.qs[qi], page = s.pages[q.pg], ta = ctx?.lang && ctx.lang !== 'en' ? ctx.lang : null;   // the child's own language (Tamil or Hindi) beside the English
     const n = q.pg + 1, opts = r.shuffle([q.a, ...q.o]), aTxt = enSpan(q.a.replace(/\.$/, '')), inRound = Engine.round?.mode === 'story' && Engine.round?.title === s.title.en;
     const cover = coverPage(s);
     return { kind: 'choice',
-      prompt: `${inRound ? '' : `<span class="st-qsrc">${t('stories.q.fromStory', { t: enSpan(s.title.en) })}</span>`}<span lang="en">${esc(q.q.en)}</span>${ta ? `<span class="st-qta" lang="ta">${esc(q.q.ta)}</span>` : ''}`,
-      say: [en(q.q.en), ...(ta ? [{ text: q.q.ta, lang: 'ta' }] : [])],
+      prompt: `${inRound ? '' : `<span class="st-qsrc">${t('stories.q.fromStory', { t: enSpan(s.title.en) })}</span>`}<span lang="en">${esc(q.q.en)}</span>${ta ? `<span class="st-qta" lang="${ta}">${esc(I18N.pick(q.q, ta))}</span>` : ''}`,
+      say: [en(q.q.en), ...(ta ? [{ text: I18N.pick(q.q, ta), lang: ta }] : [])],
       visual: art(cover, true), boardClass: 'photo st-qboard',
       choices: opts.map(o => ({ v: o, html: enSpan(o), say: [en(o)], lang: 'en' })), answer: q.a, answerText: aTxt,
       hints: [{ text: t('stories.h.page', { n }) }, { text: t('stories.h.quote', { n, s: quote(q.line) }) }, { text: t('stories.h.answer', { a: aTxt }) }], hintRevealsAnswer: true,
       why: { steps: [
         { text: t('stories.y.page', { n, t: enSpan(s.title.en), s: quote(q.line) }) },
-        ...(ta ? [{ text: t('stories.y.tamil', { s: taSpan(page.ta) }) }] : []),
+        ...(ta ? [{ text: t(ta === 'hi' ? 'stories.y.hindi' : 'stories.y.tamil', { s: `<span lang="${ta}">${esc(I18N.pick(page, ta))}</span>` }) }] : []),
         { text: t('stories.y.so', { a: aTxt }) },
       ] } };
   } });
@@ -330,7 +330,7 @@
       const badge = !open ? `<span class="k-badge"><svg class="k-icon" aria-hidden="true"><use href="#i-lock"/></svg>${t('stories.badge.locked')}</span>`
         : st.done ? `<span class="k-badge k-badge-success"><svg class="k-icon" aria-hidden="true"><use href="#i-check"/></svg>${t('stories.badge.read')}</span>${st.q ? `<span class="small muted">${t('stories.score', { a: st.q[0], b: st.q[1] })}</span>` : ''}`
         : st.pg > 0 ? `<span class="k-badge k-badge-warning">${t('stories.badge.prog', { a: st.pg + 1, b: s.pages.length })}</span>` : `<span class="k-badge k-badge-info">${t('stories.badge.new')}</span>`;
-      const inner = `<span class="st-cover">${art(coverPage(s), true)}</span><span class="st-meta"><span class="st-badges">${badge}</span><b lang="en">${title}</b>${I18N.lang === 'ta' ? `<span class="small" lang="ta">${esc(s.title.ta)}</span>` : ''}<span class="small muted">${esc(L(s.setting))} · ${t('stories.pages', { n: s.pages.length })}</span></span>`;
+      const inner = `<span class="st-cover">${art(coverPage(s), true)}</span><span class="st-meta"><span class="st-badges">${badge}</span><b lang="en">${title}</b>${I18N.lang !== 'en' ? `<span class="small" lang="${I18N.lang}">${esc(I18N.pick(s.title))}</span>` : ''}<span class="small muted">${esc(L(s.setting))} · ${t('stories.pages', { n: s.pages.length })}</span></span>`;
       return `<li>${open ? `<a class="st-book" href="#/stories/${s.id}" aria-label="${esc(t('stories.open', { t: s.title.en }))}">${inner}</a>` : `<div class="st-book locked" aria-label="${esc(t('stories.lockedCard', { t: s.title.en }))}" role="group">${inner}</div>`}</li>`;
     };
     el.innerHTML = `<section class="page st-shelf-page" data-subject="english">
@@ -348,7 +348,7 @@
     const st = e.r[s.id] || {};
     if (!RD || RD.s !== s) RD = { s, pg: st.done ? 0 : Math.min(st.pg || 0, s.pages.length - 1), tapped: new Set(), showTa: false, playing: false, paused: false, tok: 0, timers: [], mode: e.mode || 'read' };
     RD.mode = e.mode || 'read';
-    const ta = I18N.lang === 'ta';
+    const ta = I18N.lang !== 'en';   // translation toggle in the child's language
     el.innerHTML = `<section class="page st-reader" data-subject="english" style="--st-size:${SIZES[sizeIdx(p)]}px">
       <div class="st-top"><a class="backlink" href="#/stories"><svg class="k-icon"><use href="#i-back"/></svg>${t('stories.title')}</a>
         <div class="st-tools">
@@ -361,7 +361,7 @@
         <div class="st-textwrap">
           <div class="st-playrow"></div>
           <p class="st-text" lang="en" role="group" aria-label="${t('stories.storyText')}"></p>
-          ${ta ? `<button type="button" class="k-btn k-btn-outline k-btn-sm pill st-tatoggle" aria-expanded="false" aria-controls="stTa"></button><p class="st-ta" id="stTa" lang="ta" hidden></p>` : ''}
+          ${ta ? `<button type="button" class="k-btn k-btn-outline k-btn-sm pill st-tatoggle" aria-expanded="false" aria-controls="stTa"></button><p class="st-ta" id="stTa" lang="${I18N.lang}" hidden></p>` : ''}
           <div class="st-pop" role="dialog" hidden></div>
         </div>
       </div>
@@ -401,8 +401,8 @@
   }
   function drawTa() {
     const tg = document.querySelector('.st-tatoggle'), box = document.getElementById('stTa'); if (!tg || !box) return;
-    tg.textContent = RD.showTa ? t('stories.hideTa') : t('stories.showTa'); tg.setAttribute('aria-expanded', RD.showTa);
-    box.textContent = RD.s.pages[RD.pg].ta; box.hidden = !RD.showTa;
+    const hi = I18N.lang === 'hi'; tg.textContent = RD.showTa ? t(hi ? 'stories.hideHi' : 'stories.hideTa') : t(hi ? 'stories.showHi' : 'stories.showTa'); tg.setAttribute('aria-expanded', RD.showTa);
+    box.textContent = I18N.pick(RD.s.pages[RD.pg]); box.hidden = !RD.showTa;
   }
   function drawPage(animate) {
     const s = RD.s, page = s.pages[RD.pg], n = s.pages.length, sec = document.querySelector('.st-reader'); if (!sec) return;

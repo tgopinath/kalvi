@@ -47,7 +47,7 @@ let card = null;
 function paint() {
   if (!card || !document.body.contains(card)) return;
   if (native()) { card.innerHTML = `<p class="eyebrow"><svg class="k-icon sm"><use href="#i-cloudup"/></svg>${t('parent.backup')}</p><p class="muted">${t('parent.webOnly')}</p>`; return; }
-  const when = lastSaved ? lastSaved.toLocaleString(I18N.lang === 'ta' ? 'ta-IN' : 'en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+  const when = lastSaved ? lastSaved.toLocaleString(I18N.locale(), { dateStyle: 'medium', timeStyle: 'short' }) : '';
   card.innerHTML = `<p class="eyebrow"><svg class="k-icon sm"><use href="#i-cloudup"/></svg>${t('parent.backup')}</p>` + (user
     ? `<p>${t('parent.signedIn', { who: `<b>${esc(user.email || user.displayName)}</b>` })}</p>${when ? `<p class="small muted">${t('parent.lastSync', { when })}</p>` : ''}<p class="small muted">${t('parent.signOutNote')}</p>
        <div class="row-actions" style="justify-content:flex-start"><button class="k-btn k-btn-outline pill" data-a="sync">${t('parent.syncNow')}</button><button class="k-btn k-btn-ghost" data-a="out">${t('parent.signOut')}</button></div>`

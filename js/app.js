@@ -15,18 +15,22 @@
   // ---------- language ----------
   function langNow() { return (() => { try { return localStorage.getItem('kalvi.lang'); } catch { return null; } })() || 'en'; }
   function applyLang() {
-    I18N.lang = langNow(); document.documentElement.lang = I18N.lang; document.body.classList.toggle('lang-ta', I18N.lang === 'ta');
+    I18N.lang = langNow(); document.documentElement.lang = I18N.lang; document.body.classList.toggle('lang-ta', I18N.lang === 'ta'); document.body.classList.toggle('lang-hi', I18N.lang === 'hi');
     $$('#langToggle button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === I18N.lang));
     $('#langToggle').setAttribute('aria-label', t('lang.switch'));
-    $('.skip').textContent = I18N.lang === 'ta' ? 'உள்ளடக்கத்திற்குச் செல்' : 'Skip to content';
+    $('.skip').textContent = { ta: 'உள்ளடக்கத்திற்குச் செல்', hi: 'मुख्य भाग पर जाएँ' }[I18N.lang] || 'Skip to content';
     document.title = `${t('app.name')} · ${t('nav.maths')}, ${t('nav.english')}, ${t('nav.science')}`;
   }
   $('#soundBtn').onclick = () => PLAY.setSound(!PLAY.soundOn);
   $$('#langToggle button').forEach(b => b.onclick = () => {
     const l = b.dataset.l; const p = Store.current();
     try { localStorage.setItem('kalvi.lang', l); } catch {}
-    Voice.stop(); applyLang(); route();
+    Voice.stop(); I18N.ensure(l).then(() => { applyLang(); route(); });
   });
+
+  // app-mode headers have room for one language button: it names the next language and cycles EN → தமிழ் → हिंदी
+  const nextLang = () => I18N.LANGS[(I18N.LANGS.indexOf(I18N.lang) + 1) % I18N.LANGS.length];
+  const LANG_SHORT = { hi: 'हि', ta: 'த', en: 'EN' };
 
   // ---------- avatars: rendered solids ----------
   const avatar = (p, size = 40) => Photo.html(p, size);
@@ -123,7 +127,7 @@
     const totalStars = Store.SUBJECTS.reduce((a, s) => a + SUBJ[s].topics.reduce((b, tp) => b + PLAY.starsFor(p, tp), 0), 0), goal = 5, done = PLAY.todayCount(p);
     const lt = lastTopic(p), stickers = (p.extras?.stickers || 0);
     main.innerHTML = `<section class="page home">
-      <div class="hero">${deco()}<div class="hello">${avatar(p, 72)}${PLAY.mani('wave', innerWidth > 900 ? 130 : 60)}<div><p class="eyebrow">${new Date().toLocaleDateString(I18N.lang === 'ta' ? 'ta-IN' : 'en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p><h1>${greet(p)} <span class="stk pink" style="--r:-8deg">${t('play.play')}</span></h1></div></div></div>
+      <div class="hero">${deco()}<div class="hello">${avatar(p, 72)}${PLAY.mani('wave', innerWidth > 900 ? 130 : 60)}<div><p class="eyebrow">${new Date().toLocaleDateString(I18N.locale(), { weekday: 'long', day: 'numeric', month: 'long' })}</p><h1>${greet(p)} <span class="stk pink" style="--r:-8deg">${t('play.play')}</span></h1></div></div></div>
       <div class="stattiles"><div class="stattile pink"><b>${totalStars}</b><span>${t('play.stars', { n: '' }).trim()}</span></div><div class="stattile yellow">${PLAY.kolam(streak)}<span>${t('home.streak')}: ${streak}</span></div><div class="stattile mint">${PLAY.ring(done, goal)}<span>${t('play.goal', { a: done, b: goal })}</span></div></div>
       <article class="playcard"><div><span class="stk purple" style="--r:-4deg">${t('home.warmTitle')}</span><h2>${warmDone ? t('home.warmAgain') : t('play.startToday')}</h2><p>${warmDone ? t('home.warmDone') : t('play.startTodayBody')}</p><button class="k-btn k-btn-primary k-btn-lg" id="warmBtn">${t('common.start')}</button>${dueN ? ` <button class="k-btn k-btn-outline k-btn-lg" id="revBtn">${t('home.reviewTitle')} · ${dueN}</button>` : ''}</div>${icon('rocket')}</article>
       ${window.QUESTS ? QUESTS.card(p) : ''}
@@ -224,6 +228,7 @@
       <h2 class="section">${t('parent.children')}</h2>
       <div class="kids">${db.profiles.map(p => kidCard(p)).join('')}</div>
       <a class="k-btn k-btn-outline pill" href="#/profile/new"><svg class="k-icon"><use href="#i-plus"/></svg>${t('parent.add')}</a>
+      <a class="k-card practice-card cm-link" href="#/curriculum"><div><p class="eyebrow">NCERT · ${t('cpath.eyebrow')}</p><h2>${t('cmap.title')}</h2><p class="muted">${t('cmap.linkBody')}</p></div><svg class="k-icon" aria-hidden="true"><use href="#i-next"/></svg></a>
       <article class="k-card backup" id="backupCard"></article>
       <article class="k-card"><label class="k-switch"><span><b>${t('play.mani.show')}</b><br><span class="small muted">${t('play.mani.showHelp')}</span></span><input type="checkbox" id="maniOn" ${PLAY.maniOn() ? 'checked' : ''}></label></article>
       <article class="k-card" ${window.Capacitor?.isNativePlatform?.() ? 'hidden' : ''}><label class="k-switch"><span><b>${t('photo.backupPhotos')}</b><br><span class="small muted">${t('photo.backupPhotosHelp')}</span></span><input type="checkbox" id="bkPhotos" ${Photo.backupPhotos() ? 'checked' : ''}></label></article>
@@ -296,7 +301,7 @@
         <div class="pform-preview"></div>
         <div class="k-field"><label class="k-label" for="pname">${t('prof.name')}</label><input class="k-input" id="pname" maxlength="24" autocomplete="off" placeholder="${t('prof.namePh')}" value="${esc(st.name)}"><p class="k-error" id="perr" hidden>${t('prof.nameErr')}</p></div>
         <div class="k-field"><label class="k-label" for="page">${t('prof.age')}</label><input class="k-input" id="page" type="number" inputmode="numeric" min="3" max="12" autocomplete="off" value="${st.age ?? ''}" aria-describedby="pagehelp"><div class="agechips" role="group" aria-label="${t('prof.age')}">${[3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button type="button" class="k-btn k-btn-outline pill" data-age="${n}">${n}</button>`).join('')}</div><p class="k-error" id="ageerr" hidden>${t('prof.ageErr')}</p><p class="k-help" id="pagehelp">${t('band.help')}</p></div>
-        <div class="k-field"><label class="k-label" for="pbm">${t('age.bmonth')}</label><select class="k-input" id="pbm"><option value="">${t('age.none')}</option>${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${+st.bmonth === i + 1 ? 'selected' : ''}>${new Date(2020, i, 1).toLocaleDateString(I18N.lang === 'ta' ? 'ta-IN' : 'en-IN', { month: 'long' })}</option>`).join('')}</select><p class="k-help">${t('age.bmonthHelp')}</p></div>
+        <div class="k-field"><label class="k-label" for="pbm">${t('age.bmonth')}</label><select class="k-input" id="pbm"><option value="">${t('age.none')}</option>${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${+st.bmonth === i + 1 ? 'selected' : ''}>${new Date(2020, i, 1).toLocaleDateString(I18N.locale(), { month: 'long' })}</option>`).join('')}</select><p class="k-help">${t('age.bmonthHelp')}</p></div>
         <fieldset class="k-fieldset"><legend class="k-label">${t('prof.color')}</legend><div class="swatches">${Store.AV_COLORS.map(c => `<button type="button" data-col="${c}" style="--c:${c}" aria-label="${c}"></button>`).join('')}</div></fieldset>
         <div class="row-actions">${first ? '' : `<a class="k-btn k-btn-ghost" href="#/parent">${t('common.cancel')}</a>`}<button class="k-btn k-btn-primary k-btn-lg">${isNew ? t('prof.create') : t('common.save')}</button></div>
       </form></section>`;
@@ -352,10 +357,10 @@
   const M3_TITLES = { stories: 'stories.title', lab: 'lab.title', geo: 'geo.title', videos: 'videos.title', coding: 'coding.title', typing: 'typing.title', progress: 'nav.progress', parent: 'nav.grownups' };
   let m3Subj = null;
   const m3Actions = () => {
-    const p = Store.current(), ta = I18N.lang === 'ta';
+    const p = Store.current(), nl = nextLang();
     return [
       { id: 'm3Sound', icon: PLAY.soundOn ? 'volume_up' : 'volume_off', label: PLAY.soundOn ? t('play.soundOn') : t('play.soundOff'), onClick: () => { PLAY.setSound(!PLAY.soundOn); m3.setActions(m3Actions()); } },
-      { id: 'm3Lang', text: ta ? 'EN' : 'த', lang: ta ? 'en' : 'ta', label: t('lang.switch'), onClick: () => $(`#langToggle button[data-l="${ta ? 'en' : 'ta'}"]`).click() },
+      { id: 'm3Lang', text: LANG_SHORT[nl], lang: nl, label: t('lang.switch'), onClick: () => $(`#langToggle button[data-l="${nl}"]`).click() },
       ...(p ? [{ id: 'm3Who', icon: 'account_circle', label: `${t('prof.switchTo')}: ${p.name}`, onClick: () => $('#whoBtn').click() }] : []),
     ];
   };
@@ -406,16 +411,16 @@
   if (ios) document.documentElement.classList.remove('k-android', 'k-app');
   let iosSubj = null;
   const iosActions = () => {
-    const p = Store.current(), ta = I18N.lang === 'ta';
+    const p = Store.current(), nl = nextLang();
     return [
       { id: 'iosSound', icon: svgUse(PLAY.soundOn ? 'i-sound' : 'i-mute'), label: PLAY.soundOn ? t('play.soundOn') : t('play.soundOff'), onClick: () => { PLAY.setSound(!PLAY.soundOn); iosSync(document.body.dataset.view === 'home' ? '' : location.hash.split('/')[1], location.hash.replace(/^#/, '').split('/').filter(Boolean)); } },
-      { id: 'iosLang', text: ta ? 'EN' : 'த', label: t('lang.switch'), onClick: () => $(`#langToggle button[data-l="${ta ? 'en' : 'ta'}"]`).click() },
+      { id: 'iosLang', text: LANG_SHORT[nl], label: t('lang.switch'), onClick: () => $(`#langToggle button[data-l="${nl}"]`).click() },
       ...(p ? [{ id: 'iosWho', icon: svgUse('i-user'), label: `${t('prof.switchTo')}: ${p.name}`, onClick: () => $('#whoBtn').click() }] : []),
     ];
   };
   function iosSync(r, parts) {
     if (!ios) return;
-    const ta = I18N.lang === 'ta';
+    const own = I18N.lang !== 'en';
     if (r === 's' || r === 't') iosSubj = M3_SUBJ.includes(parts[1]) ? parts[1] : iosSubj;
     const h1 = main.querySelector('h1')?.textContent.trim();
     const root = !r || r === 's';
@@ -429,13 +434,13 @@
     const upLabel = upHref === '#/parent' ? t('nav.grownups') : /^#\/s\//.test(upHref || '') ? t('nav.' + upHref.slice(4)) : t('nav.today');
     if (root || r === 'profile' && !upHref) KolamIOS.navBar.set({ title, large: true, actions: iosActions(), keepTitle: true });
     else KolamIOS.navBar.set({ title, back: { label: upLabel, onClick: () => (history.length > 1 ? history.back() : (location.hash = upHref || '#/')) }, actions: iosActions(), keepTitle: true });
-    document.querySelectorAll('.ios-navbar-title, .ios-largetitle').forEach(e => (ta ? e.setAttribute('lang', 'ta') : e.removeAttribute('lang')));
-    document.querySelector('.ios-navbar #iosLang')?.setAttribute('lang', ta ? 'en' : 'ta');
+    document.querySelectorAll('.ios-navbar-title, .ios-largetitle').forEach(e => (own ? e.setAttribute('lang', I18N.lang) : e.removeAttribute('lang')));
+    document.querySelector('.ios-navbar #iosLang')?.setAttribute('lang', nextLang());
     KolamIOS.enhance(main);
   }
   addEventListener('hashchange', route);
   addEventListener('keydown', e => { const v = document.body.dataset.view; if (v === 'round') Engine.keys(e); else window.ROUTES[v]?.keys?.(e); });
   window.App = { route, toast, dialog, closeDialog, avatar, applyLang, renderRound: () => { Engine.render(main); main.focus({ preventScroll: true }); scrollTo(0, 0); }, SUBJ, forBand, get parentOpen() { return parentOpen; } };
-  Promise.race([Photo.ready, new Promise(r => setTimeout(r, 800))]).then(route);
+  Promise.all([Promise.race([Photo.ready, new Promise(r => setTimeout(r, 800))]), I18N.ensure(langNow())]).then(route);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

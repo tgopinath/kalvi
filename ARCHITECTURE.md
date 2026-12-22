@@ -1,6 +1,6 @@
 # Kalvi (கல்வி): architecture
 
-Kalvi is a calm learning app for children aged 3 to 10, with Maths, English, Science and World, and the whole interface in English or Tamil. The main idea is one shared practice engine: every question is generated from a skill, a level and a seed, every answer is followed by a lesson card, and every miss goes into a spaced review queue. Eighteen games and four subjects plug into that engine through a small module contract. There is no build step and no backend of its own. Progress stays on the device, with an optional Google backup for grown-ups on the web.
+Kalvi is a calm learning app for children aged 3 to 10, with Maths, English, Science and World, and the whole interface in English, Tamil or Hindi. The main idea is one shared practice engine: every question is generated from a skill, a level and a seed, every answer is followed by a lesson card, and every miss goes into a spaced review queue. Eighteen games and four subjects plug into that engine through a small module contract. There is no build step and no backend of its own. Progress stays on the device, with an optional Google backup for grown-ups on the web.
 
 | Platforms | Stack | Data | Hosting |
 | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ flowchart TD
   APP --> EXT
   subgraph SVC["Shared services"]
     direction TB
-    I18N["i18n.js<br>EN and Tamil pairs"]
+    I18N["i18n.js<br>EN and Tamil pairs<br>+ i18n-hi.js Hindi by English text"]
     VOICE["voice.js + clips.js"]
     R3["r3.js + vis.js + sims.js<br>SVG pictures"]
     I18N ~~~ VOICE ~~~ R3
@@ -161,7 +161,9 @@ On the first sign-in, `backup.js` reads the cloud copy and calls `Store.mergeIn(
 | `js/engine.js` | Skill registry (`Engine.SK`), seeded RNG, adaptive item picking, round UI, three-step hint ladder, lesson card after every answer, summary |
 | `js/store.js` | The one localStorage document, profiles, levels, mastery, Leitner queue, streaks, export and merge |
 | `js/age.js` | Per-year table for ages 3 to 10 (choices, round length, auto-listen, break reminders) and the minimum age for each topic |
-| `js/i18n.js` | Every visible string as an `[English, Tamil]` pair; modules add their own with `I18N.add` |
+| `js/i18n.js` | Every visible string as an `[English, Tamil]` pair; modules add their own with `I18N.add`. `I18N.pick` gives the current language |
+| `js/i18n-hi.js` | Hindi, keyed by the English text (`I18N.addHi`); loaded on demand by `I18N.ensure('hi')`. Machine-written, awaiting native review |
+| `js/curriculum.js` | NCERT maths chapters Pre-KG to Class 5 mapped to skill ids; the grown-ups `#/curriculum` screen |
 | `js/voice.js`, `js/clips.js` | Listen button: plays a recorded clip if one exists for that exact line, otherwise device speech |
 | `js/maths.js`, `english.js`, `science.js`, `gk.js`, `geo.js` | Topics and skill generators for the four subjects (58 maths, 51 English, 59 science, 12 world skills) |
 | Game modules | Maths quiz, puzzles, coding, English quiz, stories, spelling bee, word puzzles, typing, science quiz, science puzzles, videos, lab, Earth and places, GK, daily GK, memory, drawing, music |
@@ -239,6 +241,7 @@ There is nothing to compile for the web app. Content tools run on a developer ma
 - Google backup depends on `kalvi-learn.vercel.app` being in the Firebase authorized domains. Not verified from code whether that is done; the app shows a clear error if it is not.
 - Backup is a whole-document copy with newest-profile-wins merging, so two devices changing the same child at once keep only the newer copy.
 - The Android APK is a debug build and is updated by hand, so it can fall behind the website.
+- Hindi uses device speech only (no recorded clips); a device without a hi-IN voice skips Hindi lines with a notice.
 - Tamil device speech is not available on every device; recorded clips cover fixed lines, and generated lines without a clip are skipped with a notice in Tamil mode.
 - A larger visual redesign is in progress on a separate branch (`ui-redo`); this document describes `main`.
 
