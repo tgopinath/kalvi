@@ -23,14 +23,16 @@
   };
   // minimum age for every topic and game (anything not listed is open from 3)
   const TOPIC = {
-    maths: { count: 3, shapes: 3, place: 5, add: 5, sub: 5, measure: 7, mul: 7, div: 7, frac: 7 },
+    maths: { count: 3, sort: 3, shapes: 3, place: 5, add: 5, sub: 5, measure: 7, time: 3, weigh: 3, data: 5, mul: 7, div: 7, frac: 7 },
     english: { sounds: 3, vocab: 3, blend: 5, sight: 5, spell: 5, read: 5, grammar: 7 },
     science: { living: 3, light: 3, forces: 5, sound: 5, magnets: 5, matter: 5, water: 6, weather: 6, space: 6, electricity: 7, machines: 7 },
     world: { nature: 3, safety: 4, india: 5, tamilnadu: 5, space: 6, scientists: 7, wonders: 7, geo: 7 },
   };
   const GAME = { 'mem.title': 3, 'draw': 3, 'music': 3, 'stories': 3, 'mq.title': 3, 'eq.title': 3, 'spz.title': 3, 'pz.title': 4, 'videos.title': 4, 'bee.title': 5, 'coding.title': 5, 'home.quizTitle': 5, 'gk.title': 5, 'gk.dailyTitle': 5, 'typing.title': 6, 'wp.title': 7, 'lab.title': 7, 'geo.title': 7 };
   // skills that open later than their topic
-  const SKILL = { 'pz.kenken': 9, 'pz.magic': 9, 'wp.ladder': 9, 'cd.if': 7, 'cd.func': 9, 'cd.vars': 9, 'm.add2d': 6, 'm.sub2d': 7, 'm.sub20': 6, 'm.digit': 6, 'm.expanded': 7, 'e.order': 6, 'e.caps': 6, 'e.read': 6 };
+  const SKILL = { 'pz.kenken': 9, 'pz.magic': 9, 'wp.ladder': 9, 'cd.if': 7, 'cd.func': 9, 'cd.vars': 9, 'm.add2d': 6, 'm.sub2d': 7, 'm.sub20': 6, 'm.digit': 6, 'm.expanded': 7, 'e.order': 6, 'e.caps': 6, 'e.read': 6,
+    // NCERT chapters filled in js/maths-ncert.js: each skill opens at the class whose chapter it serves
+    'm.calendar': 6, 'm.pictograph': 6, 'm.lines': 7, 'm.tally': 7, 'm.capacity': 7, 'm.weigh': 8, 'm.bargraph': 9, 'm.area': 9, 'm.lakh': 10 };
   const clamp = a => Math.max(3, Math.min(10, Math.round(a || 5)));
   const of = p => ({ age: clamp(p?.age), ...T[clamp(p?.age)] });
   const unlocked = (p, k) => !!p?.unlocked?.[k];

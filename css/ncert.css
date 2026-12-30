@@ -1,0 +1,63 @@
+/* Maths NCERT chapters (js/maths-ncert.js): flat SVG pictures, tap-in-order towers, data tables. Fits 360px phones. */
+.nc-svg { max-width: 100%; }
+.board svg.nc-svg { max-height: 300px; }
+.board svg.nc-cal { max-height: 340px; max-width: 360px; }
+.board svg.nc-letter, .board svg.nc-shape { max-height: 170px; max-width: 200px; }
+.board svg.nc-line { max-height: 170px; max-width: 260px; }
+.board svg.nc-jug { max-height: 300px; max-width: 220px; }
+.board svg.nc-grid { max-height: 280px; max-width: 360px; }
+.board svg.nc-rect { max-height: 220px; max-width: 360px; }
+.nc-target { display: grid; place-items: center; }
+.nc-target svg { width: 120px; height: 120px; }
+.board.small .nc-target svg { width: 80px; height: 80px; }
+.choice .cvis svg.nc-shape { max-height: 84px; }
+.choice .cvis .nc-part, .choice .cvis .nc-cont { width: 100%; max-height: 72px; }
+.nc-part { width: 120px; height: auto; display: block; border-radius: 10px; }
+.nc-part.big { width: 200px; max-width: 100%; }
+.nc-sw { display: inline-block; width: 18px; height: 18px; border-radius: 50%; margin-right: 8px; vertical-align: -3px; border: 2px solid rgba(0, 0, 0, .25); }
+/* tap in order */
+.nc-order { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: flex-end; }
+.nc-order.sm { gap: 6px; }
+.nc-order.sm svg { width: 40px; height: auto; }
+.nc-pick { position: relative; display: grid; place-items: end center; min-width: 56px; min-height: 64px; padding: 10px 8px 8px; border: 2px solid var(--line); border-radius: var(--radius-md, 14px); background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; }
+.nc-pick svg { width: 44px; height: auto; display: block; }
+.nc-pick[aria-pressed="true"] { border-color: var(--acc, #0c7777); box-shadow: inset 0 0 0 2px var(--acc, #0c7777); }
+.nc-pick .bignum { font-size: 28px; }
+.nc-order.nums .nc-pick { min-width: 72px; place-items: center; }
+.nc-badge { position: absolute; top: -10px; left: -10px; min-width: 26px; height: 26px; border-radius: 13px; display: grid; place-items: center; font: 900 15px/1 var(--font-sans); background: var(--acc, #0c7777); color: #fff; }
+.nc-badge:empty { display: none; }
+.nc-pick.is-right { border-color: #2f8f5b; } .nc-pick.is-wrong { border-color: #c2410c; }
+/* capacity: container → glasses */
+.nc-cap { display: grid; gap: 10px; }
+.nc-caprow { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.board .nc-caprow svg.nc-cont { width: 56px; height: 56px; flex: none; }
+.nc-eq { font-weight: 900; opacity: .6; }
+.nc-glasses { display: flex; flex-wrap: wrap; gap: 3px; min-width: 0; }
+.nc-glass { width: 22px; height: 30px; flex: none; }
+/* sort and count */
+.nc-fruits { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 420px; }
+.nc-fruits img { width: 44px; height: 44px; object-fit: contain; }
+/* tally table */
+.nc-table { border-collapse: collapse; width: 100%; max-width: 420px; }
+.nc-table th, .nc-table td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; vertical-align: middle; }
+.nc-table th { font-weight: 800; white-space: nowrap; }
+.nc-tally { height: auto; max-width: 100%; display: block; }
+.choice .cvis .nc-tally { width: auto !important; max-width: 100%; height: 40px; }
+.nc-frl { display: inline-flex; align-items: center; gap: 6px; }
+.nc-frl img { width: 28px; height: 28px; object-fit: contain; }
+/* two balances side by side */
+.nc-two { display: grid; grid-template-columns: 1fr; gap: 8px; width: 100%; }
+@media (min-width: 600px) { .nc-two { grid-template-columns: 1fr 1fr; } }
+.nc-two svg { width: 100%; height: auto; }
+/* lesson widgets */
+.nc-groups { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.nc-group { display: flex; flex-wrap: wrap; gap: 2px; padding: 6px; border: 2px dashed var(--line); border-radius: 12px; max-width: 100%; }
+.nc-group svg { width: 40px; height: 40px; }
+.nc-week { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; justify-content: center; }
+.nc-week li { min-width: 44px; padding: 8px 6px; text-align: center; border-radius: 10px; border: 1px solid var(--line); font-weight: 800; }
+.nc-week li.on { background: var(--acc, #0c7777); color: #fff; border-color: transparent; }
+.nc-week li.next { border: 2px dashed var(--acc, #0c7777); }
+.pvchart.five div { min-width: 0; padding: 6px 4px; }
+.pvchart.five { grid-template-columns: repeat(5, minmax(44px, 1fr)); grid-auto-flow: row; }
+/* a long Tamil word in a question must wrap rather than push the page sideways */
+.round .qprompt { overflow-wrap: break-word; }

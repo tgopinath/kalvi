@@ -4,11 +4,11 @@ Kalvi is a calm learning app for children aged 3 to 10, with Maths, English, Sci
 
 | Platforms | Stack | Data | Hosting |
 | --- | --- | --- | --- |
-| Web PWA, Android (bundled Capacitor app, works offline), iPhone (SwiftUI WKWebView shell) | Plain HTML, CSS and JavaScript (38 IIFE modules plus one ES module), Kolam design system, no framework | 180 generated skills, 3,251 recorded voice clips, vetted Wikimedia photos, bundled TopoJSON maps | Vercel project `kalvi-learn`, static files, deployed on every push to `main` |
+| Web PWA, Android (bundled Capacitor app, works offline), iPhone (SwiftUI WKWebView shell) | Plain HTML, CSS and JavaScript (39 IIFE modules plus one ES module), Kolam design system, no framework | 195 generated skills, 3,251 recorded voice clips, vetted Wikimedia photos, bundled TopoJSON maps | Vercel project `kalvi-learn`, static files, deployed on every push to `main` |
 
 ## System architecture
 
-`index.html` loads the Kolam stylesheets (local copies in `kolam/`), one CSS file per game, and 38 classic scripts in a fixed order. Each script is an IIFE that sets one global, such as `I18N`, `Store`, `Engine` or `MATHS`. `app.js` is the shell: it owns the hash router, the header, the subject pages and the Grown-ups area. The last script, `backup.js`, is the only ES module, because it imports the shared Firebase config.
+`index.html` loads the Kolam stylesheets (local copies in `kolam/`), one CSS file per game, and 39 classic scripts in a fixed order. Each script is an IIFE that sets one global, such as `I18N`, `Store`, `Engine` or `MATHS`. `app.js` is the shell: it owns the hash router, the header, the subject pages and the Grown-ups area. The last script, `backup.js`, is the only ES module, because it imports the shared Firebase config.
 
 ```mermaid
 flowchart TD
@@ -21,7 +21,7 @@ flowchart TD
     V["Vercel kalvi-learn<br>static files + audio"]
   end
   subgraph UI["Client UI"]
-    IDX["index.html<br>38 scripts in order"] --> APP["app.js<br>hash router + screens"]
+    IDX["index.html<br>39 scripts in order"] --> APP["app.js<br>hash router + screens"]
     APP --> ENG["engine.js<br>rounds, hints, lesson cards"]
     ENG --> SUBJ["Subject modules<br>maths, english, science, gk, geo"]
     APP --> GAMES["Game modules<br>18 games"]
@@ -163,9 +163,10 @@ On the first sign-in, `backup.js` reads the cloud copy and calls `Store.mergeIn(
 | `js/age.js` | Per-year table for ages 3 to 10 (choices, round length, auto-listen, break reminders) and the minimum age for each topic |
 | `js/i18n.js` | Every visible string as an `[English, Tamil]` pair; modules add their own with `I18N.add`. `I18N.pick` gives the current language |
 | `js/i18n-hi.js` | Hindi, keyed by the English text (`I18N.addHi`); loaded on demand by `I18N.ensure('hi')`. Machine-written, awaiting native review |
-| `js/curriculum.js` | NCERT maths chapters Pre-KG to Class 5 mapped to skill ids; the grown-ups `#/curriculum` screen |
+| `js/curriculum.js` | NCERT maths chapters Pre-KG to Class 5 mapped to skill ids (all 87 have activities); the grown-ups `#/curriculum` screen |
+| `js/maths-ncert.js` | The NCERT chapters maths.js did not cover: sorting, ordering by size, long/short, heavy/light, weight and capacity, parts of the day, calendar, sort and count, tally marks, picture and bar graphs, lines, area and perimeter, lakhs. Adds the Sort, Days, Weight and Data topics; every question carries `facts` that `tools/test-ncert.mjs` checks against its picture |
 | `js/voice.js`, `js/clips.js` | Listen button: plays a recorded clip if one exists for that exact line, otherwise device speech |
-| `js/maths.js`, `english.js`, `science.js`, `gk.js`, `geo.js` | Topics and skill generators for the four subjects (58 maths, 51 English, 59 science, 12 world skills) |
+| `js/maths.js`, `english.js`, `science.js`, `gk.js`, `geo.js` | Topics and skill generators for the four subjects (73 maths, 51 English, 59 science, 12 world skills) |
 | Game modules | Maths quiz, puzzles, coding, English quiz, stories, spelling bee, word puzzles, typing, science quiz, science puzzles, videos, lab, Earth and places, GK, daily GK, memory, drawing, music |
 | `js/r3.js`, `vis.js`, `sims.js` | A tiny orthographic 3D renderer that outputs SVG, maths visuals (ten frames, number lines, clocks, money), and 11 interactive science demos |
 | `js/play.js` | Sound palette, stars, stickers and the Mani narrator; all optional |

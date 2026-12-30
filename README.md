@@ -2,12 +2,12 @@
 
 Calm daily lessons in **Maths, English and Science** for children aged 3 to 10, with the whole app in **English, Tamil or Hindi**. Built on the Kolam design system as a static PWA (plain HTML, CSS and JavaScript, no build step).
 
-- **Learning paths:** Maths (counting to fractions, shapes, time and ₹ money), English (letter sounds, blending, sight words, vocabulary with real photos and Tamil meanings, spelling, reading, grammar), Science (11 concept pages, each with a demo, try-this chips, a why chain, a try-at-home experiment and the questions children ask).
+- **Learning paths:** Maths (counting to fractions and lakhs, shapes, lines, area and perimeter, time and the calendar, ₹ money, weight and capacity, sorting and ordering, data handling with tally marks, picture graphs and bar graphs), English (letter sounds, blending, sight words, vocabulary with real photos and Tamil meanings, spelling, reading, grammar), Science (11 concept pages, each with a demo, try-this chips, a why chain, a try-at-home experiment and the questions children ask).
 - **Practice that teaches:** adaptive levels per skill, a three-step hint ladder, and a lesson card after every answer. Misses go into a Leitner review queue (0, 1, 2, 4, 8, 16 days). A daily warm-up mixes all three subjects.
 - **Games:** Maths puzzles (number paths, missing numbers, patterns, balance scales, shape fitting, magic squares, KenKen), Science quiz, Spelling Bee, Memory match, Stories, Music, Word puzzles, Drawing, Science lab, Earth & places.
 - **Weekly quests:** three small goals each week (practise days, rounds, and one that rotates: a new story, a review round, new stars, all three subjects or two games). Finishing all three earns a quest medal. A family board shows every child on the device. Worked out from on-device data only.
 - **Class path:** Pre-KG to Class 5, showing which topics and games open at each class (class is picked from age, as in Tamil Nadu schools). Linked from Today and Progress.
-- **Curriculum map (for grown-ups):** every NCERT maths chapter from Pre-KG to Class 5, linked to the Kalvi activities that practise it, with a tick on the ones the child has finished. Chapters Kalvi does not cover yet say "Coming soon". Open it from Grown-ups or the Class path (`#/curriculum`).
+- **Curriculum map (for grown-ups):** every NCERT maths chapter from Pre-KG to Class 5, linked to the Kalvi activities that practise it, with a tick on the ones the child has finished. Every chapter has activities. Open it from Grown-ups or the Class path (`#/curriculum`).
 - **Profiles:** several children per device, each with an age band, a rendered avatar, a language and separate progress. The Grown-ups area (behind a sum) shows progress per child and per subject, trouble items and recent sessions, and offers an optional Google backup on the web.
 
 ## Run it
@@ -15,6 +15,8 @@ Calm daily lessons in **Maths, English and Science** for children aged 3 to 10, 
 python3 tools/serve.py 5330     # no-cache local server → http://localhost:5330
 node tools/check-i18n.mjs       # every string has English and Tamil, and Hindi for every Tamil string
 node tools/test-curriculum.mjs  # curriculum map: every activity id exists, chapter counts, Hindi has no missing keys vs Tamil
+node tools/test-ncert.mjs       # NCERT chapter skills: ~94,000 generated questions, each answer worked out again from its picture
+node tools/ncert-shots.mjs      # NCERT screens at 360×640 and 768×1024 in Chrome (needs the server and Playwright; see the file)
 node tools/test-store.mjs       # backup merge
 node tools/shots.mjs verify     # screenshots in .work/shots (needs the server)
 ```
@@ -41,7 +43,7 @@ Chapter titles are copied from the contents pages of the current NCERT textbooks
 | Class 4 | Maths Mela (Grade 4; replaced Math-Magic) | 2025 | 14 | https://ncert.nic.in/textbook/pdf/demm1ps.pdf |
 | Class 5 | Maths Mela (Grade 5; replaced Math-Magic) | 2025 | 15 | https://ncert.nic.in/textbook/pdf/eemm1ps.pdf |
 
-Coverage today: 70 of 87 chapters have Kalvi activities (51 fully, 19 partly); 17 are "Coming soon" (mostly data handling, weight and capacity, calendar time, area, large numbers). The one-line topic under each chapter is Kalvi's own summary, not NCERT wording. Kalvi is not made by or affiliated with NCERT. The map lives in `js/curriculum.js`.
+Coverage today: all 87 chapters have Kalvi activities (72 fully, 15 partly). The last 17 (sorting, measuring words, the day and the calendar, ordering by size, lines, data handling, weight and capacity, area, large numbers) are in `js/maths-ncert.js`. The one-line topic under each chapter is Kalvi's own summary, not NCERT wording. Kalvi is not made by or affiliated with NCERT. The map lives in `js/curriculum.js`.
 
 ## Sources and credits
 Vocabulary photos: Wikipedia and Wikimedia Commons (credited per picture in the app). Body pictures: CC-licensed Sketchfab models via Udambu. Weather: Open-Meteo. Fonts: Lato and Noto Sans Tamil (SIL OFL), bundled.

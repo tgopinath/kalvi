@@ -111,7 +111,7 @@
   function greet(p) { const h = new Date().getHours(); return t(h < 12 ? 'greet.morning' : h < 17 ? 'greet.afternoon' : 'greet.evening', { name: esc(p.name) }); }
   // ---------- icons (Fluent Emoji 3D, MIT) ----------
   const ICON = { maths: 'abacus', english: 'abc', science: 'atom', world: 'map',
-    't:maths': { count: 'abacus', place: 'numbers', add: 'brick', sub: 'ice', mul: 'dice', div: 'plate', frac: 'pie', shapes: 'triruler', measure: 'clock' },
+    't:maths': { count: 'abacus', place: 'numbers', add: 'brick', sub: 'ice', mul: 'dice', div: 'plate', frac: 'pie', shapes: 'triruler', measure: 'clock', sort: 'palette', time: 'sun', weigh: 'balance', data: 'memo' },
     't:english': { sounds: 'abc', blend: 'puzzle', sight: 'openbook', vocab: 'mango', spell: 'pencil', read: 'books', grammar: 'memo' },
     't:science': { forces: 'rocket', light: 'rainbow', sound: 'music', magnets: 'magnet', electricity: 'bolt', matter: 'ice', water: 'droplet', weather: 'sun', space: 'moon', machines: 'gear', living: 'seedling' },
     't:world': { india: 'flag', tamilnadu: 'classical', scientists: 'microscope', space: 'satellite', wonders: 'trophy', safety: 'bulb', nature: 'elephant', geo: 'map' },

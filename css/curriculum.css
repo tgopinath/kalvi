@@ -15,9 +15,7 @@
 .cm-head > p.eyebrow { flex-basis: 100%; margin: 0; }
 .cm-head h3 { margin: 0; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; flex: 1 1 12em; }
 .cm-head > p.small { flex-basis: 100%; margin: 2px 0 0; }
-.cm-soon { background: var(--surface-2, #eef0f4); color: var(--ink-muted); }
 .cm-part { background: #fff4d6; color: #6b4e00; }
-.cm-ch.soon h3 { color: var(--ink-muted); }
 .cm-acts { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .cm-act { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; max-width: 100%; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line, rgba(0,0,0,.18)); background: var(--surface, #fff); color: var(--ink); font: inherit; font-size: .9rem; text-decoration: none; cursor: pointer; text-align: left; }
 .cm-act span:last-child { overflow-wrap: anywhere; }

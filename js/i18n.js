@@ -231,6 +231,7 @@ I18N.add({ m: {
       { t: ['Ten ones make a ten', 'பத்து ஒன்றுகள் = ஒரு பத்து'], b: ['Add small cubes. When you have ten, bundle them into one rod. The rod is one ten.', 'சிறு கனசதுரங்களைச் சேர். பத்து ஆனதும் அவற்றை ஒரு கம்பியாகக் கட்டு. அந்தக் கம்பி ஒரு பத்து.'] },
       { t: ['Build a number', 'ஓர் எண்ணை உருவாக்கு'], b: ['Use hundreds, tens and ones. Each column of the number tells you how many of one kind of block.', 'நூறுகள், பத்துகள், ஒன்றுகளைப் பயன்படுத்து. எண்ணின் ஒவ்வொரு நிரலும் ஒரு வகைக் கட்டை எத்தனை என்று சொல்கிறது.'] },
       { t: ['Same digit, different value', 'ஒரே இலக்கம், வேறு மதிப்பு'], b: ['A 3 in the ones place is 3. In the tens place it is 30. In the hundreds place it is 300.', 'ஒன்றுகள் இடத்தில் 3 என்றால் 3. பத்துகள் இடத்தில் 30. நூறுகள் இடத்தில் 300.'] },
+      { t: ['Thousands and lakhs', 'ஆயிரங்களும் இலட்சங்களும்'], b: ['Ten ten-thousands make one lakh: 1,00,000. In India we put a comma after the hundreds, then after every two digits.', 'பத்து பத்தாயிரங்கள் = ஒரு இலட்சம்: 1,00,000. இந்தியாவில் நூறுகளுக்குப் பிறகு ஒரு காற்புள்ளியும், பிறகு ஒவ்வோர் இரண்டு இலக்கங்களுக்குப் பிறகும் காற்புள்ளியும் இடுவோம்.'] },
     ],
     add: [
       { t: ['Put two groups together', 'இரண்டு குழுக்களைச் சேர்'], b: ['Saffron counters plus teal counters. Adding means finding how many there are altogether.', 'குங்கும மணிகளும் பச்சைநீல மணிகளும். கூட்டல் என்றால் மொத்தம் எத்தனை என்று கண்டுபிடித்தல்.'] },
@@ -259,6 +260,8 @@ I18N.add({ m: {
     shapes: [
       { t: ['Sides and corners', 'பக்கங்களும் மூலைகளும்'], b: ['Pick a flat shape. Its corners are numbered so you can count them. A shape has as many corners as sides.', 'ஒரு தட்டை வடிவத்தைத் தேர்ந்தெடு. எண்ண வசதியாக அதன் மூலைகளுக்கு எண் இடப்பட்டுள்ளது. ஒரு வடிவத்திற்குப் பக்கங்கள் எத்தனையோ மூலைகளும் அத்தனை.'] },
       { t: ['Turn a solid', 'திண்மத்தைச் சுழற்று'], b: ['Drag the solid or use the arrows to turn it. Count its flat faces, its edges and its corners.', 'திண்மத்தை இழுத்தோ அம்புகளைக் கொண்டோ சுழற்று. அதன் தட்டையான முகங்கள், விளிம்புகள், முனைகளை எண்ணு.'] },
+      { t: ['Straight and curved lines', 'நேர்க்கோடுகளும் வளைகோடுகளும்'], b: ['A straight line can stand up, lie down or slant. A curved line bends.', 'நேர்க்கோடு நிற்கலாம், படுக்கலாம், சாயலாம். வளைகோடு வளையும்.'] },
+      { t: ['Area and perimeter', 'பரப்பளவும் சுற்றளவும்'], b: ['Area is how many squares cover a shape. Perimeter is the length all the way round its edge.', 'ஒரு வடிவத்தை எத்தனை சதுரங்கள் மூடுகின்றன என்பது பரப்பளவு. அதன் விளிம்பைச் சுற்றி வரும் முழு நீளம் சுற்றளவு.'] },
     ],
     measure: [
       { t: ['Two hands on a clock', 'கடிகாரத்தின் இரண்டு முட்கள்'], b: ['Move the time on. The short hand slowly walks to the next hour while the long hand goes all the way round.', 'நேரத்தை முன்னே நகர்த்து. பெரிய முள் முழுச் சுற்று சுற்றும்போது, சிறிய முள் மெதுவாக அடுத்த மணிக்கு நகரும்.'] },
