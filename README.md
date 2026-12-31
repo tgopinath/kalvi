@@ -6,6 +6,7 @@ Calm daily lessons in **Maths, English and Science** for children aged 3 to 10, 
 - **Practice that teaches:** adaptive levels per skill, a three-step hint ladder, and a lesson card after every answer. Misses go into a Leitner review queue (0, 1, 2, 4, 8, 16 days). A daily warm-up mixes all three subjects.
 - **Games:** Maths puzzles (number paths, missing numbers, patterns, balance scales, shape fitting, magic squares, KenKen), Science quiz, Spelling Bee, Memory match, Stories, Music, Word puzzles, Drawing, Science lab, Earth & places.
 - **Weekly quests:** three small goals each week (practise days, rounds, and one that rotates: a new story, a review round, new stars, all three subjects or two games). Finishing all three earns a quest medal. A family board shows every child on the device. Worked out from on-device data only.
+- **Quests and play with friends (online, off by default):** friend challenges (10 seeded questions from one Maths or Science topic and class; every friend gets the same questions in their own language and can play within 7 days; a results board of made-up nicknames and stars, shared by code, QR or link) and class or family groups (a parent or teacher makes one, children join with the code; a weekly group goal such as "together solve 500 questions" with a progress bar and a weekly board). No chat, no free text, no names and no photos: a child is a nickname picked from fixed word lists. A grown-up turns it on (Grown-ups, or the sum gate on `#/friends`), and making or joining anything asks the sum gate again. Uses the Realtime Database of Firebase `gopinath-apps` (`kv_ch`, `kv_grp`) through REST with anonymous sign-in. See *Play with friends: backend* below.
 - **Class path:** Pre-KG to Class 5, showing which topics and games open at each class (class is picked from age, as in Tamil Nadu schools). Linked from Today and Progress.
 - **Curriculum map (for grown-ups):** every NCERT maths chapter from Pre-KG to Class 5, linked to the Kalvi activities that practise it, with a tick on the ones the child has finished. Every chapter has activities. Open it from Grown-ups or the Class path (`#/curriculum`).
 - **Profiles:** several children per device, each with an age band, a rendered avatar, a language and separate progress. The Grown-ups area (behind a sum) shows progress per child and per subject, trouble items and recent sessions, and offers an optional Google backup on the web.
@@ -20,6 +21,9 @@ node tools/test-curriculum.mjs  # curriculum map: every activity id exists, chap
 node tools/test-ncert.mjs       # NCERT chapter skills: ~94,000 generated questions, each answer worked out again from its picture
 node tools/ncert-shots.mjs      # NCERT screens at 360×640 and 768×1024 in Chrome (needs the server and Playwright; see the file)
 node tools/test-store.mjs       # backup merge
+node tools/test-friends.mjs     # friend challenges: same questions per seed in all 9 languages, stars, weeks, codes, boards, nicknames, QR
+sh tools/rules/test-rules.sh    # Realtime Database rules (kv_ch, kv_grp) on the emulator, plus the rules splicer (Java 21)
+sh tools/friends-e2e.sh         # Play with friends in Chrome against the auth + database emulators: group, two children, a challenge, boards
 node tools/shots.mjs verify     # screenshots in .work/shots (needs the server)
 ```
 Module contract for contributors: `docs/MODULES.md`.
@@ -55,3 +59,10 @@ Coverage today: all 87 chapters have Kalvi activities (72 fully, 15 partly). The
 
 ## Sources and credits
 Vocabulary photos: Wikipedia and Wikimedia Commons (credited per picture in the app). Body pictures: CC-licensed Sketchfab models via Udambu. Weather: Open-Meteo. Fonts: Lato, and Noto Sans Tamil, Devanagari, Bengali, Gujarati, Telugu, Kannada and Malayalam (SIL OFL), bundled.
+
+## Play with friends: backend
+- **Transport:** Firebase Realtime Database REST (`gopinath-apps-default-rtdb`, asia-southeast1) with an anonymous sign-in through the Identity Toolkit REST API, plain `fetch`, no SDK (`js/friends.js`). Firestore is not used, so the shared 50k reads a day are untouched. A challenge page is one GET (meta plus its board), a result one PUT, a group page one GET (meta, members, this week's counts, shared challenges); weekly counts are pushed at most once per finished round. Records are under 3 KB, so even 10,000 plays a month download well under 100 MB.
+- **Data:** `kv_ch/{6 letters}` = `meta {by, a, b, s, tp, age, n, q, seed, created, expires}` and `res/{uid}/{slot} {a, b, sc, st, lang, at}`; `kv_grp/{7 letters}` = `meta {owner, k, b, goal, created}`, `mem/{uid}/{slot} {a, b, w, n, at}`, `ch/{code} {a, b, s, tp, age, ex}`. `a`, `b` index the nickname word lists; `slot` is the child (0 to 5) on a device; `w` is the week number (Monday 00:00 UTC).
+- **Rules:** `firebase/kv.rules.jsonc`, a `// ── KALVI (begin)` … `(end)` block merged into the shared rules by `node tools/rules/merge-rules.mjs` (reads the live rules with a temporary `.firebaserc`, swaps only this block, checks no other app changed, writes git-ignored files under `firebase/.build/`). Test the merged file with `KALVI_RULES=firebase/.build/database.rules.merged.json sh tools/rules/test-rules.sh`, then deploy with the `database:set` line the script prints. The shared rules file is never committed (this repo is public).
+- **Before release:** deploy the rules first (a push to `main` deploys the site on Vercel at once), and check that the gopinath-apps web API key accepts calls from `kalvi-learn.vercel.app` and the Android app.
+- Strings for this feature in Tamil and the seven other languages were machine-written (December 2026) and await native review.

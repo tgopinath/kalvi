@@ -150,6 +150,8 @@ On the first sign-in, `backup.js` reads the cloud copy and calls `Store.mergeIn(
 | `localStorage kalvi.backup`, `kalvi.backupPhotos` | Whether Google backup was turned on, and whether profile photos are included (off by default) |
 | `IndexedDB kalvi-photos` | Profile photos a grown-up adds; they stay on the device unless photo backup is switched on |
 | Service worker caches | `kalvi-shell-v2-ios` for app files (network first), `kalvi-img-v1` for Wikimedia images (cache first) |
+| `localStorage kalvi.online` | Play with friends: on or off, the anonymous session, each child's slot and nickname indices, groups joined, challenges made and played |
+| Realtime Database `kv_ch`, `kv_grp` (gopinath-apps) | Optional, off by default: friend challenges (10 seeded items, results as nickname indices and stars, 7 days) and groups (weekly question counts); see README, *Play with friends: backend* |
 | Firestore `users/{uid}/apps/kalvi` | Optional: the whole store as one JSON string plus `updatedAt`; web only |
 | Memory only | The current round, the Grown-ups unlock time (10 minutes) |
 
@@ -172,6 +174,7 @@ On the first sign-in, `backup.js` reads the cloud copy and calls `Store.mergeIn(
 | `js/r3.js`, `vis.js`, `sims.js` | A tiny orthographic 3D renderer that outputs SVG, maths visuals (ten frames, number lines, clocks, money), and 11 interactive science demos |
 | `js/play.js` | Sound palette, stars, stickers and the Mani narrator; all optional |
 | `js/photo.js`, `photos.js`, `pics.js`, `photo-wire.js` | Profile photos in IndexedDB, and the vetted photo sets with credits, attached to lesson cards |
+| `js/friends.js`, `js/qr.js` | Quests and play with friends: challenges, groups, boards, nickname word lists, the grown-up gate, Realtime Database REST with anonymous sign-in; a small QR encoder for share links. Rules in `firebase/kv.rules.jsonc` |
 | `js/backup.js` | Optional Google backup with Firebase Auth and Firestore, loaded from the gstatic CDN only when used |
 | `sw.js` | Offline cache for the web app |
 | `tools/` | Node and Python helpers: voice recording, photo vetting and bundling, map building, string check, smoke tests, screenshots, contrast check |

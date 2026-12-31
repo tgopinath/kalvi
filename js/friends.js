@@ -110,10 +110,14 @@
   // ---------------- transport: Identity Toolkit + Realtime Database REST ----------------
   const API_KEY = 'AIzaSyAAfa2HyBS5G2Jduael4xCK-Dx2QNncWms';    // public web key of gopinath-apps (same as Kolam Auth)
   const LIVE = { auth: 'https://identitytoolkit.googleapis.com/v1', token: 'https://securetoken.googleapis.com/v1', db: 'https://gopinath-apps-default-rtdb.asia-southeast1.firebasedatabase.app', ns: '' };
-  // local testing only: ?emu=1 on localhost talks to the Firebase emulators (auth 9099, database 9000)
+  // local testing only: ?emu=1 on localhost talks to the Firebase emulators (auth 9099, database 9000);
+  // ?emu=<auth port>,<database port> picks other ports
   function cfg() {
-    const q = new URLSearchParams(location.search);
-    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && q.get('emu')) { const h = 'http://127.0.0.1'; return { auth: `${h}:9099/identitytoolkit.googleapis.com/v1`, token: `${h}:9099/securetoken.googleapis.com/v1`, db: `${h}:9000`, ns: q.get('ns') || 'demo-kalvi-default-rtdb' }; }
+    const q = new URLSearchParams(location.search), e = q.get('emu');
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && e) {
+      const [ap, dp] = /^\d+,\d+$/.test(e) ? e.split(',') : ['9099', '9000'], h = 'http://127.0.0.1';
+      return { auth: `${h}:${ap}/identitytoolkit.googleapis.com/v1`, token: `${h}:${ap}/securetoken.googleapis.com/v1`, db: `${h}:${dp}`, ns: q.get('ns') || 'demo-kalvi-default-rtdb' };
+    }
     return LIVE;
   }
   const SV = { '.sv': 'timestamp' };
@@ -349,7 +353,7 @@
       main.innerHTML = `<section class="page friends fr-new">${back('#/friends', t('fr.title'))}<p class="eyebrow">${t('fr.owner')}</p><h1>${t('fr.makeGrp')}</h1><p class="lede">${t('fr.makeGrpBody')}</p>
         <p class="eyebrow">${t('fr.kind')}</p><div class="seg" role="group" aria-label="${t('fr.kind')}"><button type="button" data-k="class" aria-pressed="${st.k === 'class'}">${t('fr.kindClass')}</button><button type="button" data-k="family" aria-pressed="${st.k === 'family'}">${t('fr.kindFamily')}</button></div>
         <article class="k-card fr-nick">${icon(nickIcon(st.b), 'fr-ic')}<div><p class="fr-nickname">${esc(grpName(st))}</p></div><button class="k-btn k-btn-outline pill k-btn-sm" id="frName">${t('fr.nameNew')}</button></article>
-        <p class="eyebrow"><label for="frGoal">${t('fr.goalPick')}</label></p><select class="k-input fr-select" id="frGoal">${GOALS.map(g => `<option value="${g}" ${g === st.goal ? 'selected' : ''}>${t('fr.goal', { n: g })}</option>`).join('')}</select>
+        <p class="eyebrow"><label for="frGoal">${t('fr.goalPick')}</label></p><select class="k-input fr-select" id="frGoal">${GOALS.map(g => `<option value="${g}" ${g === st.goal ? 'selected' : ''}>${t('common.questions', { n: g })}</option>`).join('')}</select>
         <p class="k-error" id="frNewErr" role="alert" hidden></p>
         <p><button class="k-btn k-btn-primary k-btn-lg" id="frMakeGrp">${t('fr.makeGrp')}</button></p></section>`;
       $$('[data-k]').forEach(b => b.onclick = () => { st.k = b.dataset.k; draw(); });
@@ -394,7 +398,7 @@
       ${chs.length ? `<ul class="fr-list">${chs.map(([c, x]) => { const mine = S.played[c + '|' + p.id]; return `<li><a href="#/friends/c/${c}"><span class="fr-codechip">${c}</span><span><b>${esc(topicTitle(x.s, x.tp))}</b><small>${t('fr.from', { who: esc(nick(x.a, x.b)) })} · ${t('fr.daysLeft', { n: daysLeft(x.ex) })}</small>${mine ? PLAY.starRow(mine.st) : ''}</span></a></li>`; }).join('')}</ul>` : `<p class="muted small">${t('fr.none')}</p>`}
       ${member ? `<p class="row-actions" style="justify-content:flex-start"><a class="k-btn k-btn-primary" href="#/friends/new/${code}">${t('fr.make')}</a><button class="k-btn k-btn-ghost" id="frLeave">${t('fr.leave')}</button></p>` : ''}
       ${owner ? `<h2 class="section">${t('fr.owner')}</h2>${sharePanel('g', code)}
-        <article class="k-card"><p class="eyebrow"><label for="frGoal">${t('fr.goalPick')}</label></p><div class="fr-coderow"><select class="k-input fr-select" id="frGoal">${GOALS.map(x => `<option value="${x}" ${x === m.goal ? 'selected' : ''}>${t('fr.goal', { n: x })}</option>`).join('')}</select><button class="k-btn k-btn-outline pill" id="frSetGoal">${t('fr.setGoal')}</button></div></article>
+        <article class="k-card"><p class="eyebrow"><label for="frGoal">${t('fr.goalPick')}</label></p><div class="fr-coderow"><select class="k-input fr-select" id="frGoal">${GOALS.map(x => `<option value="${x}" ${x === m.goal ? 'selected' : ''}>${t('common.questions', { n: x })}</option>`).join('')}</select><button class="k-btn k-btn-outline pill" id="frSetGoal">${t('fr.setGoal')}</button></div></article>
         <p><button class="k-btn k-btn-ghost" id="frDelGrp">${t('fr.delGrp')}</button></p>` : ''}`;
     bindShare(box);
     const again = () => groupPage(document.getElementById('main'), code);

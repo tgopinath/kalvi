@@ -1,0 +1,11 @@
+{
+  "database": { "rules": ".build/database.rules.json" },
+  "emulators": {
+    "database": { "port": 9410 },
+    "auth": { "port": 9411 },
+    "hub": { "port": 9412 },
+    "logging": { "port": 9413 },
+    "ui": { "enabled": false },
+    "singleProjectMode": true
+  }
+}
