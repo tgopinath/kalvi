@@ -1,0 +1,100 @@
+    // ── KALVI (begin)
+    // Friend challenges and class/family groups for Kalvi (github.com/tgopinath/kalvi, js/friends.js).
+    // Only this block belongs to Kalvi; tools/rules/merge-rules.mjs swaps it into the live rules of gopinath-apps
+    // without touching any other app. Nothing here holds a name, photo or free text: a child is two numbers that point
+    // into fixed word lists (a < 24, b < 24), plus stars and question counts.
+    // kv_ch/{CODE}: a challenge. Readable by any signed-in player who has the code until it expires (no listing).
+    //   meta is written once by its maker; res/{uid}/{slot} is one result per player (slot = child 0–5 on a device),
+    //   score capped by the question count and stars worked out from it. Ended challenges can be deleted by anyone.
+    "kv_ch": {
+      "$code": {
+        ".read": "auth != null && data.child('meta/expires').val() > now",
+        ".write": "auth != null && (((!data.exists() || data.child('meta/expires').val() < now) && newData.child('meta/by').val() == auth.uid && !newData.child('res').exists()) || (!newData.exists() && (data.child('meta/expires').val() < now || data.child('meta/by').val() == auth.uid)))",
+        ".validate": "$code.matches(/^[A-HJ-NP-Z]{6}$/) && newData.hasChild('meta')",
+        "meta": {
+          ".validate": "newData.hasChildren(['by', 'a', 'b', 's', 'tp', 'age', 'n', 'q', 'seed', 'created', 'expires'])",
+          "by": { ".validate": "newData.val() == auth.uid" },
+          "a": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 24 && newData.val() % 1 == 0" },
+          "b": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 24 && newData.val() % 1 == 0" },
+          "s": { ".validate": "newData.val() == 'maths' || newData.val() == 'science'" },
+          "tp": { ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9]{1,16}$/)" },
+          "age": { ".validate": "newData.isNumber() && newData.val() >= 3 && newData.val() <= 10 && newData.val() % 1 == 0" },
+          "n": { ".validate": "newData.val() == 10" },
+          "q": { ".validate": "newData.isString() && newData.val().length <= 400 && newData.val().matches(/^([a-z]{1,3}\\.[a-zA-Z0-9]{1,16}:[1-9]:[0-9]{1,10};){10}$/)" },
+          "seed": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() < 2147483648 && newData.val() % 1 == 0" },
+          "created": { ".validate": "newData.val() == now" },
+          "expires": { ".validate": "newData.isNumber() && newData.val() > now && newData.val() <= now + 605400000" },
+          "$other": { ".validate": false }
+        },
+        "res": {
+          "$uid": {
+            "$slot": {
+              ".write": "auth != null && auth.uid == $uid && !data.exists() && newData.exists() && root.child('kv_ch/' + $code + '/meta/expires').val() > now",
+              ".validate": "$slot.matches(/^[0-5]$/) && newData.hasChildren(['a', 'b', 'sc', 'st', 'lang', 'at'])",
+              "a": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 24 && newData.val() % 1 == 0" },
+              "b": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 24 && newData.val() % 1 == 0" },
+              "sc": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 == 0 && newData.val() <= root.child('kv_ch/' + $code + '/meta/n').val()" },
+              "st": { ".validate": "(newData.val() == 3 && newData.parent().child('sc').val() == root.child('kv_ch/' + $code + '/meta/n').val()) || (newData.val() == 2 && newData.parent().child('sc').val() < root.child('kv_ch/' + $code + '/meta/n').val() && newData.parent().child('sc').val() * 10 >= root.child('kv_ch/' + $code + '/meta/n').val() * 7) || (newData.val() == 1 && newData.parent().child('sc').val() * 10 < root.child('kv_ch/' + $code + '/meta/n').val() * 7)" },
+              "lang": { ".validate": "newData.isString() && newData.val().matches(/^(en|ta|hi|te|kn|ml|bn|mr|gu)$/)" },
+              "at": { ".validate": "newData.val() == now" },
+              "$other": { ".validate": false }
+            }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    },
+    // kv_grp/{CODE}: a class or family group made by a parent or teacher (the owner). Only the owner and members read
+    //   it; anyone signed in can read meta (the generated name and goal) to check a code before joining.
+    //   mem/{uid}/{slot}: a child's nickname and this week's solved questions; w is the week number (Monday 00:00 UTC),
+    //   n only grows inside a week, by at most 300 a write, up to 5000. The owner may remove a member or the group.
+    //   ch/{CODE}: challenges a member shared with the group; ex must match the challenge's expiry.
+    "kv_grp": {
+      "$g": {
+        ".read": "auth != null && (data.child('mem/' + auth.uid).exists() || data.child('meta/owner').val() == auth.uid)",
+        ".write": "auth != null && ((!data.exists() && newData.child('meta/owner').val() == auth.uid && !newData.child('mem').exists() && !newData.child('ch').exists()) || (!newData.exists() && data.child('meta/owner').val() == auth.uid))",
+        ".validate": "$g.matches(/^[A-HJ-NP-Z]{7}$/) && newData.hasChild('meta')",
+        "meta": {
+          ".read": "auth != null",
+          ".validate": "newData.hasChildren(['owner', 'k', 'b', 'goal', 'created'])",
+          "owner": { ".validate": "newData.val() == auth.uid" },
+          "k": { ".validate": "newData.val() == 'class' || newData.val() == 'family'" },
+          "b": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 24 && newData.val() % 1 == 0" },
+          "goal": {
+            ".write": "auth != null && data.exists() && root.child('kv_grp/' + $g + '/meta/owner').val() == auth.uid",
+            ".validate": "newData.val() == 100 || newData.val() == 200 || newData.val() == 300 || newData.val() == 500 || newData.val() == 1000"
+          },
+          "created": { ".validate": "newData.val() == now" },
+          "$other": { ".validate": false }
+        },
+        "mem": {
+          "$uid": {
+            "$slot": {
+              ".write": "auth != null && ((auth.uid == $uid && root.child('kv_grp/' + $g + '/meta').exists()) || (!newData.exists() && root.child('kv_grp/' + $g + '/meta/owner').val() == auth.uid))",
+              ".validate": "$slot.matches(/^[0-5]$/) && newData.hasChildren(['a', 'b', 'w', 'n', 'at'])",
+              "a": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 24 && newData.val() % 1 == 0" },
+              "b": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 24 && newData.val() % 1 == 0" },
+              "w": { ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() * 604800000 <= now + 259200000 + 3600000 && (newData.val() + 1) * 604800000 > now + 259200000 - 3600000 && (!data.exists() || newData.val() >= data.val())" },
+              "n": { ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 5000 && ((!data.exists() && newData.val() <= 300) || (data.exists() && newData.parent().child('w').val() == data.parent().child('w').val() && newData.val() >= data.val() && newData.val() <= data.val() + 300) || (data.exists() && newData.parent().child('w').val() != data.parent().child('w').val() && newData.val() <= 300))" },
+              "at": { ".validate": "newData.val() == now" },
+              "$other": { ".validate": false }
+            }
+          }
+        },
+        "ch": {
+          "$code": {
+            ".write": "auth != null && ((!data.exists() && newData.exists() && root.child('kv_grp/' + $g + '/mem/' + auth.uid).exists() && root.child('kv_ch/' + $code + '/meta/by').val() == auth.uid) || (!newData.exists() && (root.child('kv_grp/' + $g + '/meta/owner').val() == auth.uid || data.child('ex').val() < now)))",
+            ".validate": "$code.matches(/^[A-HJ-NP-Z]{6}$/) && newData.hasChildren(['a', 'b', 's', 'tp', 'age', 'ex']) && newData.child('ex').val() == root.child('kv_ch/' + $code + '/meta/expires').val()",
+            "a": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 24 && newData.val() % 1 == 0" },
+            "b": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 24 && newData.val() % 1 == 0" },
+            "s": { ".validate": "newData.val() == 'maths' || newData.val() == 'science'" },
+            "tp": { ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9]{1,16}$/)" },
+            "age": { ".validate": "newData.isNumber() && newData.val() >= 3 && newData.val() <= 10 && newData.val() % 1 == 0" },
+            "ex": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+    // ── KALVI (end)
