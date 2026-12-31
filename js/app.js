@@ -14,23 +14,29 @@
 
   // ---------- language ----------
   function langNow() { return (() => { try { return localStorage.getItem('kalvi.lang'); } catch { return null; } })() || 'en'; }
+  // scripts that need the Tamil-style typography (no caps, looser lines, smaller display sizes); Hindi has its own rules
+  const IND = ['ta', 'te', 'kn', 'ml', 'bn', 'mr', 'gu'];
   function applyLang() {
-    I18N.lang = langNow(); document.documentElement.lang = I18N.lang; document.body.classList.toggle('lang-ta', I18N.lang === 'ta'); document.body.classList.toggle('lang-hi', I18N.lang === 'hi');
-    $$('#langToggle button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === I18N.lang));
-    $('#langToggle').setAttribute('aria-label', t('lang.switch'));
-    $('.skip').textContent = { ta: 'உள்ளடக்கத்திற்குச் செல்', hi: 'मुख्य भाग पर जाएँ' }[I18N.lang] || 'Skip to content';
+    I18N.lang = langNow(); const l = I18N.lang; document.documentElement.lang = l;
+    I18N.LANGS.forEach(x => document.body.classList.toggle('lang-' + x, x === l)); document.body.classList.toggle('lang-ind', IND.includes(l));
+    const b = $('#langBtn'); b.setAttribute('aria-label', `${t('lang.label')}: ${I18N.name(l)}. ${t('lang.switch')}`);
+    $('.lang-cur', b).textContent = l === 'en' ? 'EN' : I18N.name(l); $('.lang-cur', b).lang = l;
+    $('.skip').textContent = t('lang.skip');
     document.title = `${t('app.name')} · ${t('nav.maths')}, ${t('nav.english')}, ${t('nav.science')}`;
   }
   $('#soundBtn').onclick = () => PLAY.setSound(!PLAY.soundOn);
-  $$('#langToggle button').forEach(b => b.onclick = () => {
-    const l = b.dataset.l; const p = Store.current();
+  function setLang(l) {
     try { localStorage.setItem('kalvi.lang', l); } catch {}
     Voice.stop(); I18N.ensure(l).then(() => { applyLang(); route(); });
-  });
-
-  // app-mode headers have room for one language button: it names the next language and cycles EN → தமிழ் → हिंदी
-  const nextLang = () => I18N.LANGS[(I18N.LANGS.indexOf(I18N.lang) + 1) % I18N.LANGS.length];
-  const LANG_SHORT = { hi: 'हि', ta: 'த', en: 'EN' };
+  }
+  // the language picker: all nine languages, each in its own script with its English name; machine-written ones say so
+  function langPicker() {
+    const cur = I18N.lang;
+    dialog(`<h2 class="k-dialog-title">${t('lang.pick')}</h2><ul class="lang-list" role="list">${I18N.LANGS.map(l => `<li><button type="button" class="lang-item" data-l="${l}" ${l === cur ? 'aria-current="true"' : ''}><span class="lang-txt"><b lang="${l}">${I18N.META[l].name}</b><small>${I18N.META[l].en}${l === 'en' || l === 'ta' ? '' : ' · <span class="lang-mt">' + t('lang.machine') + '</span>'}</small></span>${l === cur ? '<svg class="k-icon" aria-hidden="true"><use href="#i-check"/></svg>' : ''}</button></li>`).join('')}</ul>
+      <div class="k-dialog-actions"><button type="button" class="k-btn k-btn-outline pill" data-close>${t('lang.done')}</button></div>`,
+      d => $$('.lang-item', d).forEach(b => b.onclick = () => { closeDialog(); setLang(b.dataset.l); }));
+  }
+  $('#langBtn').onclick = langPicker;
 
   // ---------- avatars: rendered solids ----------
   const avatar = (p, size = 40) => Photo.html(p, size);
@@ -357,10 +363,10 @@
   const M3_TITLES = { stories: 'stories.title', lab: 'lab.title', geo: 'geo.title', videos: 'videos.title', coding: 'coding.title', typing: 'typing.title', progress: 'nav.progress', parent: 'nav.grownups' };
   let m3Subj = null;
   const m3Actions = () => {
-    const p = Store.current(), nl = nextLang();
+    const p = Store.current();
     return [
       { id: 'm3Sound', icon: PLAY.soundOn ? 'volume_up' : 'volume_off', label: PLAY.soundOn ? t('play.soundOn') : t('play.soundOff'), onClick: () => { PLAY.setSound(!PLAY.soundOn); m3.setActions(m3Actions()); } },
-      { id: 'm3Lang', text: LANG_SHORT[nl], lang: nl, label: t('lang.switch'), onClick: () => $(`#langToggle button[data-l="${nl}"]`).click() },
+      { id: 'm3Lang', text: I18N.META[I18N.lang].short, lang: I18N.lang, label: t('lang.switch'), onClick: langPicker },
       ...(p ? [{ id: 'm3Who', icon: 'account_circle', label: `${t('prof.switchTo')}: ${p.name}`, onClick: () => $('#whoBtn').click() }] : []),
     ];
   };
@@ -411,10 +417,10 @@
   if (ios) document.documentElement.classList.remove('k-android', 'k-app');
   let iosSubj = null;
   const iosActions = () => {
-    const p = Store.current(), nl = nextLang();
+    const p = Store.current();
     return [
       { id: 'iosSound', icon: svgUse(PLAY.soundOn ? 'i-sound' : 'i-mute'), label: PLAY.soundOn ? t('play.soundOn') : t('play.soundOff'), onClick: () => { PLAY.setSound(!PLAY.soundOn); iosSync(document.body.dataset.view === 'home' ? '' : location.hash.split('/')[1], location.hash.replace(/^#/, '').split('/').filter(Boolean)); } },
-      { id: 'iosLang', text: LANG_SHORT[nl], label: t('lang.switch'), onClick: () => $(`#langToggle button[data-l="${nl}"]`).click() },
+      { id: 'iosLang', text: I18N.META[I18N.lang].short, label: t('lang.switch'), onClick: langPicker },
       ...(p ? [{ id: 'iosWho', icon: svgUse('i-user'), label: `${t('prof.switchTo')}: ${p.name}`, onClick: () => $('#whoBtn').click() }] : []),
     ];
   };
@@ -435,7 +441,7 @@
     if (root || r === 'profile' && !upHref) KolamIOS.navBar.set({ title, large: true, actions: iosActions(), keepTitle: true });
     else KolamIOS.navBar.set({ title, back: { label: upLabel, onClick: () => (history.length > 1 ? history.back() : (location.hash = upHref || '#/')) }, actions: iosActions(), keepTitle: true });
     document.querySelectorAll('.ios-navbar-title, .ios-largetitle').forEach(e => (own ? e.setAttribute('lang', I18N.lang) : e.removeAttribute('lang')));
-    document.querySelector('.ios-navbar #iosLang')?.setAttribute('lang', nextLang());
+    document.querySelector('.ios-navbar #iosLang')?.setAttribute('lang', I18N.lang);
     KolamIOS.enhance(main);
   }
   addEventListener('hashchange', route);

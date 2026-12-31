@@ -27,7 +27,7 @@
     play: ['Read this page', 'இந்தப் பக்கத்தைப் படி'], pause: ['Pause', 'இடைநிறுத்து'],
     prev: ['Previous page', 'முந்தைய பக்கம்'], next: ['Next page', 'அடுத்த பக்கம்'], finish: ['Finish', 'முடி'],
     pageOf: ['Page {a} of {b}', '{b}-இல் பக்கம் {a}'], pagesNav: ['Pages', 'பக்கங்கள்'],
-    showTa: ['Show Tamil', 'தமிழில் காட்டு'], hideTa: ['Hide Tamil', 'தமிழை மறை'], showHi: ['Show Hindi', 'இந்தியில் காட்டு'], hideHi: ['Hide Hindi', 'இந்தியை மறை'],
+    showTa: ['Show Tamil', 'தமிழில் காட்டு'], hideTa: ['Hide Tamil', 'தமிழை மறை'], showHi: ['Show Hindi', 'இந்தியில் காட்டு'], hideHi: ['Hide Hindi', 'இந்தியை மறை'], showMine: ['Show translation', 'மொழிபெயர்ப்பைக் காட்டு'], hideMine: ['Hide translation', 'மொழிபெயர்ப்பை மறை'],
     tapHelp: ['Tap any word to hear it and see what it means. Swipe or use the arrow keys to turn the page.', 'எந்தச் சொல்லையும் தொட்டால் அதைக் கேட்கலாம், பொருளையும் பார்க்கலாம். பக்கத்தைத் திருப்ப இழு அல்லது அம்புக்குறி விசைகளைப் பயன்படுத்து.'],
     storyText: ['Story text. Each word is a button.', 'கதை வரிகள். ஒவ்வொரு சொல்லும் ஒரு பொத்தான்.'],
     pop: { label: ['Word: {w}', 'சொல்: {w}'], close: ['Close', 'மூடு'], meaningTa: ['In Tamil', 'தமிழில்'], meaningEn: ['Meaning', 'பொருள்'], none: ['Say it slowly, then read the sentence again to work it out.', 'மெதுவாகச் சொல்லிப் பார், பிறகு வாக்கியத்தை மீண்டும் படித்துப் புரிந்துகொள்.'], added: ['Saved to your review words.', 'உன் மீள்பார்வைச் சொற்களில் சேர்க்கப்பட்டது.'] },
@@ -41,7 +41,7 @@
     q: { fromStory: ['From {t}', '{t} கதையிலிருந்து'], wordPic: ['Which picture shows {w}?', '{w} எந்தப் படம்?'], wordTa: ['What does {w} mean?', '{w} என்றால் என்ன?'], wordDef: ['What does {w} mean?', '{w} என்றால் என்ன?'] },
     h: { page: ['Think back to page {n} of the story.', 'கதையின் {n}-ஆம் பக்கத்தை நினைத்துப் பார்.'], quote: ['Page {n} says: {s}', '{n}-ஆம் பக்கம் சொல்வது: {s}'], answer: ['The answer is {a}.', 'பதில் {a}.'], word: ['Say the word aloud and think where you met it.', 'சொல்லைச் சத்தமாகச் சொல்லி, அதை எங்கே பார்த்தாய் என்று யோசி.'], sent: ['Here it is in a sentence: {s}', 'ஒரு வாக்கியத்தில்: {s}'], word2: ['Try each choice in a sentence with the word. Which one makes sense?', 'ஒவ்வொரு தேர்வையும் அந்தச் சொல்லுடன் ஒரு வாக்கியத்தில் வைத்துப் பார். எது பொருந்துகிறது?'] },
     y: {
-      page: ['Page {n} of {t} says: {s}', '{t} கதையின் {n}-ஆம் பக்கம் சொல்வது: {s}'], tamil: ['In Tamil: {s}', 'தமிழில்: {s}'], hindi: ['In Hindi: {s}', 'இந்தியில்: {s}'], so: ['So the answer is {a}.', 'எனவே பதில் {a}.'],
+      page: ['Page {n} of {t} says: {s}', '{t} கதையின் {n}-ஆம் பக்கம் சொல்வது: {s}'], tamil: ['In Tamil: {s}', 'தமிழில்: {s}'], hindi: ['In Hindi: {s}', 'இந்தியில்: {s}'], mine: ['Translation: {s}', 'மொழிபெயர்ப்பு: {s}'], so: ['So the answer is {a}.', 'எனவே பதில் {a}.'],
       word: ['{w} means {ta}.', '{w} என்றால் {ta}.'], def: ['In English: {d}.', 'ஆங்கிலத்தில்: {d}.'],
     },
     scene: {
@@ -247,7 +247,7 @@
       hints: [{ text: t('stories.h.page', { n }) }, { text: t('stories.h.quote', { n, s: quote(q.line) }) }, { text: t('stories.h.answer', { a: aTxt }) }], hintRevealsAnswer: true,
       why: { steps: [
         { text: t('stories.y.page', { n, t: enSpan(s.title.en), s: quote(q.line) }) },
-        ...(ta ? [{ text: t(ta === 'hi' ? 'stories.y.hindi' : 'stories.y.tamil', { s: `<span lang="${ta}">${esc(I18N.pick(page, ta))}</span>` }) }] : []),
+        ...(ta ? [{ text: t(ta === 'hi' ? 'stories.y.hindi' : ta === 'ta' ? 'stories.y.tamil' : 'stories.y.mine', { s: `<span lang="${ta}">${esc(I18N.pick(page, ta))}</span>` }) }] : []),
         { text: t('stories.y.so', { a: aTxt }) },
       ] } };
   } });
@@ -401,7 +401,7 @@
   }
   function drawTa() {
     const tg = document.querySelector('.st-tatoggle'), box = document.getElementById('stTa'); if (!tg || !box) return;
-    const hi = I18N.lang === 'hi'; tg.textContent = RD.showTa ? t(hi ? 'stories.hideHi' : 'stories.hideTa') : t(hi ? 'stories.showHi' : 'stories.showTa'); tg.setAttribute('aria-expanded', RD.showTa);
+    const k = { ta: 'Ta', hi: 'Hi' }[I18N.lang] || 'Mine'; tg.textContent = t((RD.showTa ? 'stories.hide' : 'stories.show') + k); tg.setAttribute('aria-expanded', RD.showTa);
     box.textContent = I18N.pick(RD.s.pages[RD.pg]); box.hidden = !RD.showTa;
   }
   function drawPage(animate) {

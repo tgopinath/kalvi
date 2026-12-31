@@ -91,7 +91,7 @@ span.wp-lcell { cursor: default; }
 .wp-part.p0 { background: #f0b35a; color: #2a1700; }
 .wp-part.p1 { background: #5fd3c9; color: #032a2a; }
 .wp-part.p2 { background: #c7cdf9; color: #1e1b4b; }
-body.lang-ta .wp-part small { font-family: "BT Emoji", "Noto Sans Tamil", var(--font-sans); text-transform: none; letter-spacing: 0; }
+body.lang-ind .wp-part small { font-family: "BT Emoji", "Noto Sans Tamil", var(--font-sans); text-transform: none; letter-spacing: 0; }
 
 /* missing letters */
 .wp-missing { display: grid; gap: 10px; justify-items: center; }

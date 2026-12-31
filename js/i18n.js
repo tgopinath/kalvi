@@ -2,23 +2,39 @@
 // Nested objects are allowed; a leaf is always an [en, ta] pair. Use t('a.b.c', {var}) or tx('a.b') for a whole branch.
 // Numerals stay in Western digits in all languages. Tamil follows Tamil Nadu school-book usage, with the
 // English term in brackets where a child will meet it in class.
-// Hindi is a third language that sits on top of the pairs: js/i18n-hi.js maps each English string to Hindi
-// (I18N.addHi), so every [en, ta] pair anywhere in the app gets Hindi without a third slot. That file loads only
-// when Hindi is picked (I18N.ensure). A pair with no Hindi entry falls back to English.
-// NOTE: the Hindi was machine-written (December 2026) and still needs a review by a native Hindi speaker.
+// The other seven languages (Hindi, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati) sit on top of the pairs:
+// js/i18n-<code>.js maps each English string to that language (I18N.addLang), so every [en, ta] pair anywhere in the
+// app gets every language without more slots. Each file loads only when its language is picked (I18N.ensure). A pair
+// with no entry falls back to English. Number words come from js/numwords.js (built by rule, not translated).
+// NOTE: everything except English and Tamil was machine-written (December 2026) and still needs a review by a native
+// speaker of each language before it is relied on in class.
 (function () {
-  const L = {}, HI = Object.create(null);
-  let lang = 'en', hiLoad = null;
-  const LANGS = ['en', 'ta', 'hi'];
+  const L = {}, T = Object.create(null), loading = {};
+  let lang = 'en';
+  // code, name in its own script, English name, short label for app headers, BCP 47 locale
+  const META = {
+    en: { name: 'English', en: 'English', short: 'EN', locale: 'en-IN' },
+    ta: { name: 'தமிழ்', en: 'Tamil', short: 'த', locale: 'ta-IN' },
+    hi: { name: 'हिंदी', en: 'Hindi', short: 'हि', locale: 'hi-IN' },
+    te: { name: 'తెలుగు', en: 'Telugu', short: 'తె', locale: 'te-IN' },
+    kn: { name: 'ಕನ್ನಡ', en: 'Kannada', short: 'ಕ', locale: 'kn-IN' },
+    ml: { name: 'മലയാളം', en: 'Malayalam', short: 'മ', locale: 'ml-IN' },
+    bn: { name: 'বাংলা', en: 'Bengali', short: 'বা', locale: 'bn-IN' },
+    mr: { name: 'मराठी', en: 'Marathi', short: 'म', locale: 'mr-IN' },
+    gu: { name: 'ગુજરાતી', en: 'Gujarati', short: 'ગુ', locale: 'gu-IN' },
+  };
+  const LANGS = Object.keys(META), TABLED = LANGS.filter(l => l !== 'en' && l !== 'ta');
+  TABLED.forEach(l => { T[l] = Object.create(null); });
+  const HI = T.hi;
   const isPair = v => Array.isArray(v) && v.length === 2 && typeof v[0] === 'string' && typeof v[1] === 'string';
   const get = path => path.split('.').reduce((o, k) => (o == null ? o : o[k]), L);
   const fill = (s, vars) => vars ? s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] ?? m)) : s;
-  // one string from a pair ([en, ta] or { en, ta }) in the current (or given) language
+  // one string from a pair ([en, ta] or { en, ta, hi?, te?… }) in the current (or given) language
   function pick(v, l = lang) {
     const en = Array.isArray(v) ? v[0] : v?.en, ta = Array.isArray(v) ? v[1] : v?.ta;
     if (l === 'ta') return ta || en;
-    if (l === 'hi') return (!Array.isArray(v) && v?.hi) || HI[en] || en;
-    return en;
+    if (l === 'en') return en;
+    return (!Array.isArray(v) && v?.[l]) || T[l]?.[en] || en;
   }
   function t(path, vars) {
     const v = get(path);
@@ -34,28 +50,34 @@
   }
   const tx = (path, vars) => loc(get(path), vars);
   const add = (obj, base = L) => { for (const [k, v] of Object.entries(obj)) { if (v && typeof v === 'object' && !Array.isArray(v) && base[k] && typeof base[k] === 'object' && !Array.isArray(base[k])) add(v, base[k]); else base[k] = v; } };
-  const addHi = map => Object.assign(HI, map);
-  // load the Hindi table once, the first time Hindi is needed
+  const addLang = (l, map) => Object.assign(T[l] ??= Object.create(null), map);
+  const addHi = map => addLang('hi', map);
+  // load a language table once, the first time that language is needed (the service worker keeps it for offline use)
   function ensure(l) {
-    if (l !== 'hi' || Object.keys(HI).length) return Promise.resolve();
-    return hiLoad ??= new Promise(res => { const e = document.createElement('script'); e.src = 'js/i18n-hi.js'; e.onload = e.onerror = () => res(); document.head.appendChild(e); });
+    if (!T[l] || Object.keys(T[l]).length) return Promise.resolve();
+    return loading[l] ??= new Promise(res => { const e = document.createElement('script'); e.src = `js/i18n-${l}.js`; e.onload = e.onerror = () => res(); document.head.appendChild(e); });
   }
   const both = path => get(path);       // the raw pair
   const NUM_TA = ['பூஜ்ஜியம்', 'ஒன்று', 'இரண்டு', 'மூன்று', 'நான்கு', 'ஐந்து', 'ஆறு', 'ஏழு', 'எட்டு', 'ஒன்பது', 'பத்து', 'பதினொன்று', 'பன்னிரண்டு', 'பதின்மூன்று', 'பதினான்கு', 'பதினைந்து', 'பதினாறு', 'பதினேழு', 'பதினெட்டு', 'பத்தொன்பது', 'இருபது'];
   const NUM_HI = ['शून्य', 'एक', 'दो', 'तीन', 'चार', 'पाँच', 'छह', 'सात', 'आठ', 'नौ', 'दस', 'ग्यारह', 'बारह', 'तेरह', 'चौदह', 'पंद्रह', 'सोलह', 'सत्रह', 'अठारह', 'उन्नीस', 'बीस'];
   const NUM_EN = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
-  const numWord = (n, l = lang) => (l === 'ta' ? NUM_TA : l === 'hi' ? NUM_HI : NUM_EN)[n] ?? String(n);
+  // number words in any language and any size (js/numwords.js); the short lists are a fallback if it is not loaded
+  const numWord = (n, l = lang) => window.NUMWORDS && Number.isInteger(+n) && +n >= 0 ? NUMWORDS.words(+n, META[l] ? l : 'en') : ((l === 'ta' ? NUM_TA : l === 'hi' ? NUM_HI : NUM_EN)[n] ?? String(n));
   // the language a child's own-language helper (meaning, translation) is shown in; English mode has none
   const helper = () => (lang === 'en' ? null : lang);
-  const locale = () => ({ ta: 'ta-IN', hi: 'hi-IN' })[lang] || 'en-IN';
-  window.I18N = { L, HI, LANGS, t, tx, loc, pick, add, addHi, ensure, both, numWord, NUM_TA, NUM_HI, NUM_EN, helper, locale, get lang() { return lang; }, set lang(v) { lang = LANGS.includes(v) ? v : 'en'; } };
+  const locale = (l = lang) => META[l]?.locale || 'en-IN';
+  const name = (l = lang) => META[l]?.name || l;
+  window.I18N = { L, T, HI, LANGS, META, t, tx, loc, pick, add, addLang, addHi, ensure, both, numWord, NUM_TA, NUM_HI, NUM_EN, helper, locale, name, get lang() { return lang; }, set lang(v) { lang = LANGS.includes(v) ? v : 'en'; } };
   window.t = t; window.tx = tx;
 })();
 
 I18N.add({
   app: { name: ['Kalvi', 'கல்வி'], tag: ['Maths, English, Science and World for ages 3 to 10', '3 முதல் 10 வயது வரை: கணக்கு, ஆங்கிலம், அறிவியல், உலகம்'] },
   nav: { today: ['Today', 'இன்று'], maths: ['Maths', 'கணக்கு'], english: ['English', 'ஆங்கிலம்'], science: ['Science', 'அறிவியல்'], progress: ['Progress', 'முன்னேற்றம்'], grownups: ['Grown-ups', 'பெற்றோர்'], main: ['Main', 'முதன்மை'] },
-  lang: { label: ['Language', 'மொழி'], en: ['EN', 'EN'], ta: ['தமிழ்', 'தமிழ்'], hi: ['हिंदी', 'हिंदी'], noHindiVoice: ['This device has no Hindi voice, so only English lines are read aloud. You can add a Hindi voice in the phone’s speech settings.', 'இந்தச் சாதனத்தில் இந்திக் குரல் இல்லை. அதனால் ஆங்கில வரிகள் மட்டும் படிக்கப்படும். தொலைபேசியின் பேச்சு அமைப்புகளில் இந்திக் குரலைச் சேர்க்கலாம்.'], switch: ['Switch language', 'மொழியை மாற்று'], noTamilVoice: ['This device has no Tamil voice, so only English lines are read aloud. You can add a Tamil voice in the phone’s speech settings.', 'இந்தச் சாதனத்தில் தமிழ்க் குரல் இல்லை. அதனால் ஆங்கில வரிகள் மட்டும் படிக்கப்படும். தொலைபேசியின் பேச்சு அமைப்புகளில் தமிழ்க் குரலைச் சேர்க்கலாம்.'] },
+  lang: { label: ['Language', 'மொழி'], done: ['Done', 'முடிந்தது'], pick: ['Choose a language', 'மொழியைத் தேர்ந்தெடு'], skip: ['Skip to content', 'உள்ளடக்கத்திற்குச் செல்'],
+    machine: ['Machine-translated. A native speaker has not checked it yet.', 'இயந்திர மொழிபெயர்ப்பு. தாய்மொழியாளர் இன்னும் சரிபார்க்கவில்லை.'],
+    noVoice: ['This device has no {l} voice, so only English lines are read aloud. You can add a {l} voice in the phone’s speech settings.', 'இந்தச் சாதனத்தில் {l} குரல் இல்லை. அதனால் ஆங்கில வரிகள் மட்டும் படிக்கப்படும். தொலைபேசியின் பேச்சு அமைப்புகளில் {l} குரலைச் சேர்க்கலாம்.'],
+    n: { en: ['English', 'ஆங்கிலம்'], ta: ['Tamil', 'தமிழ்'], hi: ['Hindi', 'இந்தி'], te: ['Telugu', 'தெலுங்கு'], kn: ['Kannada', 'கன்னடம்'], ml: ['Malayalam', 'மலையாளம்'], bn: ['Bengali', 'வங்காளம்'], mr: ['Marathi', 'மராத்தி'], gu: ['Gujarati', 'குஜராத்தி'] }, en: ['EN', 'EN'], ta: ['தமிழ்', 'தமிழ்'], hi: ['हिंदी', 'हिंदी'], noHindiVoice: ['This device has no Hindi voice, so only English lines are read aloud. You can add a Hindi voice in the phone’s speech settings.', 'இந்தச் சாதனத்தில் இந்திக் குரல் இல்லை. அதனால் ஆங்கில வரிகள் மட்டும் படிக்கப்படும். தொலைபேசியின் பேச்சு அமைப்புகளில் இந்திக் குரலைச் சேர்க்கலாம்.'], switch: ['Switch language', 'மொழியை மாற்று'], noTamilVoice: ['This device has no Tamil voice, so only English lines are read aloud. You can add a Tamil voice in the phone’s speech settings.', 'இந்தச் சாதனத்தில் தமிழ்க் குரல் இல்லை. அதனால் ஆங்கில வரிகள் மட்டும் படிக்கப்படும். தொலைபேசியின் பேச்சு அமைப்புகளில் தமிழ்க் குரலைச் சேர்க்கலாம்.'] },
   common: {
     listen: ['Listen', 'கேள்'], stop: ['Stop', 'நிறுத்து'], next: ['Next', 'அடுத்து'], back: ['Back', 'பின்செல்'], start: ['Start', 'தொடங்கு'], done: ['Done', 'முடிந்தது'], close: ['Close', 'மூடு'],
     check: ['Check', 'சரிபார்'], hint: ['Hint', 'குறிப்பு'], moreHint: ['Another hint', 'இன்னொரு குறிப்பு'], save: ['Save', 'சேமி'], cancel: ['Cancel', 'ரத்து செய்'], delete: ['Delete', 'நீக்கு'], edit: ['Edit', 'திருத்து'],

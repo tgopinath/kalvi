@@ -5287,3 +5287,19 @@ I18N.addHi({
 "Fri": "शुक्र",
 "Sat": "शनि",
 });
+// added with the nine-language picker (December 2026, machine-written)
+I18N.addHi({
+"Choose a language": "भाषा चुनो",
+"Skip to content": "मुख्य भाग पर जाएँ",
+"Machine-translated. A native speaker has not checked it yet.": "मशीन से अनुवादित। किसी मातृभाषी ने अभी जाँचा नहीं है।",
+"This device has no {l} voice, so only English lines are read aloud. You can add a {l} voice in the phone’s speech settings.": "इस डिवाइस में {l} आवाज़ नहीं है, इसलिए केवल अंग्रेज़ी पंक्तियाँ पढ़ी जाएँगी। फ़ोन की स्पीच सेटिंग में {l} आवाज़ जोड़ी जा सकती है।",
+"Telugu": "तेलुगु",
+"Kannada": "कन्नड़",
+"Malayalam": "मलयालम",
+"Bengali": "बांग्ला",
+"Marathi": "मराठी",
+"Gujarati": "गुजराती",
+"Show translation": "अनुवाद दिखाओ",
+"Hide translation": "अनुवाद छिपाओ",
+"Translation: {s}": "अनुवाद: {s}",
+});

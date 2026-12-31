@@ -52,8 +52,8 @@ html:not(.k-ios) .k-btn-outline { background: #fff !important; color: var(--ink)
 html:not(.k-ios) [data-subject] .k-btn-outline { border-color: color-mix(in srgb, var(--acc-deep) 55%, #fff) !important; }
 html:not(.k-ios) .k-btn:active, html:not(.k-ios) .pressing { box-shadow: 1px 1px 0 #2e2a4f2e; }
 html:not(.k-ios) .k-btn[disabled] { background: #ece8f6 !important; color: #5b5675 !important; border-color: #b7b0d6 !important; }
-html:not(.k-ios) .k-iconbtn, html:not(.k-ios) .langtoggle { border-color: var(--plum); background: #fff; }
-html:not(.k-ios) .langtoggle button[aria-pressed="true"], html:not(.k-ios) .seg button[aria-pressed="true"], html:not(.k-ios) [aria-pressed="true"].k-btn-outline { background: var(--purple) !important; color: #fff !important; border-color: var(--purple) !important; }
+html:not(.k-ios) .k-iconbtn, html:not(.k-ios) .langbtn { border-color: var(--plum); background: #fff; }
+html:not(.k-ios) .seg button[aria-pressed="true"], html:not(.k-ios) [aria-pressed="true"].k-btn-outline { background: var(--purple) !important; color: #fff !important; border-color: var(--purple) !important; }
 
 /* answer tiles: cream, selected lilac, correct mint, try again peach (never red) */
 html:not(.k-ios) .choice, html:not(.k-ios) .choices .choice:nth-child(n) { background: var(--cream); border-color: var(--plum) !important; }

@@ -8,7 +8,7 @@
 .gk-qphoto.noimg img, .gk-fphoto.noimg img { display: none; }
 .qprompt .gk-quote { display: block; margin: 0 0 8px; padding-left: 12px; border-left: 3px solid var(--acc, var(--line-strong)); font-weight: 700; line-height: 1.7; }
 .gk-dyk { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--acc, var(--ink-muted)); margin-bottom: 2px; }
-body.lang-ta .gk-dyk { letter-spacing: 0; text-transform: none; font-size: 13px; }
+body.lang-ind .gk-dyk { letter-spacing: 0; text-transform: none; font-size: 13px; }
 .lc-rule:has(.gk-cred) { background: none; padding: 8px 0 0; font-weight: 400; border-top: 1px solid var(--line); border-radius: 0; }
 .gk-cred { display: block; font-size: 12px; line-height: 18px; color: var(--ink-muted); }
 
@@ -18,7 +18,7 @@ body.lang-ta .gk-dyk { letter-spacing: 0; text-transform: none; font-size: 13px;
 .gk-tl li::before { content: ''; position: absolute; left: -7px; top: 11px; width: 12px; height: 12px; border-radius: 50%; background: var(--board); border: 2px solid var(--board-ink); }
 .gk-tl li:first-child::before { background: var(--board-ink); }
 .gk-tl-when { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--board-ink) 70%, transparent); }
-body.lang-ta .gk-tl-when { letter-spacing: 0; text-transform: none; }
+body.lang-ind .gk-tl-when { letter-spacing: 0; text-transform: none; }
 .gk-tl-what { font-weight: 700; color: var(--board-ink); }
 
 /* topic page */

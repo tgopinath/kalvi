@@ -55,7 +55,7 @@
 .mu-grps { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; }
 .mu-grp { display: grid; gap: 6px; }
 .mu-gl { margin: 0; font: 700 12px/1.2 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: #9097aa; text-align: center; }
-.mu-gl b { color: var(--board-ink); } body.lang-ta .mu-gl { letter-spacing: .01em; }
+.mu-gl b { color: var(--board-ink); } body.lang-ind .mu-gl { letter-spacing: .01em; }
 .mu-gb { display: flex; gap: 4px; padding: 6px; border: 1px solid #2a3040; border-radius: var(--radius-md); }
 .mu-beat { display: grid; justify-items: center; gap: 2px; width: 52px; padding: 6px 2px; border-radius: var(--radius-sm); background: #1b2030; color: var(--board-ink); transition: background .12s, color .12s; }
 .mu-beat svg { width: 34px; height: 34px; }

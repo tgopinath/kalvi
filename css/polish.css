@@ -71,7 +71,7 @@ html:not(.k-ios) .numdisp { border-bottom-width: 3px; border-image: linear-gradi
 html:not(.k-ios) .round-meter i { border-radius: 999px; }
 html:not(.k-ios) .round-meter i.now { background-image: linear-gradient(90deg, #8b7cff, #6c5ce0); }
 /* 44px minimum for small round controls */
-html:not(.k-ios) :is(.k-iconbtn, .langtoggle button, .who) { min-height: 44px; }
+html:not(.k-ios) :is(.k-iconbtn, .langbtn, .who) { min-height: 44px; }
 html:not(.k-ios) .k-iconbtn { min-width: 44px; }
 
 @media (prefers-reduced-motion: no-preference) {

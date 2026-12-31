@@ -46,7 +46,7 @@
   }
   function bindListen(btn, segs) {
     if (!btn) return;
-    btn.onclick = () => Voice.play(typeof segs === 'function' ? segs() : segs, btn, { rate: Store.current()?.settings?.rate ?? .9, onMissing: k => { if ((k === 'ta' || k === 'hi') && !Engine['_warned' + k]) { Engine['_warned' + k] = true; App.toast(t(k === 'hi' ? 'lang.noHindiVoice' : 'lang.noTamilVoice')); } } });
+    btn.onclick = () => Voice.play(typeof segs === 'function' ? segs() : segs, btn, { rate: Store.current()?.settings?.rate ?? .9, onMissing: k => { if (k && k !== 'en' && !Engine['_warned' + k]) { Engine['_warned' + k] = true; App.toast(k === 'hi' ? t('lang.noHindiVoice') : k === 'ta' ? t('lang.noTamilVoice') : t('lang.noVoice', { l: t('lang.n.' + k) })); } } });
   }
 
   // ---------- a round ----------

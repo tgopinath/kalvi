@@ -1,6 +1,6 @@
 # Kalvi (கல்வி): architecture
 
-Kalvi is a calm learning app for children aged 3 to 10, with Maths, English, Science and World, and the whole interface in English, Tamil or Hindi. The main idea is one shared practice engine: every question is generated from a skill, a level and a seed, every answer is followed by a lesson card, and every miss goes into a spaced review queue. Eighteen games and four subjects plug into that engine through a small module contract. There is no build step and no backend of its own. Progress stays on the device, with an optional Google backup for grown-ups on the web.
+Kalvi is a calm learning app for children aged 3 to 10, with Maths, English, Science and World, and the whole interface in nine languages (English, Tamil, Hindi, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati). The main idea is one shared practice engine: every question is generated from a skill, a level and a seed, every answer is followed by a lesson card, and every miss goes into a spaced review queue. Eighteen games and four subjects plug into that engine through a small module contract. There is no build step and no backend of its own. Progress stays on the device, with an optional Google backup for grown-ups on the web.
 
 | Platforms | Stack | Data | Hosting |
 | --- | --- | --- | --- |
@@ -8,7 +8,7 @@ Kalvi is a calm learning app for children aged 3 to 10, with Maths, English, Sci
 
 ## System architecture
 
-`index.html` loads the Kolam stylesheets (local copies in `kolam/`), one CSS file per game, and 39 classic scripts in a fixed order. Each script is an IIFE that sets one global, such as `I18N`, `Store`, `Engine` or `MATHS`. `app.js` is the shell: it owns the hash router, the header, the subject pages and the Grown-ups area. The last script, `backup.js`, is the only ES module, because it imports the shared Firebase config.
+`index.html` loads the Kolam stylesheets (local copies in `kolam/`), one CSS file per game, and 40 classic scripts in a fixed order. Each script is an IIFE that sets one global, such as `I18N`, `Store`, `Engine` or `MATHS`. `app.js` is the shell: it owns the hash router, the header, the subject pages and the Grown-ups area. The last script, `backup.js`, is the only ES module, because it imports the shared Firebase config.
 
 ```mermaid
 flowchart TD
@@ -43,7 +43,7 @@ flowchart TD
   APP --> EXT
   subgraph SVC["Shared services"]
     direction TB
-    I18N["i18n.js<br>EN and Tamil pairs<br>+ i18n-hi.js Hindi by English text"]
+    I18N["i18n.js<br>EN and Tamil pairs<br>+ i18n-xx.js 7 languages by English text<br>+ numwords.js"]
     VOICE["voice.js + clips.js"]
     R3["r3.js + vis.js + sims.js<br>SVG pictures"]
     I18N ~~~ VOICE ~~~ R3
@@ -162,7 +162,8 @@ On the first sign-in, `backup.js` reads the cloud copy and calls `Store.mergeIn(
 | `js/store.js` | The one localStorage document, profiles, levels, mastery, Leitner queue, streaks, export and merge |
 | `js/age.js` | Per-year table for ages 3 to 10 (choices, round length, auto-listen, break reminders) and the minimum age for each topic |
 | `js/i18n.js` | Every visible string as an `[English, Tamil]` pair; modules add their own with `I18N.add`. `I18N.pick` gives the current language |
-| `js/i18n-hi.js` | Hindi, keyed by the English text (`I18N.addHi`); loaded on demand by `I18N.ensure('hi')`. Machine-written, awaiting native review |
+| `js/i18n-hi.js`, `-te`, `-kn`, `-ml`, `-bn`, `-mr`, `-gu` | One table per language, keyed by the English text (`I18N.addLang`); loaded on demand by `I18N.ensure(code)`. Machine-written, awaiting native review |
+| `js/numwords.js` | Number words (Indian system), ordinals, ₹, clock times, place-value and unit labels for all nine languages, built by rule; tested by `tools/test-numwords.mjs` |
 | `js/curriculum.js` | NCERT maths chapters Pre-KG to Class 5 mapped to skill ids (all 87 have activities); the grown-ups `#/curriculum` screen |
 | `js/maths-ncert.js` | The NCERT chapters maths.js did not cover: sorting, ordering by size, long/short, heavy/light, weight and capacity, parts of the day, calendar, sort and count, tally marks, picture and bar graphs, lines, area and perimeter, lakhs. Adds the Sort, Days, Weight and Data topics; every question carries `facts` that `tools/test-ncert.mjs` checks against its picture |
 | `js/voice.js`, `js/clips.js` | Listen button: plays a recorded clip if one exists for that exact line, otherwise device speech |
@@ -204,7 +205,7 @@ Both kits are local copies inside `kolam/m3` and `kolam/ios`, so the bundled And
 | macOS voices Tara (en_IN) and Vani (ta_IN) | 3,251 recorded clips in `audio/`, made by `tools/voice.mjs` | Recorded locally |
 | Firebase `gopinath-apps` | Optional Google sign-in and Firestore backup (config from Kolam Auth) | Public web config, no secrets in the repo |
 | Fluent Emoji 3D | Subject and topic icons in `img/icons/` | MIT |
-| Lato, Noto Sans Tamil | Bundled fonts in `fonts/` | SIL OFL |
+| Lato; Noto Sans Tamil, Devanagari, Bengali, Gujarati, Telugu, Kannada, Malayalam | Bundled fonts in `fonts/` (Noto from Fontsource, loaded per script by `unicode-range`) | SIL OFL |
 
 The question banks are written by hand in the modules. The GK questions in `gk-data.js` each carry a source note and the month they were checked.
 
@@ -242,7 +243,8 @@ There is nothing to compile for the web app. Content tools run on a developer ma
 - Google backup depends on `kalvi-learn.vercel.app` being in the Firebase authorized domains. Not verified from code whether that is done; the app shows a clear error if it is not.
 - Backup is a whole-document copy with newest-profile-wins merging, so two devices changing the same child at once keep only the newer copy.
 - The Android APK is a debug build and is updated by hand, so it can fall behind the website.
-- Hindi uses device speech only (no recorded clips); a device without a hi-IN voice skips Hindi lines with a notice.
+- Hindi, Telugu, Kannada, Malayalam, Bengali, Marathi and Gujarati use device speech only (no recorded clips); a device without a voice for the language skips those lines with a notice (Marathi falls back to a Hindi voice).
+- Seven of the nine languages are machine-written and await native review.
 - Tamil device speech is not available on every device; recorded clips cover fixed lines, and generated lines without a clip are skipped with a notice in Tamil mode.
 - A larger visual redesign is in progress on a separate branch (`ui-redo`); this document describes `main`.
 

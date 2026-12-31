@@ -21,7 +21,7 @@
     const steps = [];
     if (n <= 10) { const a = Math.min(5, n), b = n - a; steps.push({ text: t('m.y.rows', { a, b }) }, { text: t('m.y.rowsSum', { a, b, n }) }); }
     else { steps.push({ text: t('m.y.frames', { r: n - 10 }) }, { text: t('m.y.framesSum', { r: n - 10, n }) }); }
-    steps.push({ text: t('m.y.word', { n, en: I18N.numWord(n, 'en'), ta: I18N.numWord(n, I18N.lang === 'hi' ? 'hi' : 'ta') }) });
+    steps.push({ text: t('m.y.word', { n, en: I18N.numWord(n, 'en'), ta: I18N.numWord(n, I18N.lang === 'en' ? 'ta' : I18N.lang) }) });
     const fruit = n <= 10 && r() < 0.6 ? r.pick(COUNTERS) : null;
     if (fruit) { const src = `img/counters/${fruit}.webp`, nm = t('m.fruit.' + fruit); steps.unshift({ text: t('m.y.fruitRow', { n, f: nm }), vis: V.tenFrame({ n, frames: 1 }) });
       return { kind: 'num', prompt: t('m.q.countFruit', { f: nm }), visual: `<div class="fruitrow" aria-label="${n}">${Array.from({ length: n }, () => `<img src="${src}" alt="">`).join('')}</div>`, boardClass: 'light', answer: n, hints: [t('m.h.countTouch'), t('m.h.count')], why: { steps, photo: { src, credit: PICS[fruit].credit, href: PICS[fruit].page, alt: fruit } } }; }
@@ -240,7 +240,7 @@
   const W = {
     count: [
       el => { const st = { n: 3 }; el.innerHTML = `<div class="board" data-v></div><div class="controls">${stepper('n', t('m.ui.counters', { n: '' }).trim(), st.n)}</div><p class="caption" aria-live="polite"></p>`;
-        steppers(el, st, { n: [0, 20] }, () => { el.querySelector('[data-v]').innerHTML = V.tenFrame({ n: st.n, frames: st.n > 10 ? 2 : 1 }); el.querySelector('.caption').innerHTML = `<b class="bignum">${st.n}</b> <span lang="en">${I18N.numWord(st.n, 'en')}</span> · <span lang="ta">${I18N.numWord(st.n, 'ta')}</span>`; }); },
+        steppers(el, st, { n: [0, 20] }, () => { el.querySelector('[data-v]').innerHTML = V.tenFrame({ n: st.n, frames: st.n > 10 ? 2 : 1 }); el.querySelector('.caption').innerHTML = `<b class="bignum">${st.n}</b> <span lang="en">${I18N.numWord(st.n, 'en')}</span> · <span lang="${I18N.lang === 'en' ? 'ta' : I18N.lang}">${I18N.numWord(st.n, I18N.lang === 'en' ? 'ta' : I18N.lang)}</span>`; }); },
       el => { const st = { n: 6 }; el.innerHTML = `<div class="board" data-v></div><div class="controls"><button class="k-btn k-btn-outline pill" data-d="-1">${t('m.ui.left')}</button><button class="k-btn k-btn-outline pill" data-d="1">${t('m.ui.right')}</button></div><p class="caption" aria-live="polite"></p>`;
         const draw = (prev) => { el.querySelector('[data-v]').innerHTML = V.numberLine({ from: 0, to: 20, mark: st.n, hops: prev != null ? [[prev, st.n]] : [], highlight: [st.n] }); el.querySelector('.caption').textContent = t('m.ui.bead', { n: st.n }); };
         el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const p = st.n; st.n = Math.max(0, Math.min(20, st.n + +b.dataset.d)); draw(p); }); draw(); },

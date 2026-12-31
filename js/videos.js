@@ -159,7 +159,7 @@
       <button type="button" class="k-btn k-btn-primary k-btn-lg vp-play" data-a="play" aria-label="${t('videos.play')}"><svg class="k-icon" aria-hidden="true"><use href="#i-next"/></svg><span>${t('videos.play')}</span></button>
       <button type="button" class="k-btn k-btn-outline pill" data-a="back"><svg class="k-icon" aria-hidden="true"><use href="#i-undo"/></svg>${t('videos.back10')}</button>
       <button type="button" class="k-btn k-btn-outline pill" data-a="cc" aria-pressed="true">${t('videos.cc')}</button>
-      <div class="seg" role="group" aria-label="${t('videos.ccLang')}"><button type="button" data-cl="en" lang="en">EN</button><button type="button" data-cl="ta" lang="ta">தமிழ்</button><button type="button" data-cl="hi" lang="hi">हिंदी</button></div>
+      <div class="seg" role="group" aria-label="${t('videos.ccLang')}">${['en', 'ta', ['en', 'ta'].includes(I18N.lang) ? 'hi' : I18N.lang].map(l => `<button type="button" data-cl="${l}" lang="${l}">${l === 'en' ? 'EN' : I18N.name(l)}</button>`).join('')}</div>
       <div class="seg" role="group" aria-label="${t('videos.speed')}"><button type="button" data-sp="0.75">0.75×</button><button type="button" data-sp="1">1×</button></div>
       <button type="button" class="k-btn k-btn-outline pill" data-a="full">${t('videos.full')}</button></div>`;
   }

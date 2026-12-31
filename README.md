@@ -1,6 +1,6 @@
 # Kalvi (கல்வி)
 
-Calm daily lessons in **Maths, English and Science** for children aged 3 to 10, with the whole app in **English, Tamil or Hindi**. Built on the Kolam design system as a static PWA (plain HTML, CSS and JavaScript, no build step).
+Calm daily lessons in **Maths, English and Science** for children aged 3 to 10, with the whole app in **nine languages: English, Tamil, Hindi, Telugu, Kannada, Malayalam, Bengali, Marathi and Gujarati**. Built on the Kolam design system as a static PWA (plain HTML, CSS and JavaScript, no build step).
 
 - **Learning paths:** Maths (counting to fractions and lakhs, shapes, lines, area and perimeter, time and the calendar, ₹ money, weight and capacity, sorting and ordering, data handling with tally marks, picture graphs and bar graphs), English (letter sounds, blending, sight words, vocabulary with real photos and Tamil meanings, spelling, reading, grammar), Science (11 concept pages, each with a demo, try-this chips, a why chain, a try-at-home experiment and the questions children ask).
 - **Practice that teaches:** adaptive levels per skill, a three-step hint ladder, and a lesson card after every answer. Misses go into a Leitner review queue (0, 1, 2, 4, 8, 16 days). A daily warm-up mixes all three subjects.
@@ -13,7 +13,9 @@ Calm daily lessons in **Maths, English and Science** for children aged 3 to 10, 
 ## Run it
 ```
 python3 tools/serve.py 5330     # no-cache local server → http://localhost:5330
-node tools/check-i18n.mjs       # every string has English and Tamil, and Hindi for every Tamil string
+node tools/check-i18n.mjs       # every string has English and Tamil, and all 7 other languages for every Tamil string (0 missing)
+node tools/test-numwords.mjs    # number words 0–10,000 (and lakhs, crores) in all 9 languages: round trip, known values, ordinals, ₹, time, unit labels
+node tools/lang-shots.mjs       # all 9 languages at 360 and 768 px in Chrome: page errors, overflow, review screenshots (needs the server)
 node tools/test-curriculum.mjs  # curriculum map: every activity id exists, chapter counts, Hindi has no missing keys vs Tamil
 node tools/test-ncert.mjs       # NCERT chapter skills: ~94,000 generated questions, each answer worked out again from its picture
 node tools/ncert-shots.mjs      # NCERT screens at 360×640 and 768×1024 in Chrome (needs the server and Playwright; see the file)
@@ -23,13 +25,19 @@ node tools/shots.mjs verify     # screenshots in .work/shots (needs the server)
 Module contract for contributors: `docs/MODULES.md`.
 Architecture: see [ARCHITECTURE.md](ARCHITECTURE.md).
 
-## Hindi
-Hindi is the third language, next to English and Tamil (language buttons in the top bar; in the Android and iPhone apps the language button cycles EN → த → हि).
-`js/i18n-hi.js` maps each English string to Hindi, so every `[English, Tamil]` pair in the app gets Hindi without changing the pairs; it loads only when Hindi is picked. All UI strings and question text that have Tamil have Hindi (4,914 strings; `node tools/check-i18n.mjs` fails if one is missing). Stories show a Hindi translation where they showed Tamil. Hindi is read aloud with the device's Hindi voice (no recorded Hindi clips yet).
+## Languages
+Nine languages: English, Tamil (தமிழ்), Hindi (हिंदी), Telugu (తెలుగు), Kannada (ಕನ್ನಡ), Malayalam (മലയാളം), Bengali (বাংলা), Marathi (मराठी) and Gujarati (ગુજરાતી). The globe button in the top bar (and the language button in the Android and iPhone app headers) opens a picker that lists each language in its own script.
 
-> **The Hindi was machine-written (December 2026) and needs a review by a native Hindi speaker before it is relied on.** Maths terms follow NCERT Hindi usage (जोड़, घटाव, गुणा, भाग, भिन्न, स्थानीय मान). The Tamil topic lines of the curriculum map were also machine-written.
+- **Strings.** Every string is an `[English, Tamil]` pair in the code. Each other language has one file, `js/i18n-<code>.js` (`hi`, `te`, `kn`, `ml`, `bn`, `mr`, `gu`), that maps the English text to that language (`I18N.addLang`), so every pair gets every language without changing the pairs. A file loads only when its language is picked, and the service worker keeps it for offline use. Each table has all 5,282 strings that have Tamil; `node tools/check-i18n.mjs` fails on any missing string, changed `{placeholder}`, changed HTML tag, untranslated line or wrong-script text.
+- **What is translated.** All UI, lesson text, question templates, hints, lesson cards, stories (shown as the translation under the English), parent screens and the curriculum map topic lines. **English lessons stay English**: the words, letters, sounds and sentences a child learns are kept in English, and only the instructions around them are translated. Science and Maths lessons are fully translated.
+- **Maths stays correct.** Number words are built by rule in `js/numwords.js`, not translated one by one: full 0–99 tables for Hindi, Marathi, Gujarati and Bengali (irregular in those languages), and sandhi rules joining tens, units, hundreds and thousands for Tamil, Telugu, Kannada and Malayalam, all in the Indian system (thousand, lakh, crore). The same file has ordinals, ₹ rupees and paise, clock times, place-value names (ones to lakhs) and unit labels (cm, g, kg, mL, L) per language; the place-value and unit labels in every language table are forced to match it. `node tools/test-numwords.mjs` checks 0–10,000 in every language (well-formed in its script, no two numbers share a word, words → number round trip), known school-book values, lakhs and crores, ordinals, money, time and the labels.
+- **Speech.** Lines are read with the device voice for the language (`<code>-IN` first, then any voice of that language). Marathi falls back to a Hindi voice (same script); any other language with no voice shows a one-time notice and still reads the English lines. Only English and Tamil have recorded clips.
+- **Fonts.** Noto Sans for Devanagari, Bengali, Gujarati, Telugu, Kannada, Malayalam and Tamil is bundled in `fonts/` (variable weight, SIL OFL, from Fontsource). Each face has a `unicode-range`, so the browser downloads a script's font only when that script is on screen; the service worker caches it for offline use.
+- **Layout.** Tamil-style typography (no capitals, looser lines, smaller display sizes, words may wrap inside) applies to all the long-word scripts; Hindi and Marathi share the Devanagari rules. `node tools/lang-shots.mjs` checks every language at 360 and 768 px for overflow.
 
-Not translated on purpose: Tamil-learning content stays Tamil in every mode (Tamil meanings beside English words, Tamil letter tracing, Tamil typing, Thirukkural verses), and NCERT chapter titles stay in English as printed.
+> **Everything except English and Tamil was machine-written (December 2026) and needs a review by a native speaker of each language before it is relied on in class.** This includes the number-word rules and word lists in `js/numwords.js`, the spoken maths operators in `js/voice.js` and the weekday heads in `js/maths-ncert.js`. The picker marks these languages as machine-translated. Maths terms aim at each state's school-book usage (for example Malayalam ഒറ്റകൾ/പത്തുകൾ/നൂറുകൾ, Bengali একক/দশক/শতক, Marathi एकक/दशक/शतक); corrections are welcome (keep `{placeholders}` and HTML as they are).
+
+Not translated on purpose: Tamil-learning content stays Tamil in every mode (Tamil meanings beside English words, Tamil letter tracing, Tamil typing, Thirukkural verses), and NCERT chapter titles stay in English as printed. Recorded voice clips exist only for English and Tamil.
 
 ## Curriculum map sources
 Chapter titles are copied from the contents pages of the current NCERT textbooks (English editions, Reprint 2026-27), checked December 2026:
@@ -46,4 +54,4 @@ Chapter titles are copied from the contents pages of the current NCERT textbooks
 Coverage today: all 87 chapters have Kalvi activities (72 fully, 15 partly). The last 17 (sorting, measuring words, the day and the calendar, ordering by size, lines, data handling, weight and capacity, area, large numbers) are in `js/maths-ncert.js`. The one-line topic under each chapter is Kalvi's own summary, not NCERT wording. Kalvi is not made by or affiliated with NCERT. The map lives in `js/curriculum.js`.
 
 ## Sources and credits
-Vocabulary photos: Wikipedia and Wikimedia Commons (credited per picture in the app). Body pictures: CC-licensed Sketchfab models via Udambu. Weather: Open-Meteo. Fonts: Lato and Noto Sans Tamil (SIL OFL), bundled.
+Vocabulary photos: Wikipedia and Wikimedia Commons (credited per picture in the app). Body pictures: CC-licensed Sketchfab models via Udambu. Weather: Open-Meteo. Fonts: Lato, and Noto Sans Tamil, Devanagari, Bengali, Gujarati, Telugu, Kannada and Malayalam (SIL OFL), bundled.

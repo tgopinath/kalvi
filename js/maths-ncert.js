@@ -210,7 +210,10 @@
   }, u: { g: ['g', 'கி.'], kg: ['kg', 'கி.கி.'], mL: ['mL', 'மி.லி.'], L: ['L', 'லி.'], sq: ['squares', 'சதுரங்கள்'], sqcm: ['sq cm', 'ச.செ.மீ.'], days: ['days', 'நாட்கள்'], cubes: ['cubes', 'கனசதுரங்கள்'] } });
 
   // day names for the calendar header: three short forms per language (pick, not pairs, because "Sun" is already the sun)
-  const DAY3 = [{ en: 'Sun', ta: 'ஞா', hi: 'रवि' }, { en: 'Mon', ta: 'தி', hi: 'सोम' }, { en: 'Tue', ta: 'செ', hi: 'मंगल' }, { en: 'Wed', ta: 'பு', hi: 'बुध' }, { en: 'Thu', ta: 'வி', hi: 'गुरु' }, { en: 'Fri', ta: 'வெ', hi: 'शुक्र' }, { en: 'Sat', ta: 'ச', hi: 'शनि' }];
+  // short weekday heads; machine-written for te, kn, ml, bn, mr, gu (needs a native check)
+  const DAY3 = [['Sun', 'ஞா', 'रवि', 'ఆది', 'ಭಾನು', 'ഞാ', 'রবি', 'रवि', 'રવિ'], ['Mon', 'தி', 'सोम', 'సోమ', 'ಸೋಮ', 'തി', 'সোম', 'सोम', 'સોમ'], ['Tue', 'செ', 'मंगल', 'మంగళ', 'ಮಂಗಳ', 'ചൊ', 'মঙ্গল', 'मंगळ', 'મંગળ'],
+    ['Wed', 'பு', 'बुध', 'బుధ', 'ಬುಧ', 'ബു', 'বুধ', 'बुध', 'બુધ'], ['Thu', 'வி', 'गुरु', 'గురు', 'ಗುರು', 'വ്യാ', 'বৃহঃ', 'गुरु', 'ગુરુ'], ['Fri', 'வெ', 'शुक्र', 'శుక్ర', 'ಶುಕ್ರ', 'വെ', 'শুক্র', 'शुक्र', 'શુક્ર'], ['Sat', 'ச', 'शनि', 'శని', 'ಶನಿ', 'ശ', 'শনি', 'शनि', 'શનિ']]
+    .map(([en, ta, hi, te, kn, ml, bn, mr, gu]) => ({ en, ta, hi, te, kn, ml, bn, mr, gu }));
 
   const { skill } = Engine, V = VIS, S = 'maths', C = V.C, esc = Engine.esc;
   const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);

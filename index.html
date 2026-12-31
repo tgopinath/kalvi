@@ -111,7 +111,7 @@
     <a class="brand" href="#/" aria-label="Kalvi"><span class="brand-mark" aria-hidden="true"></span><span class="brand-en">Kalvi</span><span class="brand-ta" lang="ta">கல்வி</span></a>
     <div class="topbar-right">
       <button type="button" class="k-iconbtn soundbtn" id="soundBtn" aria-pressed="true"></button>
-      <div class="langtoggle" role="group" id="langToggle"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ta" lang="ta">தமிழ்</button><button type="button" data-l="hi" lang="hi">हिंदी</button></div>
+      <button type="button" class="langbtn" id="langBtn" aria-haspopup="dialog"><svg class="k-icon sm" aria-hidden="true"><use href="#i-globe"/></svg><span class="lang-cur">EN</span></button>
       <button type="button" class="who" id="whoBtn" aria-haspopup="dialog"></button>
     </div>
   </header>
@@ -122,6 +122,7 @@
   <div id="toast" class="k-toast" role="status" hidden></div>
   <div id="dialogs"></div>
 
+  <script src="js/numwords.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/r3.js"></script>
   <script src="js/vis.js"></script>
