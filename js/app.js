@@ -143,7 +143,7 @@
       <div class="marquee" aria-hidden="true"><div class="marquee-track">${[0, 1].map(() => [...Store.SUBJECTS.map((s, i) => `<span class="stk ${STK[i]}">${icon(ICON[s])}${t('subj.' + s + '.title')}</span>`), `<span class="stk yellow">${icon('star')}${t('play.stars', { n: totalStars })}</span>`, `<a class="stk pink" href="#/stickers">${icon('trophy')}${t('play.stickers')} · ${stickers}</a>`].join('')).join('')}</div></div>
       <h2 class="section">${t('play.shelf')}</h2>
       <div class="games">${gameCards(p, ['maths', 'english', 'science', 'world'], 2)}</div>
-      <p class="small"><a href="#/stickers">${t('play.stickers')}</a> · <a href="#/quests">${t('quests.title')}</a> · <a href="#/classes">${t('cpath.link')}</a> · <a href="#/credits">${t('credits.title')}</a></p>
+      <p class="small"><a href="#/stickers">${t('play.stickers')}</a> · <a href="#/quests">${t('quests.title')}</a> · ${window.FRIENDS ? `<a href="#/friends">${t('fr.title')}</a> · ` : ''}<a href="#/classes">${t('cpath.link')}</a> · <a href="#/credits">${t('credits.title')}</a></p>
     </section>`;
     $('#warmBtn').onclick = warmup; $('#revBtn') && ($('#revBtn').onclick = review); AGE.birthdayCheck(p);
     const tr = $('#subjTrack'), dots = $$('.dots i');
@@ -236,6 +236,7 @@
       <a class="k-btn k-btn-outline pill" href="#/profile/new"><svg class="k-icon"><use href="#i-plus"/></svg>${t('parent.add')}</a>
       <a class="k-card practice-card cm-link" href="#/curriculum"><div><p class="eyebrow">NCERT · ${t('cpath.eyebrow')}</p><h2>${t('cmap.title')}</h2><p class="muted">${t('cmap.linkBody')}</p></div><svg class="k-icon" aria-hidden="true"><use href="#i-next"/></svg></a>
       <article class="k-card backup" id="backupCard"></article>
+      <article class="k-card friendscard" id="friendsCard"></article>
       <article class="k-card"><label class="k-switch"><span><b>${t('play.mani.show')}</b><br><span class="small muted">${t('play.mani.showHelp')}</span></span><input type="checkbox" id="maniOn" ${PLAY.maniOn() ? 'checked' : ''}></label></article>
       <article class="k-card" ${window.Capacitor?.isNativePlatform?.() ? 'hidden' : ''}><label class="k-switch"><span><b>${t('photo.backupPhotos')}</b><br><span class="small muted">${t('photo.backupPhotosHelp')}</span></span><input type="checkbox" id="bkPhotos" ${Photo.backupPhotos() ? 'checked' : ''}></label></article>
       <article class="k-card"><p class="eyebrow">${t('parent.voice')}</p><div class="seg" role="group" aria-label="${t('parent.voice')}"><button type="button" data-rate=".72">${t('parent.slow')}</button><button type="button" data-rate=".9">${t('parent.normal')}</button></div></article>
@@ -247,6 +248,7 @@
     $$('[data-rate]').forEach(b => { b.setAttribute('aria-pressed', String(Math.abs((cur?.settings?.rate ?? .9) - +b.dataset.rate) < .01)); b.onclick = () => { Store.db.profiles.forEach(p => p.settings = { ...p.settings, rate: +b.dataset.rate }); Store.save(); parent(); }; });
     $('#maniOn').onchange = e => PLAY.setMani(e.target.checked);
     $('#bkPhotos').onchange = e => Photo.setBackupPhotos(e.target.checked);
+    if (window.FRIENDS) FRIENDS.parentCard($('#friendsCard')); else $('#friendsCard').remove();
     if (window.Backup) Backup.render($('#backupCard'));
     else $('#backupCard').innerHTML = `<p class="eyebrow"><svg class="k-icon sm"><use href="#i-cloudup"/></svg>${t('parent.backup')}</p><p class="muted">${t(window.Capacitor?.isNativePlatform?.() ? 'parent.webOnly' : 'parent.needsNet')}</p>`;
   }

@@ -51,16 +51,18 @@
 
   // ---------- a round ----------
   let R = null;
-  function start({ items, title, mode = 'topic', subject, topic, back = '#/', again }) {
+  // as: a stand-in profile ({ age }) the questions are built for, so a friend challenge gives every player the same
+  // questions and choices whatever their own age; such a round keeps all its items. onDone({ n, right }) runs when it ends.
+  function start({ items, title, mode = 'topic', subject, topic, back = '#/', again, as, onDone }) {
     const p = Store.current(); if (!p || !items.length) return;
-    items = items.filter(it => mode === 'review' || AGE.allowSkill(p, it.skill)).slice(0, Math.max(AGE.of(p).round, mode === 'review' ? 8 : 0) || items.length); if (!items.length) return;
-    R = { items, i: 0, title, mode, subject, topic, back, results: [], t0: Date.now(), ups: [], again };
+    if (!as) items = items.filter(it => mode === 'review' || AGE.allowSkill(p, it.skill)).slice(0, Math.max(AGE.of(p).round, mode === 'review' ? 8 : 0) || items.length); if (!items.length) return;
+    R = { items, i: 0, title, mode, subject, topic, back, results: [], t0: Date.now(), ups: [], again, as, onDone };
     if (location.hash === '#/round') App.route(); else location.hash = '#/round';
   }
   function render(main) {
     if (!R) { location.hash = '#/'; return; }
     const p = Store.current(); const item = R.items[R.i];
-    R.q = build(item, p); R.hint = 0; R.answered = false; R.input = ''; R.picked = null; R.tiles = [];
+    R.q = build(item, R.as || p); R.hint = 0; R.answered = false; R.input = ''; R.picked = null; R.tiles = [];
     const q = R.q, sk = SK[q.skill];
     main.innerHTML = `<section class="round" data-subject="${q.subject}">
       <header class="round-top">
@@ -205,6 +207,7 @@
     if (n) Store.logSession(p, { subject: R.subject || 'mixed', topic: R.topic || R.mode, mode: R.mode, n, right, ms: Date.now() - R.t0 });
     if (R.mode === 'warmup' && !quit) { p.warmup = Store.today(); Store.save(); }
     R.summary = { n, right, ups: R.ups, miss: R.results.filter(r => r && !r.ok).length, quit };
+    if (R.onDone && !quit) try { R.onDone({ n, right }); } catch (e) { console.warn(e); }
     if (quit && !n) { const back = R.back; R = null; location.hash = back; return; }
     location.hash = '#/summary';
   }

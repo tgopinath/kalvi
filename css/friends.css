@@ -1,0 +1,47 @@
+/* Quests and play with friends: challenges, groups, boards, share panel. Fits 360 px phones up to tablets. */
+.friends .k-card { margin: 12px 0; }
+.fr-ic { width: 52px; height: 52px; flex: none; }
+.fr-ic.sm { width: 34px; height: 34px; }
+.fr-btnic { width: 24px; height: 24px; margin-right: 6px; }
+.fr-off, .fr-nick, .fr-join, .fr-goal { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.fr-off > div, .fr-nick > div, .fr-join > div, .fr-goal > div { flex: 1 1 200px; min-width: 0; }
+.fr-off h2, .fr-goal h2 { margin: 2px 0 6px; font-size: 1.15rem; }
+.fr-nickname { font-size: 1.35rem; font-weight: 800; margin: 2px 0 0; overflow-wrap: anywhere; }
+.fr-code label { display: block; margin-bottom: 8px; }
+.fr-coderow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.fr-coderow .k-input { flex: 1 1 140px; min-width: 0; }
+#frCodeIn { text-transform: uppercase; letter-spacing: .18em; font: 700 1.2rem/1.2 var(--font-mono, monospace); }
+.fr-h3 { margin: 16px 0 6px; font-size: 1rem; }
+.fr-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.fr-list a { display: flex; gap: 12px; align-items: center; padding: 10px 14px; min-height: 56px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface, #fff); color: var(--ink); text-decoration: none; }
+.fr-list a > span:last-child { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.fr-list small { color: var(--muted, #555); overflow-wrap: anywhere; }
+.fr-codechip { flex: none; font: 700 .85rem/1 var(--font-mono, monospace); letter-spacing: .08em; padding: 6px 8px; border: 1px dashed var(--line-strong); border-radius: 8px; }
+.fr-bar { margin: 6px 0; width: 100%; }
+.fr-goal .fr-bar { height: 14px; }
+.fr-board { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; counter-reset: fr; }
+.fr-board li { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--line, #ddd); background: var(--surface, #fff); counter-increment: fr; }
+.fr-board li::before { content: counter(fr); font: 700 .9rem/1 var(--font-mono, monospace); min-width: 1.4em; color: var(--muted, #555); }
+.fr-board li[aria-current="true"] { border: 2px solid var(--ink); }
+.fr-who { flex: 1 1 140px; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.fr-n { font-variant-numeric: tabular-nums; }
+.fr-share { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; padding: 14px; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--surface, #fff); }
+.fr-qr svg { display: block; width: 168px; height: 168px; border-radius: 8px; }
+.fr-sharebody { flex: 1 1 180px; min-width: 0; }
+.fr-bigcode { font: 800 2rem/1.1 var(--font-mono, monospace); letter-spacing: .2em; margin: 2px 0 10px; overflow-wrap: anywhere; }
+.fr-done { display: grid; gap: 4px; justify-items: start; }
+.fr-done .starrow .star { width: 30px; height: 30px; }
+.fr-select { max-width: 100%; min-height: 48px; }
+.fr-new .seg, .fr-new .chips { margin-bottom: 10px; }
+.fr-topics button { min-height: 44px; }
+.fr-sum { font: 800 1.6rem/1.2 var(--font-sans); margin: 4px 0 10px; }
+.fr-questcard img { width: 54px; height: 54px; }
+.fr-questcard > span { display: grid; gap: 2px; flex: 1; }
+@media (max-width: 400px) {
+  .fr-bigcode { font-size: 1.6rem; letter-spacing: .14em; }
+  .fr-qr svg { width: 148px; height: 148px; }
+  .fr-share { justify-content: center; }
+}
+@media (min-width: 768px) {
+  .fr-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

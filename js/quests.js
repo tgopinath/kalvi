@@ -76,6 +76,7 @@
       <p class="eyebrow">${t('quests.eyebrow')}</p><h1>${t('quests.title')}</h1><p class="lede">${t('quests.lede')}</p>
       <ol class="steps qlist">${l.map((x, i) => `<li class="step ${x.ok ? 'done' : ''}"><span class="step-n">${x.ok ? '<svg class="k-icon" aria-hidden="true"><use href="#i-check"/></svg>' : i + 1}</span><div class="step-body"><b>${x.text}</b><span class="small muted">${x.ok ? t('quests.done') : t('quests.of', { a: x.have, b: x.need })}</span>${meter(x.have, x.need)}</div></li>`).join('')}</ol>
       <p class="small muted">${t('quests.medals', { n: q.medals || 0 })} · ${t('quests.resets')}</p>
+      ${window.FRIENDS ? FRIENDS.questCard() : ''}
       <h2 class="section">${t('quests.family')}</h2>
       <p class="muted">${db.profiles.length > 1 ? t('quests.familyBody') : t('quests.familyOne')}</p>
       <ul class="who-list qfam">${fam.map(f => `<li class="who-item" ${f.o.id === p.id ? 'aria-current="true"' : ''}>${App.avatar(f.o, 40)}<span><b>${esc(f.o.name)}${f.o.id === p.id ? ` · ${t('quests.you')}` : ''}</b><small>${t('quests.card', { a: f.d, b: f.n })} · ${t('quests.medals', { n: f.m })}</small></span></li>`).join('')}</ul>
