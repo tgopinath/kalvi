@@ -25,7 +25,20 @@
     document.title = `${t('app.name')} · ${t('nav.maths')}, ${t('nav.english')}, ${t('nav.science')}`;
   }
   $('#soundBtn').onclick = () => PLAY.setSound(!PLAY.soundOn);
+  // The shared language list (lang/lang.js, "bt.lang") and this picker are one choice; a language only Kalvi has
+  // (Telugu, Bengali …) keeps the shared one on English.
+  const SHARED = ['en', 'ta', 'hi', ...I18N.WORLD];
   function setLang(l) {
+    window.BTLang?.set(SHARED.includes(l) ? l : 'en'); showLang(l);
+  }
+  window.addEventListener('bt:lang', e => { if (e.detail !== langNow()) showLang(e.detail); });
+  (() => {
+    let chosen = null; try { chosen = localStorage.getItem('bt.lang'); } catch {}
+    const saved = langNow(), dev = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    if (!chosen && saved !== 'en') window.BTLang?.set(SHARED.includes(saved) ? saved : 'en');
+    else if (chosen ? chosen !== saved && (chosen !== 'en' || SHARED.includes(saved)) : SHARED.includes(dev) && dev !== 'en') { try { localStorage.setItem('kalvi.lang', chosen || dev); } catch {} }
+  })();
+  function showLang(l) {
     try { localStorage.setItem('kalvi.lang', l); } catch {}
     Voice.stop(); I18N.ensure(l).then(() => { applyLang(); route(); });
   }

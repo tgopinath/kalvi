@@ -402,7 +402,8 @@
   function drawTa() {
     const tg = document.querySelector('.st-tatoggle'), box = document.getElementById('stTa'); if (!tg || !box) return;
     const k = { ta: 'Ta', hi: 'Hi' }[I18N.lang] || 'Mine'; tg.textContent = t((RD.showTa ? 'stories.hide' : 'stories.show') + k); tg.setAttribute('aria-expanded', RD.showTa);
-    box.textContent = I18N.pick(RD.s.pages[RD.pg]); box.hidden = !RD.showTa;
+    const pg = RD.s.pages[RD.pg], mine = I18N.pick(pg); tg.hidden = mine === I18N.pick(pg, 'en');   // no translation of this story in the child's language: nothing to show
+    box.textContent = mine; box.hidden = !RD.showTa || tg.hidden;
   }
   function drawPage(animate) {
     const s = RD.s, page = s.pages[RD.pg], n = s.pages.length, sec = document.querySelector('.st-reader'); if (!sec) return;

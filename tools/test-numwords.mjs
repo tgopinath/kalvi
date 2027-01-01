@@ -10,7 +10,8 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
 const SCRIPT = { en: /^[a-z -]+$/, ta: /^[஀-௿ ]+$/, hi: /^[ऀ-ॿ ]+$/, mr: /^[ऀ-ॿ ]+$/, gu: /^[઀-૿ ]+$/, bn: /^[ঀ-৿ ]+$/, te: /^[ఀ-౿ ]+$/, kn: /^[ಀ-೿ ]+$/, ml: /^[ഀ-ൿ ]+$/ };
 const LANGS = Object.keys(SCRIPT);
 ok(JSON.stringify(N.LANGS.slice().sort()) === JSON.stringify(LANGS.slice().sort()), 'NUMWORDS covers the nine languages');
-ok(JSON.stringify(I18N.LANGS.slice().sort()) === JSON.stringify(LANGS.slice().sort()), 'I18N has the nine languages');
+// the ten world languages (js/i18n.js WORLD) show numbers as digits, so they need no number words
+ok(LANGS.every(l => I18N.LANGS.includes(l)) && I18N.LANGS.length === LANGS.length + 10, 'I18N has the nine languages and the ten world languages');
 for (const t of ['hi', 'mr', 'gu', 'bn']) ok(N.TABLES[t].length === 100 && new Set(N.TABLES[t]).size === 100, `${t}: 0–99 table has 100 distinct words`);
 
 // ---------- 0–10,000: script, no gaps, round trip ----------

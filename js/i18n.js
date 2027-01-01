@@ -22,7 +22,19 @@
     bn: { name: 'বাংলা', en: 'Bengali', short: 'বা', locale: 'bn-IN' },
     mr: { name: 'मराठी', en: 'Marathi', short: 'म', locale: 'mr-IN' },
     gu: { name: 'ગુજરાતી', en: 'Gujarati', short: 'ગુ', locale: 'gu-IN' },
+    // World languages. Their text is the shared dictionary lang/<code>.json (English → translation, values as {0} {1} …).
+    zh: { name: '中文', en: 'Chinese', short: '中', locale: 'zh-CN' },
+    ja: { name: '日本語', en: 'Japanese', short: '日', locale: 'ja-JP' },
+    es: { name: 'Español', en: 'Spanish', short: 'ES', locale: 'es-MX' },
+    fr: { name: 'Français', en: 'French', short: 'FR', locale: 'fr-FR' },
+    de: { name: 'Deutsch', en: 'German', short: 'DE', locale: 'de-DE' },
+    pt: { name: 'Português', en: 'Portuguese', short: 'PT', locale: 'pt-BR' },
+    ru: { name: 'Русский', en: 'Russian', short: 'РУ', locale: 'ru-RU' },
+    ar: { name: 'العربية', en: 'Arabic', short: 'ع', locale: 'ar' },
+    id: { name: 'Bahasa Indonesia', en: 'Indonesian', short: 'ID', locale: 'id-ID' },
+    ko: { name: '한국어', en: 'Korean', short: '한', locale: 'ko-KR' },
   };
+  const WORLD = ['zh', 'ja', 'es', 'fr', 'de', 'pt', 'ru', 'ar', 'id', 'ko'];
   const LANGS = Object.keys(META), TABLED = LANGS.filter(l => l !== 'en' && l !== 'ta');
   TABLED.forEach(l => { T[l] = Object.create(null); });
   const HI = T.hi;
@@ -34,7 +46,13 @@
     const en = Array.isArray(v) ? v[0] : v?.en, ta = Array.isArray(v) ? v[1] : v?.ta;
     if (l === 'ta') return ta || en;
     if (l === 'en') return en;
-    return (!Array.isArray(v) && v?.[l]) || T[l]?.[en] || en;
+    return (!Array.isArray(v) && v?.[l]) || T[l]?.[en] || (WORLD.includes(l) && world(l, en)) || en;
+  }
+  // the shared dictionaries number their values ({0}) where Kalvi names them ({n}); put the names back
+  function world(l, en) {
+    if (typeof en !== 'string') return '';
+    const names = [], key = en.replace(/\s+/g, ' ').trim().replace(/\{(\w+)\}/g, (m, k) => `{${names.push(k) - 1}}`), s = T[l][key];
+    return s ? (T[l][en] = s.replace(/\{(\d+)\}/g, (m, i) => `{${names[i]}}`)) : '';
   }
   function t(path, vars) {
     const v = get(path);
@@ -55,6 +73,7 @@
   // load a language table once, the first time that language is needed (the service worker keeps it for offline use)
   function ensure(l) {
     if (!T[l] || Object.keys(T[l]).length) return Promise.resolve();
+    if (WORLD.includes(l)) return loading[l] ??= fetch(`lang/${l}.json`).then(r => r.json()).then(d => { Object.assign(T[l], d); }).catch(() => { delete loading[l]; });
     return loading[l] ??= new Promise(res => { const e = document.createElement('script'); e.src = `js/i18n-${l}.js`; e.onload = e.onerror = () => res(); document.head.appendChild(e); });
   }
   const both = path => get(path);       // the raw pair
@@ -62,12 +81,12 @@
   const NUM_HI = ['शून्य', 'एक', 'दो', 'तीन', 'चार', 'पाँच', 'छह', 'सात', 'आठ', 'नौ', 'दस', 'ग्यारह', 'बारह', 'तेरह', 'चौदह', 'पंद्रह', 'सोलह', 'सत्रह', 'अठारह', 'उन्नीस', 'बीस'];
   const NUM_EN = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
   // number words in any language and any size (js/numwords.js); the short lists are a fallback if it is not loaded
-  const numWord = (n, l = lang) => window.NUMWORDS && Number.isInteger(+n) && +n >= 0 ? NUMWORDS.words(+n, META[l] ? l : 'en') : ((l === 'ta' ? NUM_TA : l === 'hi' ? NUM_HI : NUM_EN)[n] ?? String(n));
+  const numWord = (n, l = lang) => WORLD.includes(l) ? String(n) : window.NUMWORDS && Number.isInteger(+n) && +n >= 0 ? NUMWORDS.words(+n, META[l] ? l : 'en') : ((l === 'ta' ? NUM_TA : l === 'hi' ? NUM_HI : NUM_EN)[n] ?? String(n));
   // the language a child's own-language helper (meaning, translation) is shown in; English mode has none
   const helper = () => (lang === 'en' ? null : lang);
   const locale = (l = lang) => META[l]?.locale || 'en-IN';
   const name = (l = lang) => META[l]?.name || l;
-  window.I18N = { L, T, HI, LANGS, META, t, tx, loc, pick, add, addLang, addHi, ensure, both, numWord, NUM_TA, NUM_HI, NUM_EN, helper, locale, name, get lang() { return lang; }, set lang(v) { lang = LANGS.includes(v) ? v : 'en'; } };
+  window.I18N = { L, T, HI, LANGS, WORLD, META, t, tx, loc, pick, add, addLang, addHi, ensure, both, numWord, NUM_TA, NUM_HI, NUM_EN, helper, locale, name, get lang() { return lang; }, set lang(v) { lang = LANGS.includes(v) ? v : 'en'; } };
   window.t = t; window.tx = tx;
 })();
 
